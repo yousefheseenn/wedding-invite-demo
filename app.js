@@ -181,20 +181,49 @@
       setStatus('بنسجل ردك...', false);
       if (submitBtn) submitBtn.disabled = true;
 
-      fetch('https://docs.google.com/forms/d/e/' + RSVP.formId + '/formResponse', {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: body.toString()
-      }).catch(function () {
-        /* no-cors responses are opaque; a network failure is the only real error */
-      }).then(function () {
-        form.classList.remove('is-sending');
-        if (submitBtn) submitBtn.disabled = false;
-        setStatus('', false);
-        showThanks(name, attend);
+      postToForm({
+        name: name,
+        attend: attend,
+        guests: guests,
+        note: note
       });
+
+      form.classList.remove('is-sending');
+      if (submitBtn) submitBtn.disabled = false;
+      setStatus('', false);
+      showThanks(name, attend);
     });
+  }
+
+
+  /* A hidden form posting into a hidden iframe: no CORS involved, so the
+     response is recorded by the form owner even though we cannot read it. */
+  function postToForm(fields) {
+    var sink = document.getElementById('rsvp-sink');
+    if (!sink) {
+      sink = document.createElement('iframe');
+      sink.name = 'rsvp-sink';
+      sink.id = 'rsvp-sink';
+      sink.style.display = 'none';
+      sink.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(sink);
+    }
+    var sender = document.createElement('form');
+    sender.action = 'https://docs.google.com/forms/d/e/' + RSVP.formId + '/formResponse';
+    sender.method = 'POST';
+    sender.target = 'rsvp-sink';
+    sender.style.display = 'none';
+    Object.keys(fields).forEach(function (key) {
+      if (!fields[key] || !RSVP.entries[key]) return;
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = 'entry.' + RSVP.entries[key];
+      input.value = fields[key];
+      sender.appendChild(input);
+    });
+    document.body.appendChild(sender);
+    sender.submit();
+    setTimeout(function () { sender.remove(); }, 4000);
   }
 
   function showThanks(name, attend) {
