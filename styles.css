@@ -691,3 +691,31 @@ textarea:focus{
   .hero__cue-line{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
 }
+
+/* RSVP embed card */
+.rsvp-card{
+  margin-top:26px;
+  background:var(--ivory);
+  border:1px solid rgba(198,166,103,.5);
+  border-radius:3px;
+  padding:8px 8px 0;
+  overflow:hidden;
+}
+.rsvp-card__note{
+  color:#4A4034;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.7;
+  padding:8px 6px 10px;
+  text-align:center;
+}
+.rsvp-card__frame{
+  display:block;
+  width:100%;
+  height:740px;
+  border:0;
+  background:#fff;
+}
+@media (max-width:420px){
+  .rsvp-card__frame{height:780px}
+}

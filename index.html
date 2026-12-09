@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -138,45 +138,9 @@
     <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
     <p class="lede">أكد حضورك قبل ٢٥ فبراير ٢٠٢٧ عشان نحجز مكانك على الترابيزة.</p>
 
-    <form class="form" id="rsvp-form" novalidate>
-      <div class="field">
-        <label for="f-name">الاسم الكامل</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك زي ما تحب نناديك بيه" required>
-      </div>
-
-      <fieldset class="field">
-        <legend>هتحضر؟</legend>
-        <div class="seg">
-          <label class="seg__opt"><input type="radio" name="attend" value="هحضر" checked><span>هحضر بإذن الله</span></label>
-          <label class="seg__opt"><input type="radio" name="attend" value="مش هقدر أجي"><span>مش هقدر أجي</span></label>
-        </div>
-      </fieldset>
-
-      <div class="field">
-        <label for="f-guests">عدد الأفراد</label>
-        <select id="f-guests" name="guests">
-          <option value="1">فرد واحد</option>
-          <option value="2">فردين</option>
-          <option value="3">٣ أفراد</option>
-          <option value="4">٤ أفراد</option>
-          <option value="5+">أكتر من ٤</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="f-note">كلمة للعروسين <span class="opt">(اختياري)</span></label>
-        <textarea id="f-note" name="note" rows="3" placeholder="تهنئة، دعوة، أو أي حاجة تحب تقولها"></textarea>
-      </div>
-
-      <button class="btn btn--solid btn--wide" type="submit" id="rsvp-submit">أكد الحضور</button>
-      <p class="form__status" id="rsvp-status" role="status" aria-live="polite"></p>
-    </form>
-
-    <div class="thanks" id="thanks" hidden>
-      <svg class="thanks__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-      <h3 id="thanks-title">تم تأكيد حضورك</h3>
-      <p id="thanks-text">شكراً يا <b data-thanks-name>ضيفنا</b>. مستنيينك يوم ١٢ مارس.</p>
-      <button class="btn btn--ghost" type="button" id="rsvp-again">تعديل الرد</button>
+    <div class="rsvp-card">
+      <p class="rsvp-card__note">اكتب اسمك و اختار هتحضر ولا لأ، و اضغط إرسال. الرد بيوصلنا على طول.</p>
+      <iframe class="rsvp-card__frame" src="https://docs.google.com/forms/d/e/1FAIpQLSezqv_i_E4N4VK-zCZyM9m8pjCivYzdnTW8iJGUwdnKicY_XQ/viewform?embedded=true" title="تأكيد الحضور" loading="lazy">جارٍ تحميل النموذج…</iframe>
     </div>
   </section>
 
@@ -201,6 +165,6 @@
 
 <audio id="bgm" src="music.mp3" loop preload="none"></audio>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
