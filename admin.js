@@ -43,9 +43,8 @@
     if (inited) return; inited = true;
     $('count').textContent = ar(D.DESIGNS.length) + ' تصميم';
     $('grid').innerHTML = D.DESIGNS.map(function (t) {
-      var s = S.style({ d: t.id });
       return '<button class="t" type="button" data-id="' + t.id + '">' +
-        '<div class="t__p" style="background:linear-gradient(160deg,' + s.bg + ',' + (s.bg2 || s.bg) + ');color:' + s.ink + ';font-family:' + s.display.replace(/"/g, "'") + '"><span style="color:' + s.accent + '">' + D.esc(t.name) + '</span></div>' +
+        '<div class="t__p party-tile party-skin" ' + window.PARTY.attrs(t) + '>' + window.PARTY.tile(t) + '</div>' +
         '<div class="t__n">' + D.esc(t.name) + '<small>' + D.esc(t.group || t.tag) + '</small></div></button>';
     }).join('');
     $('grid').addEventListener('click', function (e) {
@@ -61,26 +60,58 @@
     $('o-link').hidden = true; $('o-shots').innerHTML = ''; $('o-vid').innerHTML = ''; $('o-st').textContent = ''; $('o-bar').hidden = true;
     $('panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
+  function val(id) { return $('f-' + id).value.trim(); }
+  function addAgenda(row) {
+    if ($('agenda-rows').children.length >= 20) return;
+    row = row || [];
+    var div=document.createElement('div');div.className='party-agenda__row';
+    div.innerHTML='<label>الساعة<input type="time" class="agenda-time"></label><label>اسم الفقرة<input class="agenda-title" maxlength="100"></label><button type="button" class="btn btn--g btn--sm agenda-del" aria-label="احذف الفقرة">×</button><label class="agenda-desc">وصف اختياري<input maxlength="200"></label>';
+    div.querySelector('.agenda-time').value=row[0] || '';
+    div.querySelector('.agenda-title').value=row[1] || '';
+    div.querySelector('.agenda-desc input').value=row[2] || '';
+    $('agenda-rows').appendChild(div);
+  }
+  $('agenda-add').addEventListener('click',function(){addAgenda();$('agenda-rows').lastElementChild.querySelector('input').focus();});
+  $('agenda-rows').addEventListener('click',function(e){var x=e.target.closest('.agenda-del');if(x)x.closest('.party-agenda__row').remove();});
+  [['18:30','استقبال الضيوف'],['19:30','دخول العروسين'],['20:30','العشاء']].forEach(addAgenda);
   function data() {
-    var t = $('f-t').value || '2027-03-12', h = $('f-h').value || '19:00';
-    return D.normalize({
-      d: cur, g: $('f-g').value.trim() || 'عمر', b: $('f-b').value.trim() || 'ليلى',
-      t: t + 'T' + h + ':00+02:00', vn: $('f-vn').value.trim() || 'قصر الماريوت', ph: $('f-ph').value.trim() || undefined
-    });
+    var time=val('h'), date=val('t');
+    var t=D.cairoISO(date,time);
+    if(!t||!val('g')||!val('b')||!val('vn'))throw new Error('راجع أسماء العروسين واسم المكان والتاريخ والساعة بتوقيت القاهرة.');
+    var ag=Array.from($('agenda-rows').children).map(function(x){
+      var when=x.querySelector('.agenda-time').value, title=x.querySelector('.agenda-title').value.trim(), desc=x.querySelector('.agenda-desc input').value.trim();
+      if (!when && !title && !desc) return null;
+      if(!when||!title)throw new Error('اكتب الساعة واسم الفقرة في كل صف من البرنامج، أو احذف الصف.');
+      var hh=+when.slice(0,2);return [D.ar((hh%12||12)+':'+when.slice(3))+(hh>=12?' م':' ص'),title,desc];
+    }).filter(Boolean);
+    var ps=val('photos').split(/\n/).map(function(x){return x.trim();}).filter(Boolean);
+    if(ps.length>6||ps.some(function(x){try{return new URL(x).protocol!=='https:';}catch(e){return true;}}))throw new Error('حط لحد ٦ روابط صور HTTPS صحيحة.');
+    var ph=val('ph');
+    if(ph&&!/^\+?[1-9][0-9]{7,14}$/.test(ph.replace(/[ ()-]/g,'')))throw new Error('اكتب رقم واتساب بمفتاح البلد أو سيبه فاضي لو مش هتستخدم تأكيد الحضور.');
+    var a={d:cur,g:val('g'),b:val('b'),t:t,vn:val('vn'),va:val('va'),mq:val('mq')||[val('vn'),val('va')].filter(Boolean).join('، '),ph:ph,ag:ag};
+    if(ps.length)a.ps=ps;
+    ['msg','rb','kicker','caption','cta','venueTitle','galleryTitle','agendaTitle','rsvpTitle','closing'].forEach(function(k){a[k]=val(k);});
+    ['showClock','showVenue','showGallery','showAgenda','showRsvp','showMusic'].forEach(function(k){a[k]=$('f-'+k).checked;});
+    if(!ph)a.showRsvp=false;
+    return D.normalize(a);
+  }
+  function checked() {
+    try{return data();}catch(e){$('o-st').textContent=e.message;return null;}
   }
   function token(d) { return D.encode(d); }
   function inviteUrl(d) { return new URL('invite.html?t=' + encodeURIComponent(token(d)), location.href).href; }
 
   $('a-invite').addEventListener('click', function () {
-    var d = data(), u = inviteUrl(d);
-    $('o-open').href = u; $('o-url').textContent = u; $('o-link').hidden = false;
+    var d = checked(); if(!d)return; var u = inviteUrl(d);
+    $('o-st').textContent = d.ph ? '' : 'لو عايز تأكيد حضور على واتساب، ضيف رقم بمفتاح البلد.';
+    $('o-open').textContent = 'افتح المعاينة'; $('o-open').href = u; $('o-url').textContent = u; $('o-link').hidden = false;
   });
   $('o-copy').addEventListener('click', function () {
     var u = $('o-url').textContent;
     if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { $('o-copy').textContent = 'اتنسخ ✓'; setTimeout(function () { $('o-copy').textContent = 'انسخ اللينك'; }, 1500); });
   });
   $('a-img').addEventListener('click', function () {
-    var d = data(); var box = $('o-shots'); box.innerHTML = ''; $('o-st').textContent = 'بنولّد الصور…';
+    var d = checked(); if(!d)return; var box = $('o-shots'); box.innerHTML = ''; $('o-st').textContent = 'بنولّد الصور…';
     S.makeImages(d).then(function (list) {
       box.innerHTML = list.map(function (im) {
         var name = 'da3wa-' + d.d + '-' + im.key + '.png';
@@ -90,125 +121,30 @@
     }).catch(function () { $('o-st').textContent = 'الصور مش بتتولد على المتصفح ده.'; });
   });
 
-  /* ---------- الفيديو: خامة و حركة أقوى ---------- */
-  var VW = 720, VH = 1280, VD = 12, FPS = 30;
-  function noiseTile() {
-    var c = document.createElement('canvas'); c.width = c.height = 256;
-    var x = c.getContext('2d'), im = x.createImageData(256, 256);
-    for (var i = 0; i < im.data.length; i += 4) { var v = 110 + Math.random() * 90 | 0; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 34; }
-    x.putImageData(im, 0, 0); return c;
-  }
-  function loadImg(src) {
-    return new Promise(function (res) { if (!src) return res(null); var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = src; });
-  }
-  function rnd(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
-
-  function makeParticles(accent) {
-    var r = rnd(7), list = [];
-    for (var i = 0; i < 70; i++) list.push({ x: r() * VW, y: r() * VH, v: 14 + r() * 42, s: 1.2 + r() * 3.2, p: r() * 6.28, a: 0.25 + r() * 0.6 });
-    return list;
-  }
-  function hexRgb(hex) {
-    var h = (hex || '#D4AF5F').replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1');
-    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-  }
-
-  function makeVideo(d, withAudio, onProgress) {
-    return new Promise(function (resolve, reject) {
-      var mime = S.pickMime();
-      if (!mime) { reject(new Error('المتصفح ده مش بيدعم تسجيل الفيديو. جرّب كروم أو سفاري.')); return; }
-      var s = S.style(d);
-      var off = document.createElement('canvas'); off.width = VW; off.height = VH;
-      var octx = off.getContext('2d');
-      var out = document.createElement('canvas'); out.width = VW; out.height = VH;
-      var ctx = out.getContext('2d');
-      var grain = noiseTile(), rgb = hexRgb(s.accent), parts = makeParticles();
-      var photoSrc = s.photo ? D.photoSrc((d.ps && d.ps[0]) || 'c') : null;
-
-      Promise.all([document.fonts.ready, loadImg(photoSrc)]).then(function (r) {
-        var photo = r[1];
-        var stream = out.captureStream(FPS), music = null;
-        var aud = withAudio && window.MUSIC ? window.MUSIC.videoTrack(d.d).then(function (m) {
-          music = m; if (m.track) { try { stream.addTrack(m.track); } catch (e) { music = null; } } return true;
-        }).catch(function () { return false; }) : Promise.resolve(false);
-
-        aud.then(function () {
-          var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 }), chunks = [];
-          rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-          rec.onstop = function () {
-            if (music && music.stop) { try { music.stop(); } catch (e) {} }
-            resolve({ blob: new Blob(chunks, { type: mime.split(';')[0] }), ext: mime.indexOf('mp4') === 0 ? 'mp4' : 'webm' });
-          };
-          rec.onerror = function () { reject(new Error('حصلت مشكلة في التسجيل.')); };
-          rec.start(200);
-          var start = performance.now();
-          function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
-          function loop() {
-            var el = (performance.now() - start) / 1000, t = Math.min(1, el / VD);
-            S.frame(octx, VW, VH, d, { mode: 'story', photo: photo, t: t, anim: true });
-
-            /* حركة كاميرا: زووم بطيء + انجراف خفيف */
-            var z = 1 + 0.07 * ease(t), dx = Math.sin(t * 3.1) * 8, dy = -t * 22;
-            ctx.save();
-            ctx.translate(VW / 2 + dx, VH / 2 + dy); ctx.scale(z, z); ctx.translate(-VW / 2, -VH / 2);
-            ctx.drawImage(off, 0, 0);
-            ctx.restore();
-
-            /* فينييت ناعم */
-            var vg = ctx.createRadialGradient(VW / 2, VH / 2, VH * 0.28, VW / 2, VH / 2, VH * 0.72);
-            vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, s.dark ? 'rgba(0,0,0,.5)' : 'rgba(60,40,20,.18)');
-            ctx.fillStyle = vg; ctx.fillRect(0, 0, VW, VH);
-
-            /* غبار ذهبي طالع لفوق */
-            ctx.save(); ctx.globalCompositeOperation = 'lighter';
-            parts.forEach(function (p) {
-              var y = (p.y - p.v * el) % VH; if (y < 0) y += VH;
-              var x = p.x + Math.sin(el * 0.9 + p.p) * 14;
-              var tw = 0.5 + 0.5 * Math.sin(el * 2.2 + p.p * 3);
-              var g = ctx.createRadialGradient(x, y, 0, x, y, p.s * 4);
-              g.addColorStop(0, 'rgba(' + rgb.join(',') + ',' + (p.a * tw).toFixed(3) + ')');
-              g.addColorStop(1, 'rgba(' + rgb.join(',') + ',0)');
-              ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, p.s * 4, 0, 6.283); ctx.fill();
-            });
-            ctx.restore();
-
-            /* لمعة ضوء بتعدي قطري */
-            var sw = ((el % 5) / 5), sx = -VW * 0.6 + sw * VW * 2.2;
-            ctx.save(); ctx.globalCompositeOperation = 'soft-light';
-            var lg = ctx.createLinearGradient(sx, 0, sx + VW * 0.5, VH * 0.5);
-            lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,248,225,.55)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
-            ctx.fillStyle = lg; ctx.fillRect(0, 0, VW, VH); ctx.restore();
-
-            /* جرين ورق متحرك */
-            ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.55;
-            var gx = (Math.random() * 256) | 0, gy = (Math.random() * 256) | 0;
-            ctx.fillStyle = ctx.createPattern(grain, 'repeat');
-            ctx.translate(-gx, -gy); ctx.fillRect(0, 0, VW + 256, VH + 256); ctx.restore();
-
-            /* فيد دخول و خروج */
-            var fi = Math.max(0, 1 - el / 0.8), fo = Math.max(0, (el - (VD - 0.9)) / 0.9);
-            var black = Math.max(fi, fo);
-            if (black > 0) { ctx.fillStyle = 'rgba(' + (s.dark ? '0,0,0' : '255,250,240') + ',' + black.toFixed(3) + ')'; ctx.fillRect(0, 0, VW, VH); }
-
-            if (onProgress) onProgress(t);
-            if (el < VD) requestAnimationFrame(loop);
-            else setTimeout(function () { try { rec.stop(); } catch (e) { reject(e); } }, 250);
-          }
-          requestAnimationFrame(loop);
-        });
-      });
-    });
-  }
-
+  function suggestSlug(){if($('f-slug').dataset.edited!=='1')$('f-slug').value=window.INVITE_EXPORT.suggest(val('g'),val('b'));}
+  ['f-g','f-b'].forEach(function(id){$(id).addEventListener('input',suggestSlug);});
+  $('f-slug').addEventListener('input',function(){this.dataset.edited='1';$('export-path').textContent='';});
+  suggestSlug();
+  $('a-export').addEventListener('click',async function(){
+    var d=checked();if(!d)return;
+    var btn=this;btn.disabled=true;$('o-st').textContent='بنجهّز ملف الدعوة للنشر…';
+    try{
+      var r=await window.INVITE_EXPORT.make(d,val('slug'),$('f-replace').checked);
+      $('f-slug').value=r.slug;$('f-slug').dataset.edited='1';$('export-path').textContent=r.path;
+      $('o-st').textContent='نزّلنا الملف. ارفعه في GitHub بالمسار الظاهر فوق. الرابط هيشتغل بعد النشر.';
+      $('o-url').textContent=r.url;$('o-open').href=r.url;$('o-open').textContent='افتح اللينك بعد النشر';$('o-link').hidden=false;
+    }catch(e){$('o-st').textContent=e.message || 'ملف الدعوة ما اتجهّزش. جرّب تاني.';}
+    finally{btn.disabled=false;}
+  });
   var vbtn = $('a-vid');
   vbtn.addEventListener('click', function () {
-    var d = data(); vbtn.disabled = true; $('o-vid').innerHTML = '';
+    var d = checked(); if(!d)return; vbtn.disabled = true; $('o-vid').innerHTML = '';
     $('o-bar').hidden = false; $('o-barf').style.width = '0';
-    $('o-st').textContent = 'بنسجل الفيديو ١٢ ثانية… سيب الصفحة مفتوحة.';
-    makeVideo(d, true, function (t) { $('o-barf').style.width = Math.round(t * 100) + '%'; }).then(function (res) {
+    $('o-st').textContent = 'بنجهّز الفيديو ١٠٨٠ × ١٩٢٠… سيب الصفحة مفتوحة.';
+    S.makeVideo(d, { audio: d.showMusic !== false }, function (t) { $('o-barf').style.width = Math.round(t * 100) + '%'; }).then(function (res) {
       var url = URL.createObjectURL(res.blob), name = 'da3wa-' + d.d + '.' + res.ext;
       $('o-vid').innerHTML = '<video src="' + url + '" controls playsinline></video>' +
-        '<a class="btn btn--sm" download="' + name + '" href="' + url + '">حمّل الفيديو (' + (Math.round(res.blob.size / 1048576 * 10) / 10) + ' ميجا)</a>';
+        '<a class="btn btn--sm" download="' + name + '" href="' + url + '">حمّل الفيديو (' + ar(Math.round(res.blob.size / 1048576 * 10) / 10) + ' ميجا)</a>';
       window.__adminVideo = { size: res.blob.size, ext: res.ext };
       $('o-st').textContent = 'الفيديو جاهز.'; vbtn.disabled = false;
     }).catch(function (e) { $('o-st').textContent = (e && e.message) || 'التسجيل ماقدرش يكمل.'; vbtn.disabled = false; });
