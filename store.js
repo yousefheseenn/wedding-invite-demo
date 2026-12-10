@@ -26,16 +26,8 @@
   /* ---------- كارت التصميم ---------- */
   function card(t, plansFrom) {
     var token = D.encode({ d: t.id });
-    var c1 = t.colors[0], c2 = t.colors[1], c3 = t.colors[2] || t.colors[1];
-    return '<article class="sh-card" data-group="' + esc(t.group || t.tag) + '" data-name="' + esc(t.name + ' ' + t.tag + ' ' + t.desc) + '">' +
-      '<a class="sh-card__prev" href="design.html?d=' + t.id + '" style="background:' + c1 + ';color:' + c2 + '">' +
-        '<span class="sh-card__orn" style="background:' + c3 + '"></span>' +
-        '<span class="sh-card__k" style="color:' + c3 + '">دعوة زفاف</span>' +
-        '<b class="sh-card__nm" style="font-family:var(--display)">' + esc(t.name) + '</b>' +
-        '<span class="sh-card__names" style="font-family:var(--display)">عمر <i style="color:' + c3 + '">و</i> ليلى</span>' +
-        '<span class="sh-card__dt" style="color:' + c3 + '">١٢ مارس ٢٠٢٧</span>' +
-        '<span class="sh-card__tag" style="color:' + c3 + '">' + esc(t.tag) + '</span>' +
-      '</a>' +
+    return '<article class="sh-card" data-group="' + esc(t.group) + '" data-name="' + esc(t.name + ' ' + t.tag + ' ' + t.desc) + '">' +
+      '<a class="party-tile party-skin" ' + window.PARTY.attrs(t) + ' href="design.html?d=' + t.id + '">' + window.PARTY.tile(t) + '</a>' +
       '<div class="sh-card__body">' +
         '<div class="sh-card__row"><h3>' + esc(t.name) + '</h3><span class="sh-card__price">من ' + money(S.fromPrice) + '</span></div>' +
         '<p class="sh-card__desc">' + esc(t.desc) + '</p>' +
