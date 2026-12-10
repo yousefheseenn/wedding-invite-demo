@@ -23,304 +23,47 @@ window.DA3WA = (function () {
   };
 
   var DESIGNS = [
-    {
-      id: 'qasr',
-      name: 'ليلة القصر',
-      tag: 'فخم كلاسيك',
-      desc: 'غلاف صورة كامل و إطار ذهبي مزخرف، أسماء بخط الرقعة، و إحساس قصر بالليل.',
-      colors: ['#14100D', '#C8A24A', '#F3E9D2'],
-      group: 'فخم',
-      demo: true
-    },
-    {
-      id: 'baysa',
-      name: 'بسيطة',
-      tag: 'مودرن هادي',
-      desc: 'أبيض و مساحات فاضية، خطوط رفيعة و أرقام ٠١ ٠٢ ٠٣. مفيش زخرفة خالص.',
-      colors: ['#FFFFFF', '#111111', '#B9B4AC'],
-      group: 'بسيط',
-      demo: true
-    },
-    {
-      id: 'zafla',
-      name: 'زفّة',
-      tag: 'فرح مصري',
-      desc: 'ألوان و نقشة عربية و قصاصات ورق، كروت عداد بتتقلب و زفة كلام متحركة.',
-      colors: ['#0E7C7B', '#F2617A', '#FFC94D'],
-      group: 'كيوت',
-      demo: true
-    },
-    {
-      id: 'hikaya',
-      name: 'حكاية',
-      tag: 'حكي و ذكريات',
-      desc: 'ورق كريمي و خط نسخ، الدعوة مكتوبة زي جواب و الحكاية ماشية بالسنين.',
-      colors: ['#F6F1E7', '#4A3F35', '#8C6A4F'],
-      group: 'رومانسي',
-      demo: true
-    },
-    {
-      id: 'noor',
-      name: 'نور',
-      tag: 'ليلي مودرن',
-      desc: 'خلفية داكنة بأضواء بتتحرك، كروت زجاج، عداد دايرة، و زر تأكيد ثابت تحت.',
-      colors: ['#0B0F1A', '#7B61FF', '#38E1C6'],
-      group: 'ليلي',
-      demo: true
-    },
-    {
-      id: 'botania',
-      name: 'بوتانيكا',
-      tag: 'ظرف و نبات',
-      desc: 'الضيف بيفتح ظرف الأول، و بعدها كارت بزخرفة نبات مرسومة و خط كالسigraphy.',
-      colors: ['#FBF8F1', '#5B6B4A', '#C9A227'],
-      group: 'نباتي',
-      demo: true
-    },
-    {
-      id: 'maraya',
-      name: 'مرايا',
-      tag: 'آرت ديكو',
-      desc: 'أسود و شامبانيا، خطوط دهبية و مونوجرام في معيّن. هندسة نضيفة من غير صور في الغلاف.',
-      colors: ['#0A0A0B', '#D9BE7F', '#F2E9D8'],
-      group: 'فخم',
-      demo: true
-    },
-    {
-      id: 'bahr',
-      name: 'بحر',
-      tag: 'هادي و سماوي',
-      desc: 'أزرق بحري و رملة، موجات و صورة في قوس. خفيف و مريح زي يوم في إسكندرية.',
-      colors: ['#F3F8FA', '#1E88A8', '#E8DCC6'],
-      group: 'بسيط',
-      demo: true
-    },
-    {
-      id: 'sharbat',
-      name: 'شربات',
-      tag: 'كيوت مصري',
-      desc: 'بولارويد مايل بشريط ورق، ختم تاريخ، و كروت ورقة متراكبة. روز و نعناعي.',
-      colors: ['#FFF3F6', '#D9456E', '#7FD1C1'],
-      group: 'كيوت',
-      demo: true
-    },
-    {
-      id: 'halawa',
-      name: 'حلاوة',
-      tag: 'قصاصات و مسار',
-      desc: 'عناوين على قصاصات ورق مقطعة، و مسار منقّط بمحطات مرقّمة من المكان لحد التأكيد.',
-      colors: ['#FFF9E6', '#2FA3A3', '#F2A63B'],
-      group: 'كيوت',
-      demo: true
-    },
-    {
-      id: 'fanous',
-      name: 'فانوس',
-      tag: 'ليل و فوانيس',
-      desc: 'فوانيس معلقة بتتحرك، و كروت بتتنطط من خيوط. خلفية ليل بنفسجي و نور دافي.',
-      colors: ['#1B1224', '#FFB454', '#FF6B8B'],
-      group: 'ليلي',
-      demo: true
-    },
-    {
-      id: 'arousa',
-      name: 'عروسة',
-      tag: 'سكرابوك',
-      desc: 'كولاج بولارويد و ستيكرات و ختم «احفظوا التاريخ»، و سهم مرسوم بالإيد.',
-      colors: ['#FDF6FF', '#8B6BE0', '#E85C8A'],
-      group: 'كيوت',
-      demo: true
-    },
-    {
-      id: 'naanaa',
-      name: 'نعناع',
-      tag: 'كوميك',
-      desc: 'كل قسم في فقاعة كلام، صورة في دايرة، و عداد في فقاعات صغيرة. أخضر نعناعي و كورال.',
-      colors: ['#EFFBF4', '#21A366', '#FF8A5B'],
-      group: 'كيوت',
-      demo: true
-    },
-    {
-      id: 'baladi',
-      name: 'بلدي',
-      tag: 'نقشة و تذاكر',
-      desc: 'شرايط نقشة فوق و تحت، صورة في طاقية، و تأكيد الحضور على تذكرة بدخول مقطوع.',
-      colors: ['#FFF1E6', '#E23E7A', '#1BA3B0'],
-      group: 'تراثي',
-      demo: true
-    },
-    {
-      id: 'teen',
-      name: 'طين',
-      tag: 'إديتوريال',
-      desc: 'طيني و كريمي، صور مايلة زي كولاج مجلة و أرقام كبيرة. حديث و جسور.',
-      colors: ['#F6E9DE', '#B4552D', '#3A241C'],
-      group: 'جريء',
-      demo: true
-    },
-    {
-      id: 'layl',
-      name: 'ليل',
-      tag: 'ليلي',
-      desc: 'غلاف صورة كامل بالليل، أقسام زجاج، و نجوم خفيفة في الخلفية.',
-      colors: ['#0B1020', '#8FB4FF', '#C9A24A'],
-      group: 'ليلي',
-      demo: true
-    },
-    {
-      id: 'qamar',
-      name: 'قمر',
-      tag: 'ليلي',
-      desc: 'صورة في إطار دهبي و زخرفة نجوم، إحساس ليل هادي.',
-      colors: ['#141033', '#E3C36B', '#9B7BE0'],
-      group: 'ليلي',
-      demo: true
-    },
-    {
-      id: 'ward',
-      name: 'ورد',
-      tag: 'رومانسي',
-      desc: 'نص الصفحة صورة و النص التاني أسماء، كروت بيضاء و زخرفة نبات.',
-      colors: ['#FFF1F3', '#D2476B', '#7FA98B'],
-      group: 'رومانسي',
-      demo: true
-    },
-    {
-      id: 'yasmin',
-      name: 'ياسمين',
-      tag: 'نباتي',
-      desc: 'صورة في قوس، أقسام ورق، و أوراق نبات على الأطراف.',
-      colors: ['#F7FAF3', '#6C8C4E', '#C08A3E'],
-      group: 'نباتي',
-      demo: true
-    },
-    {
-      id: 'najma',
-      name: 'نجمة',
-      tag: 'كيوت',
-      desc: 'كولاج تلات صور، أقسام فقاعات، و قصاصات ملونة.',
-      colors: ['#FFF8E7', '#F2803B', '#3E9E8F'],
-      group: 'كيوت',
-      demo: true
-    },
-    {
-      id: 'basma',
-      name: 'بسمة',
-      tag: 'كيوت',
-      desc: 'كروت متراكبة مايلة، كارت للاسم و كارت للصورة و كارت للعداد.',
-      colors: ['#F4F1FF', '#7A66D8', '#F27CA8'],
-      group: 'كيوت',
-      demo: true
-    },
-    {
-      id: 'sada',
-      name: 'صدى',
-      tag: 'بسيط',
-      desc: 'مفيش صور في الغلاف — جملة كبيرة و أسماء، أقسام عريانة بخطوط رفيعة.',
-      colors: ['#FFFFFF', '#101010', '#7A7A74'],
-      group: 'بسيط',
-      demo: true
-    },
-    {
-      id: 'khayt',
-      name: 'خيط',
-      tag: 'بسيط',
-      desc: 'صورة و نص جنب بعض، و الأقسام على خط زمني بنقطة لكل قسم.',
-      colors: ['#F5F1E8', '#8A7B62', '#B9A98C'],
-      group: 'بسيط',
-      demo: true
-    },
-    {
-      id: 'waraq',
-      name: 'ورق',
-      tag: 'رومانسي',
-      desc: 'غلاف بالكلام مش بالصور، و أقسام على ورق مسطر.',
-      colors: ['#FBF6EC', '#A8763E', '#6E7F5E'],
-      group: 'رومانسي',
-      demo: true
-    },
-    {
-      id: 'risala',
-      name: 'رسالة',
-      tag: 'رومانسي',
-      desc: 'صورة في إطار مزدوج زي جواب، و أقسام ورق كريمي.',
-      colors: ['#FDFAF3', '#8C6A4F', '#C4A46B'],
-      group: 'رومانسي',
-      demo: true
-    },
-    {
-      id: 'turath',
-      name: 'تراث',
-      tag: 'تراثي',
-      desc: 'قوس و إطار مزخرف بنقشة هندسية و أخضر و دهبي.',
-      colors: ['#0F2A24', '#C9A24A', '#7FA98B'],
-      group: 'تراثي',
-      demo: true
-    },
-    {
-      id: 'mashrabiya',
-      name: 'مشربية',
-      tag: 'تراثي',
-      desc: 'إطار مشربية بنقشة متكررة، تركواز و دهبي، و إحساس شرقي.',
-      colors: ['#0B2B33', '#E0B25A', '#67B7A8'],
-      group: 'تراثي',
-      demo: true
-    },
-    {
-      id: 'nahas',
-      name: 'نحاس',
-      tag: 'جريء',
-      desc: 'غلاف صورة قوي و كروت نحاسي على أسود، طاقة عالية.',
-      colors: ['#1A1210', '#D97A46', '#E8B04B'],
-      group: 'جريء',
-      demo: true
-    },
-    {
-      id: 'khut',
-      name: 'خط',
-      tag: 'جريء',
-      desc: 'أبيض و أسود، الكلام هو البطل، خطوط سميكة و مساحات فاضية.',
-      colors: ['#111111', '#FAFAFA', '#FF4D3D'],
-      group: 'جريء',
-      demo: true
-    },
-    {
-      id: 'malak',
-      name: 'ملك',
-      tag: 'فخم',
-      desc: 'غلاف داكن فخم، أقسام زجاج، و فوانيس خفيفة في الخلفية.',
-      colors: ['#0A0A0C', '#D9BE7F', '#8E6BB5'],
-      group: 'فخم',
-      demo: true
-    },
-    {
-      id: 'jawhara',
-      name: 'جوهرة',
-      tag: 'فخم',
-      desc: 'إطار دهبي مزدوج و أخضر زمردي، إحساس جوهرة.',
-      colors: ['#07110F', '#3FA98C', '#D9BE7F'],
-      group: 'فخم',
-      demo: true
-    },
-    {
-      id: 'hob',
-      name: 'حب',
-      tag: 'رومانسي',
-      desc: 'كروت متراكبة و قصاصات وريد و برتقالي دافي.',
-      colors: ['#FFF3F0', '#E06A6A', '#F2A65A'],
-      group: 'رومانسي',
-      demo: true
-    },
-    {
-      id: 'sama',
-      name: 'سما',
-      tag: 'بسيط',
-      desc: 'قوس صورة و أقسام زجاج، أزرق سماوي هادي.',
-      colors: ['#EFF6FD', '#2E7DB2', '#8FC7D8'],
-      group: 'بسيط',
-      demo: true
-    }
-  ];
+    {"id":"sharbat","name":"شربات","family":"paper","paper":"#FFF0F4","ink":"#A32353","block":"#91DED0","pop":"#FFE398","pattern":"dots","mark":"✿","photo":"c","desc":"شريط فانيليا وختم وردي على صورة بولارويد."},
+    {"id":"qasr","name":"ليلة القصر","family":"block","paper":"#FFD7B6","ink":"#292457","block":"#FF5B77","pop":"#FFE45C","pattern":"checker","mark":"✦","photo":"g4","desc":"قصر بلون المشمش مع شريط مربعات وأسماء كبيرة."},
+    {"id":"zafla","name":"زفّة","family":"block","paper":"#FFDAAA","ink":"#122D3B","block":"#FF557B","pop":"#FFCB4D","pattern":"beams","mark":"✹","photo":"g2","desc":"كتل مشمشي ومرجاني مع شريط زفّة ونجمة."},
+    {"id":"baysa","name":"بسيطة","family":"paper","paper":"#EAF7FC","ink":"#204F7D","block":"#F9C9DE","pop":"#BDE7FC","pattern":"grid","mark":"◇","photo":"g1","desc":"ورق مربعات سماوي وقصاصة وردية على الصورة."},
+    {"id":"hikaya","name":"حكاية","family":"paper","paper":"#FFF0DD","ink":"#633C3F","block":"#CCE5F8","pop":"#FFC9CD","pattern":"ruled","mark":"♡","photo":"g3","desc":"ورق جواب مسطّر وصورة من ألبوم الذكريات."},
+    {"id":"noor","name":"نور","family":"block","paper":"#DFD2FF","ink":"#292069","block":"#A497FF","pop":"#C9FA5F","pattern":"rays","mark":"✷","photo":"g2","desc":"بنفسجي مع أشعة ليموني وكتلة حبر للأسماء."},
+    {"id":"botania","name":"بوتانيكا","family":"paper","paper":"#EBFAE5","ink":"#285B48","block":"#F5C9E9","pop":"#FCEDA9","pattern":"leaves","mark":"✿","photo":"g1","desc":"قصاصات نباتية بالنعناعي ووردي الباستيل."},
+    {"id":"maraya","name":"مرايا","family":"block","paper":"#9EE6FF","ink":"#3F126D","block":"#FE82D5","pop":"#FCE755","pattern":"checker","mark":"◆","photo":"c","desc":"بنفسجي وفوشيا مع مرايات على شكل معين."},
+    {"id":"bahr","name":"بحر","family":"paper","paper":"#E4F7FF","ink":"#205675","block":"#8CDDEF","pop":"#FFD3A7","pattern":"waves","mark":"≋","photo":"g4","desc":"صورة سفر على ورق سماوي وموجات مرسومة."},
+    {"id":"halawa","name":"حلاوة","family":"paper","paper":"#FFF6D8","ink":"#765016","block":"#B7EACD","pop":"#FFC4D8","pattern":"dots","mark":"✹","photo":"g2","desc":"نقط حلوى ونعناعي مع شريط وردي."},
+    {"id":"fanous","name":"فانوس","family":"block","paper":"#FFD59B","ink":"#41215E","block":"#FFA15B","pop":"#F7A2D0","pattern":"rays","mark":"✦","photo":"g4","desc":"نجمة فانوس وبرتقاني مع حبر بنفسجي."},
+    {"id":"arousa","name":"عروسة","family":"paper","paper":"#F8EFFF","ink":"#593892","block":"#DBC8FF","pop":"#FFC4D6","pattern":"stars","mark":"♡","photo":"g3","desc":"بولارويد موف مع نجوم وأختام وردية."},
+    {"id":"naanaa","name":"نعناع","family":"paper","paper":"#E6F9F0","ink":"#235943","block":"#B0E7CA","pop":"#FFBEAD","pattern":"grid","mark":"✿","photo":"g1","desc":"ورق نعناعي مربّع ولمسة مشمشي."},
+    {"id":"baladi","name":"بلدي","family":"block","paper":"#FFE873","ink":"#173F3E","block":"#FF7CA3","pop":"#80EDCE","pattern":"checker","mark":"✺","photo":"g2","desc":"شريط مربعات شعبي مع أصفر وفوشيا وفيروزي."},
+    {"id":"teen","name":"طين","family":"block","paper":"#FFD0AC","ink":"#5A2438","block":"#FF825D","pop":"#A8ECCA","pattern":"beams","mark":"◈","photo":"g3","desc":"مشمشي وتراكوتا على كتل متداخلة ولمسة فستقي."},
+    {"id":"layl","name":"ليل","family":"block","paper":"#B4C6FF","ink":"#182451","block":"#97BCFF","pop":"#FFB7E1","pattern":"grid","mark":"✧","photo":"g4","desc":"شبكة أزرق كهربا مع كتل كحلي ووردي."},
+    {"id":"qamar","name":"قمر","family":"block","paper":"#CFC0FF","ink":"#3A234F","block":"#DE8CFC","pop":"#FFE589","pattern":"orbits","mark":"☾","photo":"g4","desc":"مدارات موف وأصفر وهلال على بطاقة صريحة."},
+    {"id":"ward","name":"ورد","family":"paper","paper":"#FFE9EF","ink":"#8F284B","block":"#FFBBCB","pop":"#C9E9AD","pattern":"leaves","mark":"✿","photo":"g1","desc":"وردي فراولة وورق فستقي بتفصيلة وردة."},
+    {"id":"yasmin","name":"ياسمين","family":"paper","paper":"#FDF8DA","ink":"#46582A","block":"#D5ECC0","pop":"#F9E5AB","pattern":"leaves","mark":"✽","photo":"g1","desc":"ورقة ياسمين ولون ليموني باستيل."},
+    {"id":"najma","name":"نجمة","family":"paper","paper":"#FFF2CE","ink":"#805027","block":"#FFC78D","pop":"#C1DEF9","pattern":"stars","mark":"★","photo":"g2","desc":"نجوم مشمشي مع شريط أزرق لبني."},
+    {"id":"basma","name":"بسمة","family":"paper","paper":"#EDEAFF","ink":"#4D3C83","block":"#FBCFD3","pop":"#C9E5FD","pattern":"dots","mark":"☻","photo":"g3","desc":"قصاصات موف وستيكر ابتسامة على الصورة."},
+    {"id":"sada","name":"صدى","family":"block","paper":"#E2EEFF","ink":"#162D76","block":"#9BB7FF","pop":"#FF9FB6","pattern":"waves","mark":"◎","photo":"c","desc":"موجات زرقا وكارت وردي بعناوين كبيرة."},
+    {"id":"khayt","name":"خيط","family":"paper","paper":"#FCEAD9","ink":"#773649","block":"#EBBCD4","pop":"#B8E8E1","pattern":"grid","mark":"✂","photo":"g3","desc":"قصاصات بتفصيلة خيط وكاروه خوخي."},
+    {"id":"waraq","name":"ورق","family":"paper","paper":"#FBEDCC","ink":"#61443A","block":"#FBD5A1","pop":"#BAE8B8","pattern":"ruled","mark":"❋","photo":"g1","desc":"ورق دفتر بلون الفانيليا وختم أخضر."},
+    {"id":"risala","name":"رسالة","family":"paper","paper":"#FEEBF3","ink":"#77375E","block":"#FFCEE3","pop":"#F9EDAC","pattern":"ruled","mark":"♥","photo":"g3","desc":"ورقة رسالة وردية وختم قلب أصفر."},
+    {"id":"turath","name":"تراث","family":"block","paper":"#FFCF79","ink":"#203D38","block":"#7BE3B1","pop":"#FFA6A0","pattern":"checker","mark":"✺","photo":"g4","desc":"مربعات من وحي النسيج مع نعناعي وبرتقاني."},
+    {"id":"mashrabiya","name":"مشربية","family":"block","paper":"#B2ECE9","ink":"#154858","block":"#70D8F2","pop":"#FFBA7C","pattern":"grid","mark":"✥","photo":"g4","desc":"شبكة هندسية تركواز ومشمشي."},
+    {"id":"nahas","name":"نحاس","family":"block","paper":"#FFC880","ink":"#4C254F","block":"#FF9B72","pop":"#D7B6FC","pattern":"rays","mark":"✹","photo":"g2","desc":"برتقاني نحاسي وموف على خطوط شعاعية."},
+    {"id":"khut","name":"خط","family":"block","paper":"#F1EF6C","ink":"#272626","block":"#FFEF6B","pop":"#FF9BB4","pattern":"beams","mark":"▰","photo":"g3","desc":"أصفر ووردي على خطوط مائلة بستايل بوستر."},
+    {"id":"malak","name":"ملك","family":"block","paper":"#FFCBE5","ink":"#38296B","block":"#F295DC","pop":"#FAF391","pattern":"orbits","mark":"✦","photo":"c","desc":"كتل وردية موف مع مدارات نجوم."},
+    {"id":"jawhara","name":"جوهرة","family":"block","paper":"#A1EDBD","ink":"#133E45","block":"#75E2CE","pop":"#D8F867","pattern":"orbits","mark":"◈","photo":"g1","desc":"أخضر زمردي ولمسات ليموني ومعين كبير."},
+    {"id":"hob","name":"حب","family":"block","paper":"#FFB8C7","ink":"#691940","block":"#FF83A5","pop":"#FFE48E","pattern":"waves","mark":"♥","photo":"g3","desc":"موجات فوشيا وصورة داخل كارت وردي."},
+    {"id":"sama","name":"سما","family":"paper","paper":"#E9F7FF","ink":"#294777","block":"#C3D8FF","pop":"#F9D2EC","pattern":"waves","mark":"☁","photo":"g4","desc":"ورق سماوي وستيكر سحابة وشريط وردي."}
+  ].map(function (t, i) {
+    t.variant = i % 4;
+    t.group = t.family === 'paper' ? 'روح شربات' : 'روح زفّة';
+    t.tag = t.group;
+    t.demo = true;
+    t.colors = [t.paper, t.ink, t.pop];
+    return t;
+  });
 
   function design(id) {
     for (var i = 0; i < DESIGNS.length; i++) if (DESIGNS[i].id === id) return DESIGNS[i];
@@ -338,20 +81,37 @@ window.DA3WA = (function () {
     return isNaN(d.getTime()) ? new Date('2027-03-12T19:00:00+02:00') : d;
   }
 
+  function cairo(iso) {
+    var d=toDate(iso), out={};
+    new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(function(p){out[p.type]=p.value;});
+    out.weekday=new Date(Date.UTC(+out.year,+out.month-1,+out.day)).getUTCDay();
+    return out;
+  }
+  function cairoISO(date,time) {
+    var want=Date.parse(date+'T'+time+':00Z'), u=want;
+    if(!Number.isFinite(want))return '';
+    for(var i=0;i<3;i++){
+      var p=cairo(new Date(u));
+      var shown=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute);
+      if(shown===want)return new Date(u).toISOString();
+      u+=want-shown;
+    }
+    return '';
+  }
   function fmtDate(iso) {
-    var d = toDate(iso);
-    return DAYS[d.getDay()] + ' ' + ar(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + ar(d.getFullYear());
+    var d = cairo(iso);
+    return DAYS[d.weekday] + ' ' + ar(+d.day) + ' ' + MONTHS[+d.month-1] + ' ' + ar(d.year);
   }
 
   function fmtDateShort(iso) {
-    var d = toDate(iso);
-    return ar(d.getDate()) + ' / ' + ar(d.getMonth() + 1) + ' / ' + ar(d.getFullYear());
+    var d = cairo(iso);
+    return ar(+d.day) + ' / ' + ar(+d.month) + ' / ' + ar(d.year);
   }
 
   function fmtTime(iso) {
-    var d = toDate(iso);
-    var h = d.getHours();
-    var m = d.getMinutes();
+    var d = cairo(iso);
+    var h = +d.hour;
+    var m = +d.minute;
     var suffix = h >= 12 ? 'مساءً' : 'صباحاً';
     var h12 = h % 12; if (h12 === 0) h12 = 12;
     return ar(h12) + (m ? ':' + ar(pad2(m)) : '') + ' ' + suffix;
@@ -411,17 +171,21 @@ window.DA3WA = (function () {
   function normalize(data) {
     var out = {};
     for (var k in DEMO) out[k] = DEMO[k];
-    if (data) for (var j in data) if (data[j] !== undefined && data[j] !== null && data[j] !== '') out[j] = data[j];
+    if (data) for (var j in data) if (data[j] !== undefined && data[j] !== null && (data[j] !== '' || /^(va|mq|ph|msg|rb|caption|closing)$/.test(j))) out[j] = data[j];
     if (!Array.isArray(out.ps) || !out.ps.length) out.ps = DEMO.ps.slice();
     if (!Array.isArray(out.ag)) out.ag = DEMO.ag;
-    if (!design(out.d)) out.d = 'qasr';
+    out.d = design(out.d).id;
     return out;
   }
 
+  var imageData = document.getElementById('invite-photos');
+  var bundledPhotos = imageData ? JSON.parse(imageData.textContent) : {};
   function photoSrc(code) {
+    if (Object.prototype.hasOwnProperty.call(bundledPhotos,code)) return bundledPhotos[code];
     if (!code) return PHOTOS.c;
     if (PHOTOS[code]) return PHOTOS[code];
-    return code; /* a full URL the client supplied */
+    try { var url=new URL(code); if(url.protocol==='https:')return url.href; } catch(e) {}
+    return PHOTOS.c;
   }
 
   function photoAlt(code) {
@@ -522,7 +286,7 @@ window.DA3WA = (function () {
     ar: ar, pad2: pad2, esc: esc,
     design: design, normalize: normalize, photoSrc: photoSrc, photoAlt: photoAlt,
     encode: encode, decode: decode,
-    fmtDate: fmtDate, fmtDateShort: fmtDateShort, fmtTime: fmtTime, isoDay: isoDay, toDate: toDate,
+    cairoISO: cairoISO, fmtDate: fmtDate, fmtDateShort: fmtDateShort, fmtTime: fmtTime, isoDay: isoDay, toDate: toDate,
     waNumber: waNumber, waLink: waLink, mapsLink: mapsLink, mapsEmbed: mapsEmbed, calendarLink: calendarLink,
     remaining: remaining, startCountdown: startCountdown,
     readRsvps: readRsvps, addRsvp: addRsvp
