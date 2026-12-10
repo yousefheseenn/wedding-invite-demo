@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو الدعوة</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&family=Reem+Kufi:wght@400;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+<style>
+  .st { padding: 22px 0 70px; }
+  .st__head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .st__title { font-family: var(--display); font-size: clamp(24px, 7vw, 34px); word-spacing: .12em; }
+  .st__meta { color: var(--muted); font-size: 14px; }
+  .st__sec { margin-top: 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .st__sec h2 { font-size: 18px; margin-bottom: 4px; }
+  .st__sec p.hint { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (min-width: 720px) { .grid4 { grid-template-columns: repeat(4, 1fr); } }
+  .shot { display: grid; gap: 6px; }
+  .shot img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #FAF7F1; aspect-ratio: 9 / 16; object-fit: cover; }
+  .shot--sq img { aspect-ratio: 1 / 1; }
+  .shot--bn img { aspect-ratio: 1200 / 630; }
+  .shot a { font-size: 13px; text-align: center; }
+  .st__row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .bar { height: 8px; border-radius: 99px; background: #EFE7D9; overflow: hidden; margin: 12px 0 6px; }
+  .bar span { display: block; height: 100%; width: 0%; background: var(--gold); transition: width .2s linear; }
+  .st__status { font-size: 13px; color: var(--muted); min-height: 1.2em; }
+  video { width: 100%; max-width: 320px; border-radius: 12px; border: 1px solid var(--line); background: #000; }
+  .st__out { display: grid; gap: 10px; justify-items: center; }
+  .switch { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .switch input { width: 20px; height: 20px; accent-color: var(--gold); }
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="hdr__logo" href="index.html"><span class="hdr__mark" aria-hidden="true">د</span><span class="hdr__word">دعوة</span></a>
+  <nav class="hdr__nav"><a href="index.html#designs">التصميمات</a><a href="index.html#order">اعمل دعوتك</a></nav>
+</header>
+
+<main class="wrap st">
+  <div class="st__head">
+    <div>
+      <h1 class="st__title" id="st-title">استوديو الدعوة</h1>
+      <p class="st__meta" id="st-meta">—</p>
+    </div>
+    <a class="btn btn--ghost btn--sm" id="st-invite" href="#" target="_blank" rel="noopener">افتح الدعوة</a>
+  </div>
+
+  <section class="st__sec">
+    <h2>صور الدعوة</h2>
+    <p class="hint">٤ صور بنفس تصميم الدعوة: ستوري، مربع، عداد، و بانر. بتتحمل PNG بجودة كاملة.</p>
+    <div class="grid4" id="st-shots"><p class="hint">بيتولدوا…</p></div>
+  </section>
+
+
+  <section class="st__sec">
+    <h2>أغنية الدعوة</h2>
+    <p class="hint" id="st-music-info">لحن رومانسي بيتألف جوه المتصفح — مقام و سرعة مختلفين لكل تصميم. مفيش غنا بصوت بشري.</p>
+    <div class="st__row">
+      <button class="btn btn--ghost" type="button" id="st-play">سمّع اللحن</button>
+      <a class="btn" id="st-dl" href="#" download>حمّل الأغنية (WAV)</a>
+    </div>
+    <p class="st__status" id="st-music-status"></p>
+  </section>
+
+  <section class="st__sec">
+    <h2>فيديو الدعوة (٩:١٦)</h2>
+    <p class="hint">فيديو ١١ ثانية بيتسجل من المتصفح نفسه — مناسب للستوري و الواتساب. لو الزر مش بيشتغل على متصفحك، الصور و الدعوة نفسها شغالين عادي.</p>
+    <div class="st__row">
+      <button class="btn" type="button" id="st-video">اعمل الفيديو</button>
+      <label class="switch"><input type="checkbox" id="st-audio" checked><span>بالموسيقى المولّدة</span></label>
+    </div>
+    <div class="bar"><span id="st-bar"></span></div>
+    <p class="st__status" id="st-status"></p>
+    <div class="st__out" id="st-out"></div>
+  </section>
+</main>
+
+<script src="core.js?v=1"></script>
+<script src="extra.js?v=1"></script>
+<script>
+(function () {
+  var D = window.DA3WA;
+  var token = new URLSearchParams(location.search).get('t') || '';
+  var d = D.normalize(D.decode(token));
+  var design = D.design(d.d);
+
+  document.title = 'استوديو دعوة ' + d.g + ' و ' + d.b;
+  document.getElementById('st-title').textContent = design.name + ' — ' + d.g + ' و ' + d.b;
+  document.getElementById('st-meta').textContent = D.fmtDate(d.t) + ' · ' + d.vn;
+  document.getElementById('st-invite').href = 'invite.html?t=' + encodeURIComponent(token) + '&p=1';
+
+  var shots = document.getElementById('st-shots');
+  window.STUDIO.makeImages(d).then(function (list) {
+    shots.innerHTML = list.map(function (im) {
+      var cls = im.key === 'square' ? 'shot shot--sq' : im.key === 'cover' ? 'shot shot--bn' : 'shot';
+      var name = 'da3wa-' + design.id + '-' + im.key + '.png';
+      return '<figure class="' + cls + '"><img src="' + im.url + '" alt="' + im.label + '" width="' + im.w + '" height="' + im.h + '">' +
+        '<a class="btn btn--ghost btn--sm" download="' + name + '" href="' + im.url + '">حمّل ' + im.label + '</a></figure>';
+    }).join('');
+  }).catch(function () {
+    shots.innerHTML = '<p class="hint">الصور مش بتتولد على المتصفح ده.</p>';
+  });
+
+
+  // ===== الأغنية =====
+  (function () {
+    var info = document.getElementById('st-music-info');
+    var playBtn = document.getElementById('st-play');
+    var dl = document.getElementById('st-dl');
+    var st = document.getElementById('st-music-status');
+    var mspec = window.MUSIC && window.MUSIC.spec(d.d);
+    if (!mspec) return;
+    var names = { rast: 'راست', bayati: 'بياتي', hijaz: 'حجاز', nahawand: 'نهاوند', kurd: 'كرد', saba: 'صبا' };
+    info.textContent = 'مقام ' + (names[mspec.maqam] || mspec.maqam) + ' · ' + mspec.bpm + ' نبضة/دقيقة · ' + Math.round(window.MUSIC.LOOP) + ' ثانية بتتكرر. مفيش غنا بصوت بشري.';
+    playBtn.addEventListener('click', function () {
+      if (window.MUSIC.isPlaying()) { window.MUSIC.stop(); playBtn.textContent = 'سمّع اللحن'; st.textContent = ''; return; }
+      st.textContent = 'بنجهّز اللحن…';
+      window.MUSIC.play(d.d).then(function () { playBtn.textContent = 'اقفل الصوت'; st.textContent = 'شغال في الخلفية.'; })
+        .catch(function () { st.textContent = 'المتصفح منع الصوت. جرّب تاني.'; });
+    });
+    window.MUSIC.wav(d.d).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      dl.href = url; dl.download = 'da3wa-' + design.id + '.wav';
+      dl.setAttribute('data-ready', '1');
+    }).catch(function () { dl.style.display = 'none'; });
+  })();
+
+  var btn = document.getElementById('st-video');
+  var bar = document.getElementById('st-bar');
+  var status = document.getElementById('st-status');
+  var out = document.getElementById('st-out');
+
+  btn.addEventListener('click', function () {
+    if (!window.STUDIO.pickMime()) {
+      status.textContent = 'المتصفح ده مش بيدعم تسجيل الفيديو. جرّب من كروم أو سفاري على الموبايل.';
+      return;
+    }
+    btn.disabled = true;
+    out.innerHTML = '';
+    status.textContent = 'بنسجل الفيديو… سيب الصفحة مفتوحة.';
+    var withAudio = document.getElementById('st-audio').checked;
+    window.STUDIO.makeVideo(d, { audio: withAudio }, function (t) {
+      bar.style.width = Math.round(t * 100) + '%';
+    }).then(function (res) {
+      bar.style.width = '100%';
+      var url = URL.createObjectURL(res.blob);
+      window.__lastVideo = { size: res.blob.size, ext: res.ext, mime: res.mime };
+      var name = 'da3wa-' + design.id + '.' + res.ext;
+      out.innerHTML = '<video src="' + url + '" controls playsinline></video>' +
+        '<a class="btn" download="' + name + '" href="' + url + '">حمّل الفيديو (' + Math.round(res.blob.size / 1048576 * 10) / 10 + ' ميجا)</a>' +
+        '<p class="hint">لو التحميل مش بيبدأ على الآيفون، اضغط مطولاً على الفيديو و اختار «حفظ في الصور».</p>';
+      status.textContent = 'الفيديو جاهز.';
+      btn.disabled = false;
+    }).catch(function (e) {
+      status.textContent = (e && e.message) || 'التسجيل ماقدرش يكمل.';
+      btn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
