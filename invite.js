@@ -210,6 +210,8 @@
       '</div>' +
       '<p class="h-sign">' + esc(d.g) + ' و ' + esc(d.b) + '<small>الجمعة ' + D.fmtDate(d.t) + '</small></p>' +
       '</article>' +
+      '<section class="h-cd"><p class="h-cd__t">باقي على الفرح</p>' +
+      '<div class="h-cd__row">' + cdCells('h-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div></section>' +
       (d.ag && d.ag.length ? '<section class="h-chapters"><ol class="h-tl">' +
         d.ag.map(function (r) {
           return '<li><span class="h-year">' + esc(r[0]) + '</span><h3>' + esc(r[1]) + '</h3><p>' + esc(r[2] || '') + '</p></li>';
