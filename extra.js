@@ -223,7 +223,7 @@ window.CUTE = (function () {
   var DEFAULT_SPEC = { maqam: 'nahawand', root: 57, bpm: 70, prog: [0, 5, 3, 4], lead: 'piano', pad: 'strings', perc: 0.2, arp: 'piano' };
 
   function spec(id) {
-    var s = SPECS[id] || DEFAULT_SPEC;
+    var s = SPECS[id] || (window.V2 && window.V2.musicOf && window.V2.musicOf(id)) || DEFAULT_SPEC;
     return { maqam: s.maqam, root: s.root, bpm: s.bpm, prog: s.prog, lead: s.lead, pad: s.pad, perc: s.perc, arp: s.arp };
   }
 
@@ -609,7 +609,7 @@ window.STUDIO = (function () {
     });
   }
 
-  function style(d) { return STYLES[d.d] || STYLES.qasr; }
+  function style(d) { return STYLES[d.d] || (window.V2 && window.V2.styleOf && window.V2.styleOf(d.d)) || STYLES.qasr; }
 
   /* ---------- ornaments ---------- */
 
@@ -953,4 +953,174 @@ window.STUDIO = (function () {
     STYLES: STYLES, style: style, frame: frame, makeImages: makeImages, makeVideo: makeVideo,
     pickMime: pickMime, DURATION: DURATION, IMAGES: IMAGES
   };
+})();
+/* da3wa v2 — مولّد تصميمات: هيكل الغلاف + شكل الأقسام + الزخرفة + الحركة.
+   كل تصميم هنا تركيب مختلف، مش لون و خط بس. */
+window.V2 = (function () {
+  'use strict';
+
+  /* ---------- الثيمات ---------- */
+  var T = {
+    layl:       { bg: '#0B1020', bg2: '#141B33', ink: '#EEF2FF', accent: '#8FB4FF', accent2: '#C9A24A', muted: '#9AA6C2', display: '"Reem Kufi", sans-serif', body: 'Tajawal, sans-serif', dark: 1 },
+    qamar:      { bg: '#141033', bg2: '#1E1747', ink: '#F3ECFF', accent: '#E3C36B', accent2: '#9B7BE0', muted: '#AFA3C9', display: '"Aref Ruqaa", serif', body: 'Amiri, serif', dark: 1 },
+    ward:       { bg: '#FFF1F3', bg2: '#FFE1E7', ink: '#40222B', accent: '#D2476B', accent2: '#7FA98B', muted: '#8E6E78', display: 'Amiri, serif', body: 'Tajawal, sans-serif' },
+    yasmin:     { bg: '#F7FAF3', bg2: '#E8F1DF', ink: '#2F3A28', accent: '#6C8C4E', accent2: '#C08A3E', muted: '#7C8871', display: '"Aref Ruqaa", serif', body: 'Amiri, serif' },
+    najma:      { bg: '#FFF8E7', bg2: '#FFEEC6', ink: '#3A2E1B', accent: '#F2803B', accent2: '#3E9E8F', muted: '#8A7A5E', display: '"Baloo Bhaijaan 2", sans-serif', body: 'Tajawal, sans-serif' },
+    basma:      { bg: '#F4F1FF', bg2: '#E7E1FF', ink: '#2C2745', accent: '#7A66D8', accent2: '#F27CA8', muted: '#7C7695', display: '"Baloo Bhaijaan 2", sans-serif', body: 'Tajawal, sans-serif' },
+    sada:       { bg: '#FFFFFF', bg2: '#F2F2F0', ink: '#101010', accent: '#101010', accent2: '#7A7A74', muted: '#7A7A74', display: 'Tajawal, sans-serif', body: 'Tajawal, sans-serif', light: 1 },
+    khayt:      { bg: '#F5F1E8', bg2: '#E9E2D3', ink: '#2A2620', accent: '#8A7B62', accent2: '#B9A98C', muted: '#847A6A', display: 'Tajawal, sans-serif', body: 'Tajawal, sans-serif' },
+    waraq:      { bg: '#FBF6EC', bg2: '#F1E7D4', ink: '#3B3327', accent: '#A8763E', accent2: '#6E7F5E', muted: '#8A7A62', display: 'Amiri, serif', body: 'Amiri, serif' },
+    risala:     { bg: '#FDFAF3', bg2: '#F3ECDC', ink: '#3A3327', accent: '#8C6A4F', accent2: '#C4A46B', muted: '#8A7A68', display: 'Amiri, serif', body: 'Amiri, serif' },
+    turath:     { bg: '#0F2A24', bg2: '#16382F', ink: '#F1E7CE', accent: '#C9A24A', accent2: '#7FA98B', muted: '#B9AE93', display: '"Aref Ruqaa", serif', body: 'Amiri, serif', dark: 1 },
+    mashrabiya: { bg: '#0B2B33', bg2: '#12404A', ink: '#F0F7F5', accent: '#E0B25A', accent2: '#67B7A8', muted: '#A9C4C0', display: '"Reem Kufi", sans-serif', body: 'Tajawal, sans-serif', dark: 1 },
+    nahas:      { bg: '#1A1210', bg2: '#2A1C16', ink: '#FFEFE2', accent: '#D97A46', accent2: '#E8B04B', muted: '#C2A08C', display: 'Tajawal, sans-serif', body: 'Tajawal, sans-serif', dark: 1 },
+    khut:       { bg: '#111111', bg2: '#1C1C1C', ink: '#FAFAFA', accent: '#FAFAFA', accent2: '#FF4D3D', muted: '#9A9A9A', display: 'Tajawal, sans-serif', body: 'Tajawal, sans-serif', dark: 1 },
+    malak:      { bg: '#0A0A0C', bg2: '#15131A', ink: '#F6EEE0', accent: '#D9BE7F', accent2: '#8E6BB5', muted: '#A79C86', display: '"Aref Ruqaa", serif', body: 'Amiri, serif', dark: 1 },
+    jawhara:    { bg: '#07110F', bg2: '#0D1E1A', ink: '#EAF6F1', accent: '#3FA98C', accent2: '#D9BE7F', muted: '#94B3A9', display: '"Reem Kufi", sans-serif', body: 'Tajawal, sans-serif', dark: 1 },
+    hob:        { bg: '#FFF3F0', bg2: '#FFE0D8', ink: '#40262A', accent: '#E06A6A', accent2: '#F2A65A', muted: '#8E6E6E', display: 'Amiri, serif', body: 'Tajawal, sans-serif' },
+    sama:       { bg: '#EFF6FD', bg2: '#DCEBF9', ink: '#173247', accent: '#2E7DB2', accent2: '#8FC7D8', muted: '#5F7C8E', display: 'Tajawal, sans-serif', body: 'Tajawal, sans-serif' }
+  };
+
+  /* ---------- التصميمات ---------- */
+  var DESIGNS = {
+    layl:       { name: 'ليل', tag: 'ليلي', hero: 'cover', sec: 'glass', orn: 'stars', motion: 'fade' },
+    qamar:      { name: 'قمر', tag: 'ليلي', hero: 'frame', sec: 'bordered', orn: 'stars', motion: 'fade' },
+    ward:       { name: 'ورد', tag: 'رومانسي', hero: 'split', sec: 'cards', orn: 'botanical', motion: 'pop' },
+    yasmin:     { name: 'ياسمين', tag: 'نباتي', hero: 'arch', sec: 'paper', orn: 'botanical', motion: 'tilt' },
+    najma:      { name: 'نجمة', tag: 'كيوت', hero: 'collage', sec: 'bubbles', orn: 'confetti', motion: 'pop' },
+    basma:      { name: 'بسمة', tag: 'كيوت', hero: 'stack', sec: 'cards', orn: 'confetti', motion: 'tilt' },
+    sada:       { name: 'صدى', tag: 'بسيط', hero: 'quote', sec: 'plain', orn: 'geo', motion: 'fade' },
+    khayt:      { name: 'خيط', tag: 'بسيط', hero: 'split', sec: 'timeline', orn: 'geo', motion: 'fade' },
+    waraq:      { name: 'ورق', tag: 'رومانسي', hero: 'quote', sec: 'paper', orn: 'paper', motion: 'fade' },
+    risala:     { name: 'رسالة', tag: 'رومانسي', hero: 'frame', sec: 'paper', orn: 'paper', motion: 'tilt' },
+    turath:     { name: 'تراث', tag: 'تراثي', hero: 'arch', sec: 'bordered', orn: 'pattern', motion: 'fade' },
+    mashrabiya: { name: 'مشربية', tag: 'تراثي', hero: 'frame', sec: 'bordered', orn: 'pattern', motion: 'fade' },
+    nahas:      { name: 'نحاس', tag: 'جريء', hero: 'cover', sec: 'cards', orn: 'geo', motion: 'pop' },
+    khut:       { name: 'خط', tag: 'جريء', hero: 'quote', sec: 'plain', orn: 'waves', motion: 'fade' },
+    malak:      { name: 'ملك', tag: 'فخم', hero: 'cover', sec: 'glass', orn: 'lantern', motion: 'fade' },
+    jawhara:    { name: 'جوهرة', tag: 'فخم', hero: 'frame', sec: 'bordered', orn: 'geo', motion: 'fade' },
+    hob:        { name: 'حب', tag: 'رومانسي', hero: 'stack', sec: 'scraps', orn: 'confetti', motion: 'tilt' },
+    sama:       { name: 'سما', tag: 'بسيط', hero: 'arch', sec: 'glass', orn: 'waves', motion: 'fade' }
+  };
+
+  /* ---------- الأغاني ---------- */
+  var MUS = {
+    layl: { maqam: 'bayati', bpm: 64, lead: 'bell', pad: 'glass', perc: 0.1, arp: 'bell' },
+    qamar: { maqam: 'rast', bpm: 60, lead: 'ney', pad: 'strings', perc: 0.12, arp: 'harp' },
+    ward: { maqam: 'nahawand', bpm: 74, lead: 'piano', pad: 'felt', perc: 0.18, arp: 'piano' },
+    yasmin: { maqam: 'kurd', bpm: 66, lead: 'flute', pad: 'strings', perc: 0.15, arp: 'harp' },
+    najma: { maqam: 'hijaz', bpm: 92, lead: 'mizmar', pad: 'strings', perc: 0.8, arp: 'oud' },
+    basma: { maqam: 'nahawand', bpm: 84, lead: 'bell', pad: 'felt', perc: 0.4, arp: 'bell' },
+    sada: { maqam: 'kurd', bpm: 70, lead: 'piano', pad: 'felt', perc: 0.1, arp: 'piano' },
+    khayt: { maqam: 'nahawand', bpm: 62, lead: 'guitar', pad: 'cello', perc: 0.1, arp: 'guitar' },
+    waraq: { maqam: 'bayati', bpm: 58, lead: 'ney', pad: 'cello', perc: 0.08, arp: 'harp' },
+    risala: { maqam: 'rast', bpm: 56, lead: 'piano', pad: 'felt', perc: 0.06, arp: 'piano' },
+    turath: { maqam: 'hijaz', bpm: 72, lead: 'oud', pad: 'strings', perc: 0.55, arp: 'oud' },
+    mashrabiya: { maqam: 'saba', bpm: 68, lead: 'ney', pad: 'strings', perc: 0.3, arp: 'harp' },
+    nahas: { maqam: 'hijaz', bpm: 88, lead: 'mizmar', pad: 'strings', perc: 0.7, arp: 'oud' },
+    khut: { maqam: 'kurd', bpm: 80, lead: 'guitar', pad: 'cello', perc: 0.35, arp: 'guitar' },
+    malak: { maqam: 'rast', bpm: 62, lead: 'ney', pad: 'strings', perc: 0.14, arp: 'harp' },
+    jawhara: { maqam: 'bayati', bpm: 66, lead: 'bell', pad: 'glass', perc: 0.16, arp: 'bell' },
+    hob: { maqam: 'nahawand', bpm: 70, lead: 'piano', pad: 'felt', perc: 0.2, arp: 'piano' },
+    sama: { maqam: 'rast', bpm: 68, lead: 'flute', pad: 'waves', perc: 0.22, arp: 'harp' }
+  };
+
+  function styleOf(id) {
+    var t = T[id];
+    if (!t) return null;
+    return {
+      bg: t.bg, bg2: t.bg2, ink: t.ink, accent: t.accent, accent2: t.accent2 || t.accent,
+      muted: t.muted, display: t.display, body: t.body, photo: true,
+      dark: !!t.dark, light: !!t.light,
+      orn: { stars: 'confetti', botanical: 'botanical', confetti: 'confetti', geo: 'deco', pattern: 'frame', paper: 'paper', lantern: 'blobs', waves: 'waves' }[(DESIGNS[id] || {}).orn] || 'rule'
+    };
+  }
+  function musicOf(id) {
+    var m = MUS[id];
+    return m ? { maqam: m.maqam, root: 55 + (id.length % 5), bpm: m.bpm, prog: [0, 5, 3, 4], lead: m.lead, pad: m.pad, perc: m.perc, arp: m.arp } : null;
+  }
+
+  /* ---------- بناء الأقسام ---------- */
+  function progList(d, cls) {
+    if (!d.ag || !d.ag.length) return '';
+    return '<ul class="' + cls + '">' + d.ag.map(function (r) {
+      return '<li><b>' + r[0] + '</b><span>' + r[1] + '</span>' + (r[2] ? '<i>' + r[2] + '</i>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function sections(d, H, cfg) {
+    var p = H.photos();
+    var box = function (title, body, extra) {
+      return '<section class="v2-sec v2-sec--' + cfg.sec + (extra ? ' ' + extra : '') + '">' +
+        '<h2 class="v2-h">' + title + '</h2>' + body + '</section>';
+    };
+    var out = '';
+    out += box('المكان', '<p class="v2-big">' + H.esc(d.vn) + '</p><p class="v2-small">' + H.esc(d.va) + '</p>' + H.mapHTML('v2-map'));
+    if (d.msg) out += box('كلمة', '<p class="v2-msg">' + H.esc(d.msg) + '</p>');
+    if (d.ag && d.ag.length) out += box('البرنامج', progList(d, 'v2-prog'));
+    out += box('صور', H.gridHTML(p.slice(1, 5), 'v2-gal'));
+    out += '<section class="v2-sec v2-sec--' + cfg.sec + ' v2-sec--rsvp" id="v2-rsvp"><h2 class="v2-h">أكد حضورك</h2>' + H.rsvpHTML() + '</section>';
+    return out;
+  }
+
+  function hero(d, H, cfg) {
+    var p = H.photos();
+    var D = H.D;
+    var names = H.esc(d.g) + ' <span class="v2-and">و</span> ' + H.esc(d.b);
+    var date = D.fmtDate(d.t);
+    var cd = '<div class="v2-cd">' + H.cdCells('v2-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div>';
+    var img = function (i, cls) { return '<img class="' + (cls || '') + '" src="' + p[i].src + '" alt="' + p[i].alt + '" data-lb="' + i + '"' + (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">'; };
+
+    if (cfg.hero === 'cover') {
+      return '<header class="v2-hero v2-hero--cover">' + img(0, 'v2-hero__bg') +
+        '<div class="v2-hero__in"><p class="v2-kicker">دعوة فرح</p><h1 class="v2-names">' + names + '</h1>' +
+        '<p class="v2-date">' + date + '</p><p class="v2-place">' + H.esc(d.vn) + '</p></div>' + cd + '</header>';
+    }
+    if (cfg.hero === 'split') {
+      return '<header class="v2-hero v2-hero--split"><figure class="v2-hero__ph">' + img(0) + '</figure>' +
+        '<div class="v2-hero__txt"><p class="v2-kicker">دعوة فرح</p><h1 class="v2-names">' + names + '</h1>' +
+        '<p class="v2-date">' + date + '</p><p class="v2-place">' + H.esc(d.vn) + '</p></div>' + cd + '</header>';
+    }
+    if (cfg.hero === 'arch') {
+      return '<header class="v2-hero v2-hero--arch"><figure class="v2-hero__arch">' + img(0) + '</figure>' +
+        '<p class="v2-kicker">دعوة فرح</p><h1 class="v2-names">' + names + '</h1>' +
+        '<p class="v2-date">' + date + '</p><p class="v2-place">' + H.esc(d.vn) + '</p>' + cd + '</header>';
+    }
+    if (cfg.hero === 'collage') {
+      return '<header class="v2-hero v2-hero--collage"><div class="v2-collage">' +
+        '<figure class="v2-collage__a">' + img(0) + '</figure><figure class="v2-collage__b">' + img(1) + '</figure>' +
+        '<figure class="v2-collage__c">' + img(2) + '</figure></div>' +
+        '<h1 class="v2-names">' + names + '</h1><p class="v2-date">' + date + ' · ' + H.esc(d.vn) + '</p>' + cd + '</header>';
+    }
+    if (cfg.hero === 'stack') {
+      return '<header class="v2-hero v2-hero--stack"><div class="v2-stack">' +
+        '<div class="v2-stack__card v2-stack__card--1"><p class="v2-kicker">دعوة فرح</p><h1 class="v2-names">' + names + '</h1>' +
+        '<p class="v2-date">' + date + '</p></div>' +
+        '<figure class="v2-stack__card v2-stack__card--2">' + img(0) + '</figure>' +
+        '<div class="v2-stack__card v2-stack__card--3"><p class="v2-place">' + H.esc(d.vn) + '</p>' + cd + '</div>' +
+        '</div></header>';
+    }
+    if (cfg.hero === 'quote') {
+      return '<header class="v2-hero v2-hero--quote"><p class="v2-kicker">دعوة فرح</p>' +
+        '<h1 class="v2-names">' + names + '</h1>' +
+        '<blockquote class="v2-quote">' + H.esc(d.msg || 'وجودكم هو أجمل هدية.') + '</blockquote>' +
+        '<p class="v2-date">' + date + '</p><p class="v2-place">' + H.esc(d.vn) + '</p>' + cd + '</header>';
+    }
+    /* frame */
+    return '<header class="v2-hero v2-hero--frame"><div class="v2-frame"><div class="v2-frame__in">' + img(0) + '</div></div>' +
+      '<p class="v2-kicker">دعوة فرح</p><h1 class="v2-names">' + names + '</h1>' +
+      '<p class="v2-date">' + date + '</p><p class="v2-place">' + H.esc(d.vn) + '</p>' + cd + '</header>';
+  }
+
+  function build(d, H) {
+    var cfg = DESIGNS[d.d];
+    if (!cfg) return null;
+    return '<div class="v2 v2--' + d.d + ' v2-orn--' + cfg.orn + ' v2-mo--' + cfg.motion + '">' +
+      hero(d, H, cfg) +
+      '<main class="v2-main">' + sections(d, H, cfg) + '</main>' +
+      '<footer class="v2-foot">' + H.esc(d.g) + ' و ' + H.esc(d.b) + ' · ألف مبروك</footer>' +
+      '</div>';
+  }
+
+  return { DESIGNS: DESIGNS, THEMES: T, build: build, styleOf: styleOf, musicOf: musicOf, ids: Object.keys(DESIGNS) };
 })();
