@@ -39,6 +39,7 @@
   .switch { display: flex; align-items: center; gap: 8px; font-size: 14px; }
   .switch input { width: 20px; height: 20px; accent-color: var(--gold); }
 </style>
+<link rel="stylesheet" href="collection.css?v=3">
 </head>
 <body>
 <header class="hdr">
@@ -85,8 +86,10 @@
   </section>
 </main>
 
-<script src="core.js?v=1"></script>
+<script src="core.js?v=3"></script>
+<script src="collection.js?v=3"></script>
 <script src="extra.js?v=1"></script>
+<script src="party-media.js?v=3"></script>
 <script>
 (function () {
   var D = window.DA3WA;
@@ -147,7 +150,7 @@
     }
     btn.disabled = true;
     out.innerHTML = '';
-    status.textContent = 'بنسجل الفيديو… سيب الصفحة مفتوحة.';
+    status.textContent = 'بنجهّز الفيديو ١٠٨٠ × ١٩٢٠… سيب الصفحة مفتوحة.';
     var withAudio = document.getElementById('st-audio').checked;
     window.STUDIO.makeVideo(d, { audio: withAudio }, function (t) {
       bar.style.width = Math.round(t * 100) + '%';
@@ -157,7 +160,7 @@
       window.__lastVideo = { size: res.blob.size, ext: res.ext, mime: res.mime };
       var name = 'da3wa-' + design.id + '.' + res.ext;
       out.innerHTML = '<video src="' + url + '" controls playsinline></video>' +
-        '<a class="btn" download="' + name + '" href="' + url + '">حمّل الفيديو (' + Math.round(res.blob.size / 1048576 * 10) / 10 + ' ميجا)</a>' +
+        '<a class="btn" download="' + name + '" href="' + url + '">حمّل الفيديو (' + D.ar(Math.round(res.blob.size / 1048576 * 10) / 10) + ' ميجا)</a>' +
         '<p class="hint">لو التحميل مش بيبدأ على الآيفون، اضغط مطولاً على الفيديو و اختار «حفظ في الصور».</p>';
       status.textContent = 'الفيديو جاهز.';
       btn.disabled = false;
