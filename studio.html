@@ -65,7 +65,7 @@
 
   <section class="st__sec">
     <h2>أغنية الدعوة</h2>
-    <p class="hint" id="st-music-info">لحن رومانسي بيتألف جوه المتصفح — مقام و سرعة مختلفين لكل تصميم. مفيش غنا بصوت بشري.</p>
+    <p class="hint" id="st-music-info">زفّة مصرية أصلية بالطبلة والدربكة وصوت مزمار مولّد. من غير غنا.</p>
     <div class="st__row">
       <button class="btn btn--ghost" type="button" id="st-play">سمّع اللحن</button>
       <a class="btn" id="st-dl" href="#" download>حمّل الأغنية (WAV)</a>
@@ -124,7 +124,7 @@
     var mspec = window.MUSIC && window.MUSIC.spec(d.d);
     if (!mspec) return;
     var names = { rast: 'راست', bayati: 'بياتي', hijaz: 'حجاز', nahawand: 'نهاوند', kurd: 'كرد', saba: 'صبا' };
-    info.textContent = 'مقام ' + (names[mspec.maqam] || mspec.maqam) + ' · ' + mspec.bpm + ' نبضة/دقيقة · ' + Math.round(window.MUSIC.LOOP) + ' ثانية بتتكرر. مفيش غنا بصوت بشري.';
+    info.textContent = 'زفّة مصرية بالطبلة والدربكة وصوت مزمار مولّد · مقام ' + (names[mspec.maqam] || mspec.maqam) + ' · ' + D.ar(mspec.bpm) + ' نبضة في الدقيقة. من غير غنا.';
     playBtn.addEventListener('click', function () {
       if (window.MUSIC.isPlaying()) { window.MUSIC.stop(); playBtn.textContent = 'سمّع اللحن'; st.textContent = ''; return; }
       st.textContent = 'بنجهّز اللحن…';
