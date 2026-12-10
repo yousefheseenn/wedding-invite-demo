@@ -721,6 +721,16 @@ window.STUDIO = (function () {
     ctx.restore();
   }
 
+  function sepMark(ctx, x, y, r, color, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+    ctx.fillStyle = color;
+    ctx.translate(x, y);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillRect(-r, -r, r * 2, r * 2);
+    ctx.restore();
+  }
+
   function wrap(ctx, str, maxW, size, font) {
     ctx.save(); ctx.font = '400 ' + Math.round(size) + 'px ' + font; ctx.direction = 'rtl';
     var words = String(str || '').split(/\s+/), lines = [], line = '';
@@ -797,7 +807,7 @@ window.STUDIO = (function () {
     var sq = mode === 'square';
     var yN = sq ? H * 0.33 : y;
     text(ctx, d.g, cx, yN, { size: ns, font: s.display, color: ink, weight: 700 });
-    text(ctx, 'و', cx, yN + ns * (sq ? 0.6 : 0.72), { size: ns * 0.44, font: s.body, color: accent, weight: 400 });
+    sepMark(ctx, cx, yN + ns * (sq ? 0.34 : 0.5), W * 0.01, accent, a1);
     text(ctx, d.b, cx, yN + ns * (sq ? 1.32 : 1.5), { size: ns, font: s.display, color: ink, weight: 700 });
     ctx.restore();
 
