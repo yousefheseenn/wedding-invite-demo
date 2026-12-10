@@ -62,7 +62,7 @@ ul, ol { padding: 0; list-style: none; }
 .hero__glow { position: absolute; inset-inline: 0; top: -120px; height: 340px; background: radial-gradient(closest-side, rgba(200,162,74,.35), transparent); filter: blur(20px); pointer-events: none; }
 .hero__in { position: relative; }
 .hero__kicker { font-size: 12px; letter-spacing: .3em; color: var(--gold); }
-.hero__title { font-family: var(--display); font-size: clamp(34px, 10vw, 60px); line-height: 1.35; margin-top: 10px; }
+.hero__title { font-family: var(--display); font-size: clamp(34px, 10vw, 60px); line-height: 1.35; margin-top: 10px; word-spacing: .18em; }
 .hero__title em { font-style: normal; color: var(--gold-soft); }
 .hero__sub { max-width: 44ch; margin: 14px auto 0; color: #DCCDB6; font-size: 16px; }
 .hero__cta { display: grid; gap: 10px; margin: 22px auto 0; max-width: 360px; }
@@ -82,7 +82,7 @@ ul, ol { padding: 0; list-style: none; }
 .sec { padding: 52px 0; }
 .sec--alt { background: #F5EFE4; border-block: 1px solid var(--line); }
 .sec__kicker { font-size: 12px; letter-spacing: .26em; color: var(--gold); text-align: center; }
-.sec__title { font-family: var(--display); font-size: clamp(26px, 6.4vw, 40px); line-height: 1.4; text-align: center; margin-top: 6px; }
+.sec__title { font-family: var(--display); font-size: clamp(26px, 6.4vw, 40px); line-height: 1.4; text-align: center; margin-top: 6px; word-spacing: .16em; }
 .sec__sub { text-align: center; color: var(--muted); max-width: 46ch; margin: 10px auto 0; font-size: 15px; }
 
 /* ---------- design cards ---------- */
@@ -94,7 +94,7 @@ ul, ol { padding: 0; list-style: none; }
 .card__prev iframe { position: absolute; top: 0; right: 0; width: 390px; height: 760px; border: 0; transform-origin: top right; transform: scale(var(--s, .45)); pointer-events: none; }
 .card__body { padding: 14px 16px 16px; display: grid; gap: 6px; }
 .card__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.card__name { font-family: var(--display); font-size: 22px; }
+.card__name { font-family: var(--display); font-size: 22px; word-spacing: .1em; }
 .card__tag { font-size: 12px; color: var(--gold); border: 1px solid rgba(200,162,74,.5); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 .card__desc { font-size: 14px; color: var(--muted); min-height: 3.2em; }
 .card__sw { display: flex; gap: 4px; }
@@ -125,7 +125,7 @@ ul, ol { padding: 0; list-style: none; }
 .plan { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; gap: 12px; align-content: start; }
 .plan--hot { border-color: var(--gold); box-shadow: 0 12px 30px rgba(200,162,74,.16); }
 .plan__badge { position: absolute; top: -12px; inset-inline-start: 18px; background: var(--gold); color: #17120C; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
-.plan h3 { font-family: var(--display); font-size: 24px; }
+.plan h3 { font-family: var(--display); font-size: 24px; word-spacing: .1em; }
 .plan ul { display: grid; gap: 8px; font-size: 14px; color: #3B332B; }
 .plan li { padding-inline-start: 20px; position: relative; }
 .plan li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--gold); font-weight: 700; }
