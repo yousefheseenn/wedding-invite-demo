@@ -56,6 +56,7 @@ video{width:100%;max-width:320px;border-radius:14px;border:1px solid var(--line)
 .lnk{word-break:break-all;direction:ltr;text-align:left;font-size:12px;color:var(--gold2)}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="collection.css?v=3">
 </head>
 <body>
 
@@ -86,12 +87,49 @@ video{width:100%;max-width:320px;border-radius:14px;border:1px solid var(--line)
         <label>التاريخ<input id="f-t" type="date" value="2027-03-12"></label>
         <label>الساعة<input id="f-h" type="time" value="19:00"></label>
         <label>اسم المكان<input id="f-vn" value="قصر الماريوت"></label>
-        <label>رقم واتساب<input id="f-ph" value="+201102906890" dir="ltr"></label>
+        <label>رقم واتساب للتأكيد<input id="f-ph" dir="ltr" inputmode="tel" placeholder="الرقم بمفتاح البلد"></label>
+        <label>عنوان المكان<input id="f-va" value="شارع سرايا الجزيرة، الزمالك، القاهرة"></label>
+        <label>عبارة البحث على الخريطة<input id="f-mq" placeholder="لو فاضية، هنبحث بالاسم والعنوان"></label>
+        <label>آخر يوم لتأكيد الحضور<input id="f-rb" type="date"></label>
+        <label>عنوان الغلاف<input id="f-kicker" placeholder="حسب التصميم"></label>
+        <label>التعليق على الصورة<input id="f-caption" value="احفظوا التاريخ"></label>
+        <label>نص زر التأكيد<input id="f-cta" value="أكد حضورك"></label>
+        <label>عنوان قسم المكان<input id="f-venueTitle" value="مكان الفرح"></label>
+        <label>عنوان قسم الصور<input id="f-galleryTitle" value="من الألبوم"></label>
+        <label>عنوان قسم البرنامج<input id="f-agendaTitle" value="برنامج الليلة"></label>
+        <label>عنوان قسم تأكيد الحضور<input id="f-rsvpTitle" value="تأكيد الحضور"></label>
+        <label>نص ختام الدعوة والفيديو<input id="f-closing" value="مستنيين نفرح معاكم"></label>
       </div>
+      <fieldset class="party-editor">
+        <legend>الرسالة والصور والأقسام</legend>
+        <label>رسالة للضيوف<textarea id="f-msg" rows="2">وجودكم هو أجمل هدية. مستنيينكم تشاركونا الليلة.</textarea></label>
+        <label>روابط الصور، رابط HTTPS في كل سطر. لو فاضية هنستخدم صور المعاينة.<textarea id="f-photos" rows="3" dir="ltr"></textarea></label>
+        <div class="party-toggles">
+          <label><input id="f-showClock" type="checkbox" checked> العداد</label>
+          <label><input id="f-showVenue" type="checkbox" checked> المكان والخريطة</label>
+          <label><input id="f-showGallery" type="checkbox" checked> ألبوم الصور</label>
+          <label><input id="f-showAgenda" type="checkbox" checked> البرنامج</label>
+          <label><input id="f-showRsvp" type="checkbox" checked> تأكيد الحضور</label>
+          <label><input id="f-showMusic" type="checkbox" checked> الموسيقى</label>
+        </div>
+      </fieldset>
+      <fieldset class="party-editor">
+        <legend>برنامج الفرح</legend>
+        <div class="party-agenda" id="agenda-rows"></div>
+        <button class="btn btn--g btn--sm" type="button" id="agenda-add">أضف فقرة</button>
+      </fieldset>
+      <fieldset class="party-editor">
+        <legend>عنوان الدعوة القصير</legend>
+        <label>اسم الرابط بالإنجليزي، تقدر تعدّله<input id="f-slug" dir="ltr" placeholder="omar-layla" maxlength="60"></label>
+        <p class="hint">ملف HTML واحد للنشر اليدوي. اللينك هيشتغل بعد ما ترفع الملف على GitHub Pages.</p>
+        <label><input id="f-replace" type="checkbox"> تحديث دعوة منشورة بنفس العنوان</label>
+        <p class="hint" id="export-path" dir="ltr"></p>
+      </fieldset>
       <div class="acts">
-        <button class="btn" type="button" id="a-invite">اعمل لينك الدعوة</button>
+        <button class="btn" type="button" id="a-export">نزّل ملف الدعوة</button>
+        <button class="btn btn--g" type="button" id="a-invite">عاين الدعوة قبل النشر</button>
         <button class="btn btn--g" type="button" id="a-img">ولّد الصور (٤)</button>
-        <button class="btn btn--g" type="button" id="a-vid">ولّد الفيديو (١٢ث)</button>
+        <button class="btn btn--g" type="button" id="a-vid">ولّد الفيديو (١١ ثانية)</button>
       </div>
       <div class="out" id="o-link" hidden>
         <a class="btn btn--sm" id="o-open" target="_blank" rel="noopener">افتح الدعوة</a>
@@ -106,8 +144,11 @@ video{width:100%;max-width:320px;border-radius:14px;border:1px solid var(--line)
   </main>
 </div>
 
-<script src="core.js?v=1"></script>
+<script src="core.js?v=3"></script>
+<script src="collection.js?v=3"></script>
 <script src="extra.js?v=1"></script>
-<script src="admin.js?v=1"></script>
+<script src="party-media.js?v=3"></script>
+<script src="invite-export.js?v=3"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>
