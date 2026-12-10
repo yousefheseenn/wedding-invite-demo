@@ -1,0 +1,956 @@
+/* da3wa — تصميمات "كيوت" مصرية: ورق و قصاصات و كروت و حركة خفيفة.
+   كل تصميم هنا ليه ترتيب و عناصر و حركة مختلفة، مش لون مختلف بس. */
+window.CUTE = (function () {
+  'use strict';
+
+  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  function cover(p, i, extra) {
+    return '<img src="' + p[i].src + '" alt="' + p[i].alt + '" loading="lazy" decoding="async" data-lb="' + i + '"' + (extra || '') + '>';
+  }
+
+  function progRows(d, cls) {
+    if (!d.ag || !d.ag.length) return '';
+    return '<ul class="' + cls + '">' + d.ag.map(function (r) {
+      return '<li><b>' + r[0] + '</b><span>' + r[1] + '</span>' + (r[2] ? '<i>' + r[2] + '</i>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  /* ================= ١. شربات — بولارويد و شرايط ورق ================= */
+  function sharbat(d, H) {
+    var p = H.photos();
+    var D = H.D;
+    return '<div class="sb">' +
+      '<header class="sb-hero">' +
+        '<div class="sb-pol">' + cover(p, 0) + '<span class="sb-tape sb-tape--a"></span><span class="sb-tape sb-tape--b"></span>' +
+          '<figcaption>هنتجوز!</figcaption></div>' +
+        '<h1 class="sb-names">' + H.esc(d.g) + ' <span>و</span> ' + H.esc(d.b) + '</h1>' +
+        '<div class="sb-stamp"><b>' + D.ar(parseInt(d.t.slice(8, 10), 10)) + '</b><span>' + MONTHS[parseInt(d.t.slice(5, 7), 10) - 1] + ' ' + D.ar(parseInt(d.t.slice(0, 4), 10)) + '</span></div>' +
+        '<p class="sb-where">' + H.esc(d.vn) + ' · ' + H.esc(d.va.split('،')[1] || d.va) + '</p>' +
+      '</header>' +
+      '<div class="sb-cd">' + H.cdCells('sb-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div>' +
+      '<main class="sb-main">' +
+        '<section class="sb-note sb-note--a"><h2>مكان الفرح</h2><p class="sb-line">' + H.esc(d.vn) + '</p>' +
+          '<p class="sb-small">' + H.esc(d.va) + '</p>' + H.mapHTML() + '</section>' +
+        (d.msg ? '<section class="sb-note sb-note--b"><h2>كلمة مننا</h2><p class="sb-msg">' + H.esc(d.msg) + '</p></section>' : '') +
+        (d.ag && d.ag.length ? '<section class="sb-note sb-note--a"><h2>الليلة هتمشي إزاي</h2>' + progRows(d, 'sb-prog') + '</section>' : '') +
+        '<section class="sb-note sb-note--b"><h2>صورنا</h2>' + H.gridHTML(p.slice(1, 5), 'sb-gal') + '</section>' +
+        '<section class="sb-note sb-note--rsvp" id="sb-rsvp"><h2>تعالى؟</h2>' + H.rsvpHTML() + '</section>' +
+      '</main>' +
+      '<footer class="sb-foot">' + H.esc(d.g) + ' و ' + H.esc(d.b) + ' · مستنيينك</footer>' +
+      '</div>';
+  }
+
+  /* ================= ٢. حلاوة — قصاصات و مسار منقّط ================= */
+  function halawa(d, H) {
+    var p = H.photos();
+    var D = H.D;
+    var stops = [];
+    stops.push('<section class="hl-stop"><span class="hl-dot">١</span><div class="hl-scrap hl-scrap--r">' +
+      '<h2 class="hl-h">مكان الفرح</h2><p class="hl-big">' + H.esc(d.vn) + '</p><p class="hl-small">' + H.esc(d.va) + '</p>' + H.mapHTML() + '</div></section>');
+    if (d.ag && d.ag.length) {
+      stops.push('<section class="hl-stop"><span class="hl-dot">٢</span><div class="hl-scrap hl-scrap--l">' +
+        '<h2 class="hl-h">برنامج الليلة</h2>' + progRows(d, 'hl-prog') + '</div></section>');
+    }
+    stops.push('<section class="hl-stop"><span class="hl-dot">٣</span><div class="hl-scrap hl-scrap--r">' +
+      '<h2 class="hl-h">صور</h2>' + H.gridHTML(p.slice(1, 5), 'hl-gal') + '</div></section>');
+    stops.push('<section class="hl-stop hl-stop--end" id="hl-rsvp"><span class="hl-dot">٤</span><div class="hl-scrap hl-scrap--l">' +
+      '<h2 class="hl-h">أكد حضورك</h2>' + H.rsvpHTML() + '</div></section>');
+    return '<div class="hl">' +
+      '<header class="hl-hero">' +
+        '<span class="hl-torn">ألف مبروك</span>' +
+        '<h1 class="hl-names">' + H.esc(d.g) + '<em>و</em>' + H.esc(d.b) + '</h1>' +
+        '<p class="hl-when">' + D.fmtDate(d.t) + '</p>' +
+        '<div class="hl-photo">' + cover(p, 0) + '</div>' +
+        '<div class="hl-cd">' + H.cdCells('hl-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div>' +
+        '<button class="hl-jump" type="button" data-goto="#hl-rsvp">يلا بينا</button>' +
+      '</header>' +
+      '<main class="hl-trail">' + stops.join('') + '</main>' +
+      '<footer class="hl-foot">' + H.esc(d.g) + ' و ' + H.esc(d.b) + ' — ألف مبروك</footer>' +
+      '</div>';
+  }
+
+  /* ================= ٣. فانوس — فوانيس معلقة ================= */
+  function fanous(d, H) {
+    var p = H.photos();
+    var D = H.D;
+    function lamp(cls) {
+      return '<svg class="fn-lamp ' + cls + '" viewBox="0 0 40 60" aria-hidden="true">' +
+        '<path d="M20 2v8" stroke="currentColor" stroke-width="2" fill="none"/>' +
+        '<path d="M12 10h16l-2 6H14z" fill="currentColor" opacity=".85"/>' +
+        '<path d="M11 16h18l-3 26a6 6 0 0 1-12 0z" fill="currentColor" opacity=".28"/>' +
+        '<path d="M11 16h18l-3 26a6 6 0 0 1-12 0z" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+        '<path d="M20 46v8M15 54h10" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+    }
+    return '<div class="fn">' +
+      '<div class="fn-string">' + lamp('fn-lamp--1') + lamp('fn-lamp--2') + lamp('fn-lamp--3') + '</div>' +
+      '<header class="fn-hero">' +
+        '<div class="fn-card">' +
+          '<span class="fn-thread"></span>' +
+          '<p class="fn-kicker">دعوة فرح</p>' +
+          '<h1 class="fn-names">' + H.esc(d.g) + ' <span>و</span> ' + H.esc(d.b) + '</h1>' +
+          '<p class="fn-date">' + D.fmtDate(d.t) + '</p>' +
+          '<div class="fn-photo">' + cover(p, 0) + '</div>' +
+        '</div>' +
+        '<div class="fn-cd">' + H.cdCells('fn-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div>' +
+      '</header>' +
+      '<main class="fn-main">' +
+        '<section class="fn-hang"><span class="fn-hang__s"></span><div class="fn-box">' +
+          '<h2>المكان</h2><p class="fn-big">' + H.esc(d.vn) + '</p><p class="fn-small">' + H.esc(d.va) + '</p>' + H.mapHTML() + '</div></section>' +
+        (d.ag && d.ag.length ? '<section class="fn-hang fn-hang--alt"><span class="fn-hang__s"></span><div class="fn-box">' +
+          '<h2>البرنامج</h2>' + progRows(d, 'fn-prog') + '</div></section>' : '') +
+        '<section class="fn-hang"><span class="fn-hang__s"></span><div class="fn-box">' +
+          '<h2>صور</h2>' + H.gridHTML(p.slice(1, 5), 'fn-gal') + '</div></section>' +
+        '<section class="fn-hang" id="fn-rsvp"><span class="fn-hang__s"></span><div class="fn-box">' +
+          '<h2>نورتنا؟</h2>' + H.rsvpHTML() + '</div></section>' +
+      '</main>' +
+      '<footer class="fn-foot">' + H.esc(d.g) + ' و ' + H.esc(d.b) + ' · كل سنة و انتوا طيبين</footer>' +
+      '</div>';
+  }
+
+  /* ================= ٤. عروسة — سكرابوك و ستيكرز ================= */
+  function arousa(d, H) {
+    var p = H.photos();
+    var D = H.D;
+    var cards = p.slice(0, 4).map(function (x, i) {
+      return '<figure class="ar-card ar-card--' + (i + 1) + '">' + cover(p, i) + '<span class="ar-tape"></span></figure>';
+    }).join('');
+    return '<div class="ar">' +
+      '<header class="ar-hero">' +
+        '<span class="ar-sticker ar-sticker--1">ألف مبروك</span>' +
+        '<h1 class="ar-names">' + H.esc(d.g) + ' <i>&</i> ' + H.esc(d.b) + '</h1>' +
+        '<div class="ar-stampbox"><span>احفظوا التاريخ</span><b>' + D.fmtDate(d.t) + '</b></div>' +
+        '<div class="ar-collage">' + cards + '</div>' +
+        '<p class="ar-arrow">شوفوا التفاصيل تحت<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M6 4c10 18 24 26 44 28M40 24l10 8-12 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></p>' +
+      '</header>' +
+      '<main class="ar-main">' +
+        '<div class="ar-cd">' + H.cdCells('ar-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div>' +
+        '<section class="ar-sec"><h2 class="ar-h"><span>المكان</span></h2><p class="ar-big">' + H.esc(d.vn) + '</p><p class="ar-small">' + H.esc(d.va) + '</p>' + H.mapHTML() + '</section>' +
+        (d.msg ? '<section class="ar-sec"><h2 class="ar-h"><span>كلمة</span></h2><p class="ar-msg">' + H.esc(d.msg) + '</p></section>' : '') +
+        (d.ag && d.ag.length ? '<section class="ar-sec"><h2 class="ar-h"><span>البرنامج</span></h2>' + progRows(d, 'ar-prog') + '</section>' : '') +
+        '<section class="ar-sec"><h2 class="ar-h"><span>صور</span></h2>' + H.gridHTML(p.slice(1, 5), 'ar-gal') + '</section>' +
+        '<section class="ar-sec ar-rsvp" id="ar-rsvp"><h2 class="ar-h"><span>تعالى</span></h2>' + H.rsvpHTML() + '</section>' +
+      '</main>' +
+      '<footer class="ar-foot">' + H.esc(d.g) + ' و ' + H.esc(d.b) + '</footer>' +
+      '</div>';
+  }
+
+  /* ================= ٥. نعناع — فقاعات كلام ================= */
+  function naanaa(d, H) {
+    var p = H.photos();
+    var D = H.D;
+    function bub(tag, body, cls, id) {
+      return '<section class="nn-bub ' + cls + '"' + (id ? ' id="' + id + '"' : '') + '>' +
+        '<span class="nn-tag">' + tag + '</span>' + body + '</section>';
+    }
+    return '<div class="nn">' +
+      '<header class="nn-hero">' +
+        '<div class="nn-face">' + cover(p, 0) + '</div>' +
+        '<div class="nn-say">' + H.esc(d.g) + ' و ' + H.esc(d.b) + ' بيتجوزوا!</div>' +
+        '<p class="nn-date">' + D.fmtDate(d.t) + '</p>' +
+        '<div class="nn-cd">' + H.cdCells('nn-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div>' +
+      '</header>' +
+      '<main class="nn-main">' +
+        bub('فين؟', '<p class="nn-big">' + H.esc(d.vn) + '</p><p class="nn-small">' + H.esc(d.va) + '</p>' + H.mapHTML(), 'nn-bub--a') +
+        (d.ag && d.ag.length ? bub('البرنامج', progRows(d, 'nn-prog'), 'nn-bub--b') : '') +
+        bub('صور', H.gridHTML(p.slice(1, 5), 'nn-gal'), 'nn-bub--a') +
+        bub('هتيجي؟', H.rsvpHTML(), 'nn-bub--rsvp', 'nn-rsvp') +
+      '</main>' +
+      '<footer class="nn-foot">' + H.esc(d.g) + ' و ' + H.esc(d.b) + ' — مستنيين ردك</footer>' +
+      '</div>';
+  }
+
+  /* ================= ٦. بلدي — نقشة و تذاكر ================= */
+  function baladi(d, H) {
+    var p = H.photos();
+    var D = H.D;
+    var band = '<div class="bl-band" aria-hidden="true"></div>';
+    return '<div class="bl">' +
+      band +
+      '<header class="bl-hero">' +
+        '<p class="bl-kicker">دعوة فرح</p>' +
+        '<h1 class="bl-names">' + H.esc(d.g) + '<span>و</span>' + H.esc(d.b) + '</h1>' +
+        '<div class="bl-arch">' + cover(p, 0) + '</div>' +
+        '<p class="bl-when">' + D.fmtDate(d.t) + ' · ' + H.esc(d.vn) + '</p>' +
+      '</header>' +
+      '<main class="bl-main">' +
+        '<section class="bl-card"><h2 class="bl-h">العداد</h2><div class="bl-cd">' + H.cdCells('bl-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div></section>' +
+        '<section class="bl-card"><h2 class="bl-h">المكان</h2><p class="bl-big">' + H.esc(d.vn) + '</p><p class="bl-small">' + H.esc(d.va) + '</p>' + H.mapHTML() + '</section>' +
+        (d.ag && d.ag.length ? '<section class="bl-card"><h2 class="bl-h">البرنامج</h2>' + progRows(d, 'bl-prog') + '</section>' : '') +
+        '<section class="bl-card"><h2 class="bl-h">صور</h2>' + H.gridHTML(p.slice(1, 5), 'bl-gal') + '</section>' +
+        '<section class="bl-ticket" id="bl-rsvp"><div class="bl-ticket__stub"><b>تذكرة</b><span>دخول</span></div>' +
+          '<div class="bl-ticket__body"><h2 class="bl-h">أكد حضورك</h2>' + H.rsvpHTML() + '</div></section>' +
+      '</main>' +
+      band +
+      '<footer class="bl-foot">' + H.esc(d.g) + ' و ' + H.esc(d.b) + ' · ألف مبروك</footer>' +
+      '</div>';
+  }
+
+  return { sharbat: sharbat, halawa: halawa, fanous: fanous, arousa: arousa, naanaa: naanaa, baladi: baladi };
+})();
+/* موسيقى الدعوة — بتتولد جوه المتصفح بالكامل (Web Audio)، من غير أي ملف جاهز و لا سيرفر.
+   كل تصميم له مقام و سرعة و توزيع مختلف. مفيش غنا بصوت بشري. */
+(function (global) {
+  'use strict';
+
+  var SR = 44100;
+  var LOOP = 32;          // طول الموسيقى للخلفية
+  var VOFF = 3.4;         // من فين يبدأ الفيديو (بعد المقدمة)
+  var VIDEO_LEN = 16;     // بند render كام ثانية للفيديو (أسرع من الـ ٣٢)
+
+  // مقامات (نص درجة بالسيميتون، الربع تون = 0.5)
+  var MAQAM = {
+    rast:     [0, 2, 3.5, 5, 7, 9, 10],
+    bayati:   [0, 1.5, 3, 5, 7, 8, 10],
+    hijaz:    [0, 1, 4, 5, 7, 8, 10],
+    nahawand: [0, 2, 3, 5, 7, 8, 10],
+    kurd:     [0, 1, 3, 5, 7, 8, 10],
+    saba:     [0, 1.5, 3, 4, 6, 8, 10]
+  };
+
+  // هوية موسيقية لكل تصميم
+  var SPECS = {
+    qasr:     { maqam: 'rast',     root: 57, bpm: 68, prog: [0, 4, 5, 3], lead: 'ney',    pad: 'strings', perc: 0.35, arp: 'oud' },
+    baysa:    { maqam: 'nahawand', root: 55, bpm: 72, prog: [0, 5, 3, 4], lead: 'piano',  pad: 'felt',    perc: 0.15, arp: 'piano' },
+    zafla:    { maqam: 'hijaz',    root: 58, bpm: 96, prog: [0, 3, 4, 0], lead: 'mizmar', pad: 'strings', perc: 1.0,  arp: 'oud' },
+    hikaya:   { maqam: 'kurd',     root: 55, bpm: 60, prog: [0, 5, 1, 4], lead: 'guitar', pad: 'cello',   perc: 0.12, arp: 'guitar' },
+    noor:     { maqam: 'bayati',   root: 59, bpm: 76, prog: [0, 4, 5, 2], lead: 'bell',   pad: 'glass',   perc: 0.25, arp: 'bell' },
+    botania:  { maqam: 'rast',     root: 60, bpm: 64, prog: [0, 3, 5, 4], lead: 'flute',  pad: 'strings', perc: 0.18, arp: 'harp' },
+    maraya:   { maqam: 'saba',     root: 56, bpm: 58, prog: [0, 5, 3, 4], lead: 'box',    pad: 'glass',   perc: 0.10, arp: 'box' },
+    bahr:     { maqam: 'nahawand', root: 53, bpm: 66, prog: [0, 4, 3, 5], lead: 'ney',    pad: 'waves',   perc: 0.30, arp: 'harp' },
+    teen:     { maqam: 'kurd',     root: 57, bpm: 84, prog: [0, 3, 4, 5], lead: 'guitar', pad: 'felt',    perc: 0.45, arp: 'guitar' }
+  };
+  var DEFAULT_SPEC = { maqam: 'nahawand', root: 57, bpm: 70, prog: [0, 5, 3, 4], lead: 'piano', pad: 'strings', perc: 0.2, arp: 'piano' };
+
+  function spec(id) {
+    var s = SPECS[id] || DEFAULT_SPEC;
+    return { maqam: s.maqam, root: s.root, bpm: s.bpm, prog: s.prog, lead: s.lead, pad: s.pad, perc: s.perc, arp: s.arp };
+  }
+
+  // عشوائية ثابتة لكل تصميم، عشان نفس العميل يسمع نفس اللحن كل مرة
+  function rng(seedStr) {
+    var h = 2166136261;
+    for (var i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+    var a = h >>> 0;
+    return function () {
+      a += 0x6D2B79F5; var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  // درجة المقام -> هامش (سيميتون) فوق الجذر
+  function deg(scale, i) {
+    var n = scale.length, oct = Math.floor(i / n), k = i - oct * n;
+    return scale[k] + 12 * oct;
+  }
+
+  function Ctor() {
+    return global.OfflineAudioContext || global.webkitOfflineAudioContext;
+  }
+
+  function impulse(ctx, sec, decay) {
+    var len = Math.floor(ctx.sampleRate * sec);
+    var buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) {
+      var d = buf.getChannelData(c);
+      var r = rng('ir' + c)();
+      for (var i = 0; i < len; i++) {
+        var t = i / len;
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, decay) * (1 - t * 0.2);
+      }
+    }
+    return buf;
+  }
+
+  // ===== الآلات =====
+  function env(ctx, node, t, a, d, s, r, peak, dur) {
+    var g = node.gain;
+    g.setValueAtTime(0.0001, t);
+    g.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a);
+    g.exponentialRampToValueAtTime(Math.max(0.0002, peak * s), t + a + d);
+    g.setValueAtTime(Math.max(0.0002, peak * s), t + dur);
+    g.exponentialRampToValueAtTime(0.0001, t + dur + r);
+  }
+
+  function pluck(ctx, bus, t, freq, dur, peak, type, cut) {
+    var o = ctx.createOscillator(); o.type = type || 'triangle'; o.frequency.value = freq;
+    var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2.005;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(cut || 2600, t);
+    lp.frequency.exponentialRampToValueAtTime(700, t + dur);
+    var g = ctx.createGain();
+    var g2 = ctx.createGain(); g2.gain.value = 0.22;
+    o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g);
+    g.connect(bus.dry); g.connect(bus.send);
+    env(ctx, g, t, 0.006, dur * 0.5, 0.25, dur * 0.6, peak || 0.16, dur * 0.5);
+    o.start(t); o2.start(t); o.stop(t + dur + 0.8); o2.stop(t + dur + 0.8);
+  }
+
+  function pad(ctx, bus, t, freqs, dur, peak, type) {
+    freqs.forEach(function (f, i) {
+      for (var k = 0; k < 2; k++) {
+        var o = ctx.createOscillator();
+        o.type = type || 'sine';
+        o.frequency.value = f * (k ? 1.003 : 0.997);
+        var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1500 + i * 260; lp.Q.value = 0.4;
+        var g = ctx.createGain();
+        o.connect(lp); lp.connect(g); g.connect(bus.dry); g.connect(bus.send);
+        var p = (peak || 0.06) / (1 + i * 0.5);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(p, t + Math.min(1.2, dur * 0.35));
+        g.gain.setValueAtTime(p, t + dur * 0.7);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.6);
+        o.start(t); o.stop(t + dur + 0.7);
+      }
+    });
+  }
+
+  function ney(ctx, bus, t, freq, dur, peak) {
+    var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+    var vib = ctx.createOscillator(); vib.type = 'sine'; vib.frequency.value = 5.2;
+    var vg = ctx.createGain(); vg.gain.value = freq * 0.006;
+    vib.connect(vg); vg.connect(o.frequency);
+    var breath = ctx.createBufferSource();
+    var nb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * (dur + 0.4)), ctx.sampleRate);
+    var nd = nb.getChannelData(0);
+    for (var i = 0; i < nd.length; i++) nd[i] = (Math.random() * 2 - 1) * 0.5;
+    breath.buffer = nb;
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq * 2; bp.Q.value = 1.2;
+    var bg = ctx.createGain(); bg.gain.value = 0.02;
+    breath.connect(bp); bp.connect(bg);
+    var g = ctx.createGain();
+    o.connect(g); bg.connect(g); g.connect(bus.dry); g.connect(bus.send);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak || 0.14, t + 0.09);
+    g.gain.setValueAtTime(peak || 0.14, t + dur * 0.8);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.22);
+    o.start(t); vib.start(t); breath.start(t);
+    o.stop(t + dur + 0.3); vib.stop(t + dur + 0.3); breath.stop(t + dur + 0.3);
+  }
+
+  function bell(ctx, bus, t, freq, dur, peak) {
+    var car = ctx.createOscillator(); car.type = 'sine'; car.frequency.value = freq;
+    var mod = ctx.createOscillator(); mod.type = 'sine'; mod.frequency.value = freq * 2.01;
+    var mg = ctx.createGain(); mg.gain.setValueAtTime(freq * 0.9, t); mg.gain.exponentialRampToValueAtTime(1, t + dur);
+    mod.connect(mg); mg.connect(car.frequency);
+    var g = ctx.createGain();
+    car.connect(g); g.connect(bus.dry); g.connect(bus.send);
+    env(ctx, g, t, 0.004, dur * 0.4, 0.2, dur * 0.7, peak || 0.11, dur * 0.4);
+    car.start(t); mod.start(t); car.stop(t + dur + 0.6); mod.stop(t + dur + 0.6);
+  }
+
+  function perc(ctx, bus, t, kind, peak) {
+    if (kind === 'kick') {
+      var o = ctx.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(96, t); o.frequency.exponentialRampToValueAtTime(44, t + 0.16);
+      var g = ctx.createGain();
+      o.connect(g); g.connect(bus.dry);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak || 0.5, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+      o.start(t); o.stop(t + 0.4);
+      return;
+    }
+    var len = Math.floor(ctx.sampleRate * (kind === 'hat' ? 0.06 : 0.18));
+    var b = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = b.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    var src = ctx.createBufferSource(); src.buffer = b;
+    var f = ctx.createBiquadFilter();
+    f.type = kind === 'hat' ? 'highpass' : 'bandpass';
+    f.frequency.value = kind === 'hat' ? 7200 : 1500; f.Q.value = kind === 'hat' ? 0.7 : 0.9;
+    var g2 = ctx.createGain(); g2.gain.value = peak || 0.12;
+    src.connect(f); f.connect(g2); g2.connect(bus.dry); g2.connect(bus.send);
+    src.start(t);
+  }
+
+  // ===== التأليف =====
+  function composeInto(ctx, bus, sp, seed, seconds) {
+    var scale = MAQAM[sp.maqam] || MAQAM.nahawand;
+    var rnd = rng(seed + sp.maqam + sp.bpm);
+    var beat = 60 / sp.bpm;
+    var bar = beat * 4;
+    var bars = Math.ceil(seconds / bar) + 1;
+
+    function note(degIndex, oct) {
+      return midiToFreq(sp.root + deg(scale, degIndex) + 12 * (oct || 0));
+    }
+
+    // لحن: جملة من ٢ بار بتتكرر مع تغيير بسيط
+    var phrase = [];
+    var d = 4;
+    for (var s = 0; s < 8; s++) {
+      var step = rnd() < 0.32 ? 0 : (rnd() < 0.62 ? 1 : (rnd() < 0.7 ? -1 : 2));
+      d = Math.max(0, Math.min(scale.length + 2, d + step));
+      phrase.push({ d: d, hold: rnd() < 0.28 ? 2 : 1, rest: rnd() < 0.14 });
+    }
+
+    for (var b = 0; b < bars; b++) {
+      var t0 = b * bar;
+      if (t0 > seconds) break;
+      var chordDeg = sp.prog[b % sp.prog.length];
+      var section = Math.floor(b / 4) % 3;           // 0 مقدمة، 1 اللحن، 2 ذروة خفيفة
+      var full = section >= 1;
+
+      // باد الكورد
+      var triad = [chordDeg, chordDeg + 2, chordDeg + 4].map(function (x) { return note(x, 0); });
+      pad(ctx, bus, t0, triad, bar * 0.98, sp.pad === 'felt' ? 0.045 : 0.055,
+        sp.pad === 'glass' ? 'triangle' : 'sine');
+      // باس
+      pluck(ctx, bus, t0, note(chordDeg, -2), beat * 1.6, 0.10, 'sine', 420);
+
+      // أربيدجيو
+      if (sp.arp) {
+        var pattern = [0, 1, 2, 1, 2, 3, 2, 1];
+        for (var a = 0; a < 8; a++) {
+          var at = t0 + a * beat * 0.5;
+          if (at > seconds) break;
+          var di = chordDeg + pattern[a];
+          var amp = (a % 2 === 0 ? 0.075 : 0.05) * (full ? 1 : 0.7);
+          var fn = note(di, a === 3 || a === 5 ? 1 : 0);
+          if (sp.arp === 'bell' || sp.arp === 'box') bell(ctx, bus, at, fn, beat * 1.2, amp * 1.1);
+          else pluck(ctx, bus, at, fn, beat * 0.9, amp, sp.arp === 'piano' ? 'triangle' : 'sawtooth', sp.arp === 'piano' ? 2200 : 1500);
+        }
+      }
+
+      // ميلودي
+      if (full) {
+        var pi = 0;
+        for (var n = 0; n < 8; n++) {
+          var p = phrase[(n + (b % 2) * 0) % phrase.length];
+          var nt = t0 + n * beat * 0.5;
+          if (nt > seconds) break;
+          if (p.rest) continue;
+          var dur = beat * 0.5 * p.hold;
+          var fr = note(p.d + chordDeg, 1);
+          if (sp.lead === 'ney') ney(ctx, bus, nt, fr, dur, 0.12);
+          else if (sp.lead === 'bell' || sp.lead === 'box') bell(ctx, bus, nt, fr, dur * 1.6, 0.10);
+          else pluck(ctx, bus, nt, fr, dur * 1.3, 0.12, sp.lead === 'mizmar' ? 'sawtooth' : 'triangle', sp.lead === 'mizmar' ? 3200 : 2400);
+        }
+      }
+
+      // إيقاع
+      var pd = sp.perc;
+      if (pd > 0.05 && section >= 1) {
+        for (var q = 0; q < 4; q++) {
+          var pt = t0 + q * beat;
+          if (pt > seconds) break;
+          if (q === 0 || q === 2) perc(ctx, bus, pt, 'kick', 0.42 * pd);
+          perc(ctx, bus, pt + beat * 0.5, 'hat', 0.09 * pd);
+          if (pd > 0.5 && q === 3) perc(ctx, bus, pt, 'clap', 0.13 * pd);
+        }
+      }
+    }
+  }
+
+  function renderBuffer(designId, seconds) {
+    var C = Ctor();
+    if (!C) return Promise.reject(new Error('المتصفح ده مش بيدعم توليد الموسيقى.'));
+    seconds = seconds || LOOP;
+    var ctx = new C(2, Math.ceil(SR * seconds), SR);
+    var master = ctx.createGain(); master.gain.value = 0.85;
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.knee.value = 22; comp.ratio.value = 3;
+    comp.attack.value = 0.006; comp.release.value = 0.22;
+    master.connect(comp); comp.connect(ctx.destination);
+    var dry = ctx.createGain(); dry.connect(master);
+    var send = ctx.createGain(); send.gain.value = 0.9;
+    var conv = ctx.createConvolver(); conv.buffer = impulse(ctx, 1.9, 2.6);
+    var wet = ctx.createGain(); wet.gain.value = 0.42;
+    send.connect(conv); conv.connect(wet); wet.connect(master);
+    var bus = { dry: dry, send: send };
+    composeInto(ctx, bus, spec(designId), designId, seconds);
+    return ctx.startRendering().then(function (buf) { return normalize(buf, 0.89); });
+  }
+
+  function normalize(buf, target) {
+    var peak = 0, c, d, i, v;
+    for (c = 0; c < buf.numberOfChannels; c++) {
+      d = buf.getChannelData(c);
+      for (i = 0; i < d.length; i += 3) { v = d[i] < 0 ? -d[i] : d[i]; if (v > peak) peak = v; }
+    }
+    if (peak < 0.001) return buf;
+    var g = target / peak;
+    for (c = 0; c < buf.numberOfChannels; c++) {
+      d = buf.getChannelData(c);
+      for (i = 0; i < d.length; i++) { v = d[i] * g; d[i] = v > 1 ? 1 : v < -1 ? -1 : v; }
+    }
+    return buf;
+  }
+
+  function toWav(buffer) {
+    var ch = buffer.numberOfChannels, len = buffer.length, sr = buffer.sampleRate;
+    var bytes = len * ch * 2 + 44;
+    var ab = new ArrayBuffer(bytes), v = new DataView(ab);
+    function str(o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); }
+    str(0, 'RIFF'); v.setUint32(4, bytes - 8, true); str(8, 'WAVE');
+    str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * ch * 2, true); v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true);
+    str(36, 'data'); v.setUint32(40, bytes - 44, true);
+    var chans = [];
+    for (var c = 0; c < ch; c++) chans.push(buffer.getChannelData(c));
+    var off = 44;
+    for (var i = 0; i < len; i++) {
+      for (var c2 = 0; c2 < ch; c2++) {
+        var s = Math.max(-1, Math.min(1, chans[c2][i]));
+        v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        off += 2;
+      }
+    }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+
+  var cache = {};
+  function get(designId, seconds) {
+    var key = designId + ':' + (seconds || LOOP);
+    if (!cache[key]) {
+      cache[key] = renderBuffer(designId, seconds).then(function (buf) {
+        return { buffer: buf, design: designId, spec: spec(designId) };
+      });
+    }
+    return cache[key];
+  }
+
+  function wav(designId) {
+    return get(designId, LOOP).then(function (r) { return toWav(r.buffer); });
+  }
+
+  // تشغيل حي (خلفية الموقع)
+  var live = null;
+  function play(designId) {
+    stop();
+    var AC = global.AudioContext || global.webkitAudioContext;
+    if (!AC) return Promise.reject(new Error('no audio'));
+    return get(designId, LOOP).then(function (r) {
+      var ctx = new AC();
+      var src = ctx.createBufferSource(); src.buffer = r.buffer; src.loop = true;
+      var g = ctx.createGain(); g.gain.value = 0.0;
+      src.connect(g); g.connect(ctx.destination);
+      src.start(0);
+      g.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 1.6);
+      live = { ctx: ctx, src: src, gain: g };
+      if (ctx.state === 'suspended') ctx.resume();
+      return live;
+    });
+  }
+  function stop() {
+    if (!live) return;
+    try {
+      live.gain.gain.cancelScheduledValues(live.ctx.currentTime);
+      live.gain.gain.linearRampToValueAtTime(0.0001, live.ctx.currentTime + 0.5);
+      live.src.stop(live.ctx.currentTime + 0.6);
+      var c = live.ctx;
+      setTimeout(function () { try { c.close(); } catch (e) {} }, 900);
+    } catch (e) {}
+    live = null;
+  }
+  function isPlaying() { return !!live; }
+
+  // مسار صوت للفيديو: بيرجع {track, stop}
+  function videoTrack(designId) {
+    var AC = global.AudioContext || global.webkitAudioContext;
+    if (!AC) return Promise.reject(new Error('no audio'));
+    return get(designId, VIDEO_LEN).then(function (r) {
+      var ctx = new AC();
+      var src = ctx.createBufferSource(); src.buffer = r.buffer; src.loop = true;
+      var g = ctx.createGain(); g.gain.value = 0.85;
+      var dest = ctx.createMediaStreamDestination();
+      src.connect(g); g.connect(dest);
+      src.start(0, Math.min(VOFF, Math.max(0, r.buffer.duration - 1)));
+      if (ctx.state === 'suspended') ctx.resume();
+      return {
+        track: dest.stream.getAudioTracks()[0],
+        stop: function () { try { src.stop(); } catch (e) {} try { ctx.close(); } catch (e) {} }
+      };
+    });
+  }
+
+  global.MUSIC = {
+    spec: spec, get: get, wav: wav, toWav: toWav, play: play, stop: stop, isPlaying: isPlaying,
+    videoTrack: videoTrack, LOOP: LOOP, VIDEO_OFFSET: VOFF, MAQAM: MAQAM, SPECS: SPECS
+  };
+})(window);
+/* da3wa studio — procedural images + invitation video (canvas, no server) */
+window.STUDIO = (function () {
+  'use strict';
+  var D = window.DA3WA;
+
+  var STYLES = {
+    qasr:    { bg: '#14100D', bg2: '#241A12', ink: '#F6EEE0', accent: '#C8A24A', muted: '#C9B79A', display: '"Aref Ruqaa", serif', body: 'Amiri, serif', orn: 'frame', photo: true, dark: true },
+    baysa:   { bg: '#FFFFFF', bg2: '#F4F1EB', ink: '#111111', accent: '#111111', muted: '#8A857E', display: 'Tajawal, sans-serif', body: 'Tajawal, sans-serif', orn: 'rule', photo: true, dark: false, light: true },
+    zafla:   { bg: '#FFF7E8', bg2: '#FFEFD2', ink: '#14303A', accent: '#F2617A', accent2: '#0E7C7B', muted: '#5E7580', display: '"Baloo Bhaijaan 2", sans-serif', body: '"Baloo Bhaijaan 2", sans-serif', orn: 'confetti', photo: true, dark: false },
+    hikaya:  { bg: '#F6F1E7', bg2: '#EFE7D8', ink: '#3B322A', accent: '#8C6A4F', muted: '#8A7A68', display: 'Amiri, serif', body: 'Amiri, serif', orn: 'paper', photo: true, dark: false },
+    noor:    { bg: '#0B0F1A', bg2: '#131A2E', ink: '#EDF1FA', accent: '#38E1C6', accent2: '#7B61FF', muted: '#9AA6C2', display: '"Reem Kufi", sans-serif', body: 'Tajawal, sans-serif', orn: 'blobs', photo: true, dark: true },
+    botania: { bg: '#FBF8F1', bg2: '#F1EADA', ink: '#3E4438', accent: '#5B6B4A', muted: '#7E8674', display: '"Aref Ruqaa", serif', body: 'Amiri, serif', orn: 'botanical', photo: true, dark: false },
+    maraya:  { bg: '#0A0A0B', bg2: '#141416', ink: '#F2E9D8', accent: '#D9BE7F', muted: '#A79C86', display: '"Reem Kufi", sans-serif', body: 'Tajawal, sans-serif', orn: 'deco', photo: false, dark: true },
+    bahr:    { bg: '#F3F8FA', bg2: '#E4F0F5', ink: '#0E3A4A', accent: '#1E88A8', muted: '#6E8B96', display: 'Amiri, serif', body: 'Tajawal, sans-serif', orn: 'waves', photo: true, dark: false },
+    teen:    { bg: '#F6E9DE', bg2: '#EFDCCB', ink: '#3A241C', accent: '#B4552D', muted: '#8A6A5B', display: 'Tajawal, sans-serif', body: 'Tajawal, sans-serif', orn: 'collage', photo: true, dark: false },
+    sharbat: { bg: '#FFF3F6', bg2: '#FFE4EC', ink: '#3A2B31', accent: '#D9456E', accent2: '#7FD1C1', muted: '#8A6B75', display: '"Baloo Bhaijaan 2", sans-serif', body: 'Tajawal, sans-serif', orn: 'confetti', photo: true, dark: false },
+    halawa:  { bg: '#FFF9E6', bg2: '#FFF0C9', ink: '#3B3327', accent: '#2FA3A3', accent2: '#F2A63B', muted: '#7A6A4C', display: '"Baloo Bhaijaan 2", sans-serif', body: 'Tajawal, sans-serif', orn: 'paper', photo: true, dark: false },
+    fanous:  { bg: '#1B1224', bg2: '#2A1A33', ink: '#FFF4E6', accent: '#FFB454', accent2: '#FF6B8B', muted: '#BFA98F', display: '"Aref Ruqaa", serif', body: 'Tajawal, sans-serif', orn: 'blobs', photo: true, dark: true },
+    arousa:  { bg: '#FDF6FF', bg2: '#F3E9FF', ink: '#2E2A3A', accent: '#8B6BE0', accent2: '#E85C8A', muted: '#7A738C', display: '"Baloo Bhaijaan 2", sans-serif', body: 'Tajawal, sans-serif', orn: 'collage', photo: true, dark: false },
+    naanaa:  { bg: '#EFFBF4', bg2: '#DDF6E8', ink: '#23302A', accent: '#21A366', accent2: '#FF8A5B', muted: '#4E6156', display: '"Baloo Bhaijaan 2", sans-serif', body: 'Tajawal, sans-serif', orn: 'rule', photo: true, dark: false },
+    baladi:  { bg: '#FFF1E6', bg2: '#FFE3D2', ink: '#2B2027', accent: '#E23E7A', accent2: '#1BA3B0', muted: '#7A5E66', display: '"Aref Ruqaa", serif', body: 'Tajawal, sans-serif', orn: 'frame', photo: true, dark: false }
+  };
+
+  var photos = {};
+
+  function loadPhoto(src) {
+    if (photos[src]) return Promise.resolve(photos[src]);
+    return new Promise(function (res) {
+      var im = new Image();
+      if (/^https?:/i.test(src)) im.crossOrigin = 'anonymous';
+      im.onload = function () { photos[src] = im; res(im); };
+      im.onerror = function () { res(null); };
+      im.src = src;
+    });
+  }
+
+  function style(d) { return STYLES[d.d] || STYLES.qasr; }
+
+  /* ---------- ornaments ---------- */
+
+  function drawOrnament(ctx, W, H, s, t) {
+    ctx.save();
+    if (s.orn === 'frame') {
+      var m = Math.min(W, H) * 0.055;
+      ctx.strokeStyle = s.accent; ctx.globalAlpha = 0.55; ctx.lineWidth = Math.max(1, W * 0.003);
+      ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+      ctx.globalAlpha = 0.25; ctx.strokeRect(m * 1.35, m * 1.35, W - m * 2.7, H - m * 2.7);
+      ctx.globalAlpha = 0.5; ctx.fillStyle = s.accent;
+      [[m, m], [W - m, m], [m, H - m], [W - m, H - m]].forEach(function (p) {
+        ctx.beginPath(); ctx.arc(p[0], p[1], W * 0.008, 0, 7); ctx.fill();
+      });
+    } else if (s.orn === 'rule') {
+      ctx.strokeStyle = s.ink; ctx.globalAlpha = 0.25; ctx.lineWidth = 1;
+      [0.16, 0.5, 0.84].forEach(function (y) {
+        ctx.beginPath(); ctx.moveTo(W * 0.1, H * y); ctx.lineTo(W * 0.9, H * y); ctx.stroke();
+      });
+    } else if (s.orn === 'confetti') {
+      var cols = [s.accent, s.accent2, '#FFC94D'];
+      for (var i = 0; i < 34; i++) {
+        var seed = i * 97.13;
+        var x = (Math.sin(seed) * 0.5 + 0.5) * W;
+        var y = ((Math.cos(seed * 1.7) * 0.5 + 0.5) + (t || 0) * 0.15) % 1 * H;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(seed);
+        ctx.fillStyle = cols[i % 3]; ctx.globalAlpha = 0.5;
+        ctx.fillRect(-W * 0.008, -W * 0.012, W * 0.016, W * 0.026);
+        ctx.restore();
+      }
+    } else if (s.orn === 'paper') {
+      ctx.globalAlpha = 0.06; ctx.fillStyle = s.ink;
+      for (var j = 0; j < 260; j++) {
+        var px = (Math.sin(j * 12.9) * 0.5 + 0.5) * W;
+        var py = (Math.cos(j * 7.3) * 0.5 + 0.5) * H;
+        ctx.fillRect(px, py, 2, 2);
+      }
+    } else if (s.orn === 'blobs') {
+      var blobs = [[0.15, 0.1, 0.5, s.accent2, 0.45], [0.9, 0.35, 0.42, '#1E6F9F', 0.5], [0.35, 0.92, 0.4, s.accent, 0.3]];
+      blobs.forEach(function (b, k) {
+        var g = ctx.createRadialGradient(W * b[0], H * b[1] + Math.sin((t || 0) * 6 + k) * H * 0.02, 0, W * b[0], H * b[1], W * b[2]);
+        g.addColorStop(0, b[3]); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = b[4]; ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      });
+    } else if (s.orn === 'botanical') {
+      ctx.strokeStyle = s.accent; ctx.globalAlpha = 0.45; ctx.lineWidth = Math.max(1, W * 0.0025);
+      [[0, 0, 1], [W, 0, -1], [0, H, 1], [W, H, -1]].forEach(function (c) {
+        ctx.save(); ctx.translate(c[0], c[1]);
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.bezierCurveTo(c[2] * W * 0.16, H * 0.02, c[2] * W * 0.24, H * 0.1, c[2] * W * 0.14, H * 0.17);
+        ctx.stroke();
+        for (var k = 1; k <= 3; k++) {
+          ctx.beginPath();
+          ctx.ellipse(c[2] * W * 0.04 * k, H * 0.04 * k, W * 0.035, W * 0.014, c[2] * 0.6, 0, 7);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+    } else if (s.orn === 'deco') {
+      ctx.strokeStyle = s.accent; ctx.globalAlpha = 0.22; ctx.lineWidth = Math.max(1, W * 0.002);
+      for (var r = 1; r <= 4; r++) {
+        ctx.beginPath(); ctx.arc(W / 2, H * 0.28, W * (0.16 + r * 0.09), Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+      }
+      ctx.globalAlpha = 0.4;
+      ctx.beginPath(); ctx.moveTo(W * 0.1, H * 0.62); ctx.lineTo(W * 0.9, H * 0.62); ctx.stroke();
+    } else if (s.orn === 'waves') {
+      for (var w = 0; w < 3; w++) {
+        ctx.beginPath(); ctx.moveTo(0, H * (0.86 + w * 0.05));
+        for (var x = 0; x <= W; x += W / 24) {
+          ctx.lineTo(x, H * (0.86 + w * 0.05) + Math.sin((x / W) * 6.3 + w + (t || 0) * 3) * H * 0.012);
+        }
+        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+        ctx.fillStyle = s.accent; ctx.globalAlpha = 0.06 + w * 0.05; ctx.fill();
+      }
+    } else if (s.orn === 'collage') {
+      ctx.globalAlpha = 0.1; ctx.fillStyle = s.accent;
+      ctx.fillRect(0, 0, W * 0.08, H);
+      ctx.globalAlpha = 0.08;
+      ctx.fillRect(W * 0.92, 0, W * 0.08, H);
+    }
+    ctx.restore();
+  }
+
+  /* ---------- text helpers ---------- */
+
+  function text(ctx, str, x, y, opts) {
+    ctx.save();
+    ctx.direction = 'rtl';
+    ctx.textAlign = opts.align || 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = opts.color;
+    ctx.font = opts.weight + ' ' + Math.round(opts.size) + 'px ' + opts.font;
+    if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
+    if (opts.spacing) {
+      // letter-spacing emulation
+      var chars = String(str).split('');
+      var total = chars.reduce(function (a, c) { return a + ctx.measureText(c).width + opts.spacing; }, 0);
+      var cx = opts.align === 'center' ? x + total / 2 : x;
+      chars.forEach(function (c) {
+        var w = ctx.measureText(c).width;
+        cx -= w + opts.spacing;
+        ctx.fillText(c, cx + w, y);
+      });
+    } else {
+      ctx.fillText(str, x, y);
+    }
+    ctx.restore();
+  }
+
+  function wrap(ctx, str, maxW, size, font) {
+    ctx.save(); ctx.font = '400 ' + Math.round(size) + 'px ' + font; ctx.direction = 'rtl';
+    var words = String(str || '').split(/\s+/), lines = [], line = '';
+    words.forEach(function (w) {
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    ctx.restore();
+    return lines;
+  }
+
+  /* ---------- the frame ---------- */
+
+  function frame(ctx, W, H, d, opt) {
+    var s = style(d);
+    var t = opt.t || 0;
+    var mode = opt.mode || 'story';
+    var rem = D.remaining(d.t);
+    var days = D.ar(rem.days);
+
+    // background
+    var g = ctx.createLinearGradient(0, 0, W * 0.4, H);
+    g.addColorStop(0, s.bg); g.addColorStop(1, s.bg2 || s.bg);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // photo
+    if (s.photo && opt.photo) {
+      var im = opt.photo;
+      var ph = mode === 'cover' ? H : H * 0.52;
+      var scale = Math.max(W / im.width, ph / im.height) * (1 + t * 0.04);
+      var dw = im.width * scale, dh = im.height * scale;
+      ctx.save(); ctx.globalAlpha = mode === 'square' ? 0.9 : 1;
+      ctx.drawImage(im, (W - dw) / 2, (mode === 'cover' ? (H - dh) / 2 : -dh * 0.06), dw, dh);
+      ctx.restore();
+      var sc = ctx.createLinearGradient(0, 0, 0, H);
+      if (s.dark) {
+        sc.addColorStop(0, 'rgba(0,0,0,.45)'); sc.addColorStop(0.42, 'rgba(0,0,0,.25)');
+        sc.addColorStop(0.62, hexA(s.bg, 0.85)); sc.addColorStop(1, s.bg);
+      } else {
+        sc.addColorStop(0, hexA(s.bg, 0.15)); sc.addColorStop(0.55, hexA(s.bg, 0.7));
+        sc.addColorStop(1, s.bg);
+      }
+      ctx.fillStyle = sc; ctx.fillRect(0, 0, W, H);
+    }
+
+    drawOrnament(ctx, W, H, s, t);
+
+    var cx = W / 2;
+    var ink = s.ink, accent = s.accent;
+    var nameSize = mode === 'square' ? W * 0.13 : W * 0.115;
+    var y = mode === 'cover' ? H * 0.42 : H * 0.34;
+
+    if (mode === 'cover') {
+      text(ctx, 'دعوة زفاف', cx, H * 0.2, { size: W * 0.032, font: s.body, color: accent, spacing: W * 0.012, weight: 500 });
+      text(ctx, d.g + ' و ' + d.b, cx, H * 0.5, { size: W * 0.085, font: s.display, color: ink, weight: 700 });
+      text(ctx, D.fmtDate(d.t) + ' — ' + d.vn, cx, H * 0.66, { size: W * 0.028, font: s.body, color: s.muted, weight: 500 });
+      text(ctx, 'دعوة على لينك واحد', cx, H * 0.82, { size: W * 0.022, font: s.body, color: accent, weight: 500, spacing: W * 0.008 });
+      return;
+    }
+
+    // kicker
+    text(ctx, 'دعوة زفاف', cx, y - H * 0.1, {
+      size: W * 0.032, font: s.body, color: accent, weight: 500,
+      spacing: W * 0.012, alpha: opt.anim ? clamp(t * 6) : 1
+    });
+
+    // names
+    var a1 = opt.anim ? clamp((t - 0.08) * 4) : 1;
+    ctx.save();
+    ctx.globalAlpha = a1;
+    var ns = nameSize * (opt.anim ? (0.92 + 0.08 * clamp((t - 0.08) * 4)) : 1);
+    text(ctx, d.g, cx, y, { size: ns, font: s.display, color: ink, weight: 700 });
+    text(ctx, 'و', cx, y + ns * 0.72, { size: ns * 0.44, font: s.body, color: accent, weight: 400 });
+    text(ctx, d.b, cx, y + ns * 1.5, { size: ns, font: s.display, color: ink, weight: 700 });
+    ctx.restore();
+
+    // rule
+    var a2 = opt.anim ? clamp((t - 0.28) * 4) : 1;
+    ctx.save(); ctx.globalAlpha = a2 * 0.8; ctx.strokeStyle = accent; ctx.lineWidth = Math.max(1, W * 0.0025);
+    var ry = y + ns * 2.05;
+    ctx.beginPath(); ctx.moveTo(cx - W * 0.14, ry); ctx.lineTo(cx + W * 0.14, ry); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, ry, W * 0.008, 0, 7); ctx.fillStyle = accent; ctx.fill();
+    ctx.restore();
+
+    // date + venue
+    var a3 = opt.anim ? clamp((t - 0.34) * 4) : 1;
+    text(ctx, D.fmtDate(d.t), cx, ry + H * 0.075, { size: W * 0.052, font: s.display, color: ink, weight: 600, alpha: a3 });
+    text(ctx, D.fmtTime(d.t) + ' · ' + d.vn, cx, ry + H * 0.125, { size: W * 0.033, font: s.body, color: s.muted, weight: 500, alpha: a3 });
+
+    // countdown
+    var a4 = opt.anim ? clamp((t - 0.5) * 4) : 1;
+    if (mode === 'countdown') {
+      text(ctx, days, cx, H * 0.62, { size: W * 0.26, font: s.display, color: accent, weight: 700, alpha: a4 });
+      text(ctx, 'يوم باقي', cx, H * 0.7, { size: W * 0.045, font: s.body, color: ink, weight: 500, alpha: a4 });
+    } else {
+      text(ctx, 'باقي ' + days + ' يوم على الفرح', cx, H * 0.76, {
+        size: W * 0.036, font: s.body, color: accent, weight: 500, alpha: a4
+      });
+    }
+
+    // message / closing
+    if (mode === 'square' || mode === 'story') {
+      var lines = wrap(ctx, d.msg || '', W * 0.78, W * 0.036, s.body);
+      var a5 = opt.anim ? clamp((t - 0.66) * 4) : 1;
+      ctx.save(); ctx.globalAlpha = a5;
+      lines.slice(0, 3).forEach(function (ln, i) {
+        text(ctx, ln, cx, H * 0.84 + i * W * 0.055, { size: W * 0.036, font: s.body, color: s.muted, weight: 400 });
+      });
+      ctx.restore();
+    }
+
+    // closing line
+    if (opt.anim) {
+      var a6 = clamp((t - 0.84) * 5);
+      text(ctx, 'مستنيينكم', cx, H * 0.93, { size: W * 0.042, font: s.display, color: ink, weight: 600, alpha: a6 });
+    } else {
+      text(ctx, d.g + ' و ' + d.b + ' · ' + D.fmtDateShort(d.t), cx, H * 0.94, { size: W * 0.028, font: s.body, color: s.muted, weight: 500 });
+    }
+  }
+
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function hexA(hex, a) {
+    var h = hex.replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+
+  /* ---------- images ---------- */
+
+  var IMAGES = [
+    { key: 'story', label: 'ستوري ٩:١٦', w: 1080, h: 1920, mode: 'story' },
+    { key: 'square', label: 'مربع ١:١', w: 1080, h: 1080, mode: 'square' },
+    { key: 'countdown', label: 'عداد', w: 1080, h: 1920, mode: 'countdown' },
+    { key: 'cover', label: 'بانر', w: 1200, h: 630, mode: 'cover' }
+  ];
+
+  function makeImages(d, onReady) {
+    var s = style(d);
+    var photoSrc = s.photo ? D.photoSrc((d.ps && d.ps[0]) || 'c') : null;
+    return Promise.all([document.fonts.ready, photoSrc ? loadPhoto(photoSrc) : Promise.resolve(null)]).then(function (res) {
+      var photo = res[1];
+      return IMAGES.map(function (spec) {
+        var c = document.createElement('canvas');
+        c.width = spec.w; c.height = spec.h;
+        var ctx = c.getContext('2d');
+        frame(ctx, spec.w, spec.h, d, { mode: spec.mode, photo: photo, t: 0 });
+        var url;
+        try { url = c.toDataURL('image/png'); }
+        catch (e) {
+          /* صورة العميل من دومين تاني و مش مسموح — بنرسم من غيرها بدل ما الصورة تفشل */
+          var c2 = document.createElement('canvas');
+          c2.width = spec.w; c2.height = spec.h;
+          frame(c2.getContext('2d'), spec.w, spec.h, d, { mode: spec.mode, photo: null, t: 0 });
+          c = c2; url = c.toDataURL('image/png');
+        }
+        return { key: spec.key, label: spec.label, w: spec.w, h: spec.h, canvas: c, url: url };
+      });
+    });
+  }
+
+  /* ---------- video ---------- */
+
+  var DURATION = 11;
+  var FPS = 30;
+
+  function pickMime() {
+    if (typeof MediaRecorder === 'undefined') return '';
+    var list = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8', 'video/webm'];
+    for (var i = 0; i < list.length; i++) if (MediaRecorder.isTypeSupported(list[i])) return list[i];
+    return '';
+  }
+
+  function makeVideo(d, opts, onProgress) {
+    opts = opts || {};
+    return new Promise(function (resolve, reject) {
+      var s = style(d);
+      var mime = pickMime();
+      if (!mime) { reject(new Error('المتصفح ده مش بيدعم تسجيل الفيديو.')); return; }
+      var W = 720, H = 1280;
+      var canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      var ctx = canvas.getContext('2d');
+      var photoSrc = s.photo ? D.photoSrc((d.ps && d.ps[0]) || 'c') : null;
+
+      document.fonts.ready.then(function () {
+        (photoSrc ? loadPhoto(photoSrc) : Promise.resolve(null)).then(function (photo) {
+          var stream = canvas.captureStream(FPS);
+          var music = null;
+          var wantAudio = opts.audio !== false && window.MUSIC;
+          var audioReady = wantAudio
+            ? window.MUSIC.videoTrack(d.d).then(function (m) {
+                music = m;
+                var tr = m.track;
+                if (tr) { try { stream.addTrack(tr); } catch (e) { music = null; } }
+                return true;
+              }).catch(function () { return false; })
+            : Promise.resolve(false);
+
+          audioReady.then(function () {
+          var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+          var chunks = [];
+          rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+          rec.onstop = function () {
+            if (music && music.stop) { try { music.stop(); } catch (e) {} }
+            var blob = new Blob(chunks, { type: mime.split(';')[0] });
+            resolve({ blob: blob, ext: mime.indexOf('mp4') === 0 ? 'mp4' : 'webm', mime: mime });
+          };
+          rec.onerror = function () { reject(new Error('حصلت مشكلة في التسجيل.')); };
+          rec.start(200);
+
+          var start = performance.now();
+          function loop() {
+            var el = (performance.now() - start) / 1000;
+            var t = Math.min(1, el / DURATION);
+            frame(ctx, W, H, d, { mode: 'story', photo: photo, t: t, anim: true });
+            if (onProgress) onProgress(t);
+            if (el < DURATION) requestAnimationFrame(loop);
+            else setTimeout(function () { try { rec.stop(); } catch (e) { reject(e); } }, 250);
+          }
+          requestAnimationFrame(loop);
+          });
+        });
+      });
+    });
+  }
+
+  return {
+    STYLES: STYLES, style: style, frame: frame, makeImages: makeImages, makeVideo: makeVideo,
+    pickMime: pickMime, DURATION: DURATION, IMAGES: IMAGES
+  };
+})();
