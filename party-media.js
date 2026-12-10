@@ -77,13 +77,13 @@
       badge(c,'دعوة فرح',270,68,148,t);
       c.save();c.translate(270,303);c.rotate(flip*.075);box(c,-197,-175,394,365,18,t.block);c.restore();
       paperCard(c,ims[1],v<2?102:430,350,143,169,flip*.26,t,'من الألبوم',settle);
-      paperCard(c,ims[0],270,285,300,327,-flip*(.076+v*.014),t,'هنتجوز!',settle);
+      paperCard(c,ims[0],270,285,300,327,-flip*(.076+v*.014),t,d.kicker||'هنتجوز!',settle);
       shape(c,t,v<2?438:112,365,34,-flip*.25+markTime,t.pop);
       c.save();c.translate(0,(1-title)*23);
       txt(c,d.g+'  ◆  '+d.b,270,535,63,448,t.ink);c.restore();
       c.save();c.translate((1-date)*52,0);facts(c,d,t,270,606,410,139,label);c.restore();
       c.save();c.translate(270,835);c.rotate(flip*.025);
-      box(c,-220,-49,440,98,15,t.block);txt(c,d.msg||'مستنيين نفرح معاكم',0,-7,22,397,t.ink,700);txt(c,'مستنيينكم',0,24,24,381,t.ink);c.restore();
+      box(c,-220,-49,440,98,15,t.block);txt(c,d.msg||'مستنيين نفرح معاكم',0,-7,22,397,t.ink,700);txt(c,d.closing||'مستنيينكم',0,24,24,381,t.ink);c.restore();
       shape(c,t,270,916,21,.15+markTime,t.pop);
     } else if(!paper&&!sq){
       box(c,0,0,540,104,0,t.ink);txt(c,t.mark+'  دعوة فرح  '+t.mark,270,56,34,476,t.pop);
@@ -100,7 +100,7 @@
       shape(c,t,v===1?98:444,335,24,flip*.24+markTime,t.block);
       c.save();c.translate((1-date)*98,0);facts(c,d,t,270,609,428,145,label);c.restore();
       box(c,0,801,540,159,0,t.ink);box(c,0,796,540,9,0,t.block);
-      txt(c,'مستنيين نفرح معاكم',270,856,38,464,t.pop);txt(c,d.msg||'أهلاً بأحلى ضيوف',270,905,19,464,'#FFFCF7',700);
+      txt(c,d.closing||'مستنيين نفرح معاكم',270,856,38,464,t.pop);txt(c,d.msg||'أهلاً بأحلى ضيوف',270,905,19,464,'#FFFCF7',700);
     } else {
       badge(c,paper?'هنتجوز!':'دعوة فرح',270,41,147,t);
       if(paper)paperCard(c,ims[0],264,172,232,182,-flip*.08,t,'احفظوا التاريخ',1);
@@ -109,7 +109,7 @@
       if(!paper)box(c,51,271,438,67,6,t.ink);
       txt(c,d.g+'  ◆  '+d.b,270,305+yShift,53,411,paper?t.ink:t.pop);
       facts(c,d,t,270,362,416,123,label);
-      txt(c,'مستنيينكم',270,514,22,400,t.ink);
+      txt(c,d.closing||'مستنيينكم',270,514,22,400,t.ink);
     }
   }
   function frame(c,W,H,d,opts) {
@@ -139,7 +139,7 @@
   }
   function pickMime(audio) {
     if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return '';
-    var m=audio?['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus']:['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8'];
+    var m=audio?['video/mp4;codecs=avc1.420028,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/mp4']:['video/mp4;codecs=avc1.420028','video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4'];
     return m.find(function(i){return MediaRecorder.isTypeSupported(i);}) || '';
   }
   function makeVideo(d,opts,onProgress){
