@@ -42,3 +42,26 @@ window.PARTY = (function () {
   }
   return { attrs: attrs, tile: tile, invite: invite };
 })();
+
+/* When the two names no longer fit on one line, stack them with the diamond as its own divider. */
+(function () {
+  'use strict';
+  function fit() {
+    var els = document.querySelectorAll('.party-hero__names');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], cs = window.getComputedStyle(el);
+      var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.16;
+      el.classList.remove('is-stacked');
+      if (el.offsetHeight > lh * 1.5) el.classList.add('is-stacked');
+    }
+  }
+  var timer = 0;
+  function queue() { clearTimeout(timer); timer = setTimeout(fit, 60); }
+  function boot() {
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', queue, { passive: true });
+    new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
