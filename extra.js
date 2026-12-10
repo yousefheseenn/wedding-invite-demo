@@ -704,8 +704,8 @@ window.STUDIO = (function () {
     ctx.fillStyle = opts.color;
     ctx.font = opts.weight + ' ' + Math.round(opts.size) + 'px ' + opts.font;
     if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
-    if (opts.spacing) {
-      // letter-spacing emulation
+    if (opts.spacing && !/[\u0600-\u06FF]/.test(str) && !('letterSpacing' in ctx)) {
+      // letter-spacing emulation — للحروف اللاتينية فقط، لأن تفكيك الحروف بيكسر تشكيل العربي
       var chars = String(str).split('');
       var total = chars.reduce(function (a, c) { return a + ctx.measureText(c).width + opts.spacing; }, 0);
       var cx = opts.align === 'center' ? x + total / 2 : x;
@@ -715,6 +715,7 @@ window.STUDIO = (function () {
         ctx.fillText(c, cx + w, y);
       });
     } else {
+      if (opts.spacing && 'letterSpacing' in ctx) ctx.letterSpacing = Math.round(opts.spacing) + 'px';
       ctx.fillText(str, x, y);
     }
     ctx.restore();
@@ -783,7 +784,7 @@ window.STUDIO = (function () {
     }
 
     // kicker
-    text(ctx, 'دعوة زفاف', cx, y - H * 0.1, {
+    text(ctx, 'دعوة زفاف', cx, mode === 'square' ? H * 0.13 : y - H * 0.1, {
       size: W * 0.032, font: s.body, color: accent, weight: 500,
       spacing: W * 0.012, alpha: opt.anim ? clamp(t * 6) : 1
     });
@@ -793,31 +794,33 @@ window.STUDIO = (function () {
     ctx.save();
     ctx.globalAlpha = a1;
     var ns = nameSize * (opt.anim ? (0.92 + 0.08 * clamp((t - 0.08) * 4)) : 1);
-    text(ctx, d.g, cx, y, { size: ns, font: s.display, color: ink, weight: 700 });
-    text(ctx, 'و', cx, y + ns * 0.72, { size: ns * 0.44, font: s.body, color: accent, weight: 400 });
-    text(ctx, d.b, cx, y + ns * 1.5, { size: ns, font: s.display, color: ink, weight: 700 });
+    var sq = mode === 'square';
+    var yN = sq ? H * 0.33 : y;
+    text(ctx, d.g, cx, yN, { size: ns, font: s.display, color: ink, weight: 700 });
+    text(ctx, 'و', cx, yN + ns * (sq ? 0.6 : 0.72), { size: ns * 0.44, font: s.body, color: accent, weight: 400 });
+    text(ctx, d.b, cx, yN + ns * (sq ? 1.32 : 1.5), { size: ns, font: s.display, color: ink, weight: 700 });
     ctx.restore();
 
     // rule
     var a2 = opt.anim ? clamp((t - 0.28) * 4) : 1;
     ctx.save(); ctx.globalAlpha = a2 * 0.8; ctx.strokeStyle = accent; ctx.lineWidth = Math.max(1, W * 0.0025);
-    var ry = y + ns * 2.05;
+    var ry = sq ? H * 0.56 : y + ns * 2.05;
     ctx.beginPath(); ctx.moveTo(cx - W * 0.14, ry); ctx.lineTo(cx + W * 0.14, ry); ctx.stroke();
     ctx.beginPath(); ctx.arc(cx, ry, W * 0.008, 0, 7); ctx.fillStyle = accent; ctx.fill();
     ctx.restore();
 
     // date + venue
     var a3 = opt.anim ? clamp((t - 0.34) * 4) : 1;
-    text(ctx, D.fmtDate(d.t), cx, ry + H * 0.075, { size: W * 0.052, font: s.display, color: ink, weight: 600, alpha: a3 });
-    text(ctx, D.fmtTime(d.t) + ' · ' + d.vn, cx, ry + H * 0.125, { size: W * 0.033, font: s.body, color: s.muted, weight: 500, alpha: a3 });
+    text(ctx, D.fmtDate(d.t), cx, sq ? H * 0.635 : ry + H * 0.075, { size: W * 0.052, font: s.display, color: ink, weight: 600, alpha: a3 });
+    text(ctx, D.fmtTime(d.t) + ' · ' + d.vn, cx, sq ? H * 0.7 : ry + H * 0.125, { size: W * 0.033, font: s.body, color: s.muted, weight: 500, alpha: a3 });
 
     // countdown
     var a4 = opt.anim ? clamp((t - 0.5) * 4) : 1;
     if (mode === 'countdown') {
-      text(ctx, days, cx, H * 0.62, { size: W * 0.26, font: s.display, color: accent, weight: 700, alpha: a4 });
-      text(ctx, 'يوم باقي', cx, H * 0.7, { size: W * 0.045, font: s.body, color: ink, weight: 500, alpha: a4 });
+      text(ctx, days, cx, H * 0.79, { size: W * 0.2, font: s.display, color: accent, weight: 700, alpha: a4 });
+      text(ctx, 'يوم باقي على الفرح', cx, H * 0.855, { size: W * 0.042, font: s.body, color: ink, weight: 500, alpha: a4 });
     } else {
-      text(ctx, 'باقي ' + days + ' يوم على الفرح', cx, H * 0.76, {
+      text(ctx, 'باقي ' + days + ' يوم على الفرح', cx, sq ? H * 0.795 : H * 0.76, {
         size: W * 0.036, font: s.body, color: accent, weight: 500, alpha: a4
       });
     }
@@ -827,8 +830,8 @@ window.STUDIO = (function () {
       var lines = wrap(ctx, d.msg || '', W * 0.78, W * 0.036, s.body);
       var a5 = opt.anim ? clamp((t - 0.66) * 4) : 1;
       ctx.save(); ctx.globalAlpha = a5;
-      lines.slice(0, 3).forEach(function (ln, i) {
-        text(ctx, ln, cx, H * 0.84 + i * W * 0.055, { size: W * 0.036, font: s.body, color: s.muted, weight: 400 });
+      lines.slice(0, sq ? 2 : 3).forEach(function (ln, i) {
+        text(ctx, ln, cx, (sq ? H * 0.87 : H * 0.84) + i * W * 0.055, { size: W * 0.036, font: s.body, color: s.muted, weight: 400 });
       });
       ctx.restore();
     }
@@ -837,7 +840,7 @@ window.STUDIO = (function () {
     if (opt.anim) {
       var a6 = clamp((t - 0.84) * 5);
       text(ctx, 'مستنيينكم', cx, H * 0.93, { size: W * 0.042, font: s.display, color: ink, weight: 600, alpha: a6 });
-    } else {
+    } else if (!sq) {
       text(ctx, d.g + ' و ' + d.b + ' · ' + D.fmtDateShort(d.t), cx, H * 0.94, { size: W * 0.028, font: s.body, color: s.muted, weight: 500 });
     }
   }
