@@ -2,249 +2,85 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دعوة — دعوات فرح رقمية على لينك واحد</title>
-<meta name="description" content="دعوة فرح رقمية بتصميمات جاهزة: عداد، خريطة، صور، موسيقى و تأكيد حضور. تختار التصميم و تبعت اللينك للضيوف.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة — متجر دعوات الفرح الرقمية</title>
+<meta name="description" content="دعوات فرح رقمية على لينك واحد: ٣٣ تصميم، صور و فيديو و موسيقى، و QR. من ١٠٠ جنيه.">
 <meta name="theme-color" content="#14100D">
-<meta property="og:type" content="website">
-<meta property="og:title" content="دعوة — دعوات فرح رقمية">
-<meta property="og:description" content="٦ تصميمات، لينك خاص لكل عميل، و تأكيد حضور على واتساب.">
-<meta property="og:image" content="og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&family=Reem+Kufi:wght@400;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
-<body>
-
-<header class="hdr" id="hdr">
-  <a class="hdr__logo" href="#top">
-    <span class="hdr__mark" aria-hidden="true">د</span>
-    <span class="hdr__word">دعوة</span>
-  </a>
-  <nav class="hdr__nav" aria-label="أقسام الموقع">
+<body class="shop">
+<header class="sh-hdr">
+  <a class="sh-logo" href="index.html" aria-label="دعوة"><span class="sh-logo__m">د</span><span class="sh-logo__w">دعوة</span></a>
+  <div class="sh-search"><input id="shop-search" type="search" placeholder="دوّر على تصميم…" aria-label="بحث في التصميمات"></div>
+  <nav class="sh-nav" aria-label="تنقل">
     <a href="#designs">التصميمات</a>
-    <a href="#how">إزاي بيشتغل</a>
     <a href="#plans">الباقات</a>
+    <a href="orders.html">طلباتي</a>
   </nav>
-  <a class="btn btn--sm" id="hdr-cta" href="#order">اعمل دعوتك</a>
+  <a class="sh-wa" data-wa href="#" target="_blank" rel="noopener" aria-label="واتساب">واتساب</a>
 </header>
 
-<main id="top">
-
-  <section class="hero">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <div class="wrap hero__in">
-      <p class="hero__kicker">دعوات فرح رقمية</p>
-      <h1 class="hero__title">دعوة فرح على <em>لينك واحد</em></h1>
-      <p class="hero__sub">تختار التصميم، تكتب بيانات العروسين، و تبعت اللينك للضيوف. الدعوة فيها العداد، المكان على الخريطة، الصور، الموسيقى، و تأكيد الحضور.</p>
-      <div class="hero__cta">
-        <a class="btn" href="#order">اعمل دعوتك</a>
-        <a class="btn btn--ghost" href="#designs">شوف التصميمات</a>
-      </div>
-      <p class="hero__note">بتفتح في ثانية على نت ضعيف · من غير تطبيق · الضيوف مش بيعملوا حساب</p>
-
-      <div class="phone" aria-hidden="true">
-        <div class="phone__screen"><iframe data-src="invite.html?t=eyJkIjoicWFzciJ9&p=1" title="معاينة دعوة" tabindex="-1"></iframe></div>
-      </div>
+<main>
+  <section class="sh-hero">
+    <p class="sh-hero__k">متجر دعوات الفرح</p>
+    <h1 class="sh-hero__t">دعوتك على لينك واحد — تصميم، صور، فيديو، و أغنية</h1>
+    <p class="sh-hero__s">٣٣ تصميم مختلف، كل واحد بشكل و ترتيب و حركة لوحدهم. تختار، تدخل بياناتك، و تاخد لينك + QR جاهزين للضيوف.</p>
+    <div class="sh-hero__acts">
+      <a class="btn" href="#designs">شوف التصميمات</a>
+      <a class="btn btn--ghost" href="#plans">الباقات و الأسعار</a>
     </div>
+    <p class="sh-hero__from">تبدأ من <b>١٠٠ ج.م</b></p>
   </section>
 
-  <section class="sec" id="designs">
-    <div class="wrap">
-      <p class="sec__kicker">التصميمات</p>
-      <h2 class="sec__title">٦ تصميمات، كل واحد عالم لوحده</h2>
-      <p class="sec__sub">مش لون مختلف بس. كل تصميم له شكل صفحة و ترتيب و خطوط و حركة مختلفة.</p>
-      <div class="cards" id="design-cards"></div>
+  <section class="sh-sec" id="designs">
+    <div class="sh-sec__top">
+      <h2>التصميمات</h2>
+      <span class="sh-sec__count" id="shop-count"></span>
     </div>
+    <div class="chips" id="shop-chips" role="group" aria-label="تصنيفات"></div>
+    <div class="sh-grid" id="shop-grid"></div>
+    <p class="sh-empty" id="shop-empty" hidden>مفيش تصميم بالاسم ده — جرّب كلمة تانية.</p>
   </section>
 
-  <section class="sec sec--alt" id="features">
-    <div class="wrap">
-      <p class="sec__kicker">جوه الدعوة</p>
-      <h2 class="sec__title">كل اللي الدعوة محتاجاه</h2>
-      <div class="feat" id="features-grid"></div>
-    </div>
+  <section class="sh-sec" id="plans">
+    <div class="sh-sec__top"><h2>الباقات</h2><span class="sh-sec__count">أسعار ثابتة، مفيش مفاجآت</span></div>
+    <div class="sh-plans" id="plans-list"></div>
   </section>
 
-  <section class="sec" id="how">
-    <div class="wrap">
-      <p class="sec__kicker">إزاي بيشتغل</p>
-      <h2 class="sec__title">٣ خطوات و الدعوة جاهزة</h2>
-      <ol class="steps">
-        <li class="step"><span class="step__n">١</span><h3>اختار التصميم</h3><p>٦ تصميمات جاهزة، و بتشوف دعوتك بتتغير قبل ما تدفع.</p></li>
-        <li class="step"><span class="step__n">٢</span><h3>اكتب بياناتك</h3><p>الأسماء، التاريخ، المكان، الصور، و كلمة للضيوف. كله من الموبايل.</p></li>
-        <li class="step"><span class="step__n">٣</span><h3>ابعت اللينك</h3><p>لينك خاص بدعوتك على واتساب. الضيوف يفتحوه و يأكدوا حضورهم.</p></li>
-      </ol>
-    </div>
+  <section class="sh-sec sh-how">
+    <h2>بيشتغل إزاي؟</h2>
+    <ol class="sh-steps">
+      <li><b>١. اختار التصميم</b><span>شوف المعاينة الحقيقية على موبايلك و اختار اللي يعجبك.</span></li>
+      <li><b>٢. اختار الباقة و اكتب بياناتك</b><span>الأسماء، التاريخ، المكان، و كلمة للضيوف.</span></li>
+      <li><b>٣. استلم اللينك</b><span>لينك دعوة + QR + لوحة ردود، و تقدر تنزّل الصور و الفيديو من الاستوديو.</span></li>
+    </ol>
   </section>
 
-  <section class="sec sec--alt" id="plans">
-    <div class="wrap">
-      <p class="sec__kicker">الباقات</p>
-      <h2 class="sec__title">اختار على قد اللي محتاجه</h2>
-      <p class="sec__sub">الأسعار بتتحدد على واتساب حسب التصميم و عدد التعديلات.</p>
-      <div class="plans">
-        <article class="plan">
-          <h3>أساسي</h3>
-          <ul>
-            <li>تصميم واحد من الستة</li>
-            <li>أسماء و تاريخ و عداد</li>
-            <li>مكان على الخريطة و اتجاهات</li>
-            <li>زر واتساب للعروسين</li>
-          </ul>
-          <a class="btn btn--ghost btn--wide" href="https://wa.me/201102906890?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener">اسأل عن السعر</a>
-        </article>
-        <article class="plan plan--hot">
-          <span class="plan__badge">الأكثر طلباً</span>
-          <h3>مميز</h3>
-          <ul>
-            <li>أي تصميم من الستة</li>
-            <li>صور و موسيقى</li>
-            <li>تأكيد حضور (RSVP)</li>
-            <li>لينك خاص بدعوتك</li>
-            <li>ضيف الموعد للتقويم</li>
-          </ul>
-          <a class="btn btn--wide" href="https://wa.me/201102906890?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D9%85%D9%8A%D8%B2%D8%A9" target="_blank" rel="noopener">اسأل عن السعر</a>
-        </article>
-        <article class="plan">
-          <h3>كامل</h3>
-          <ul>
-            <li>كل اللي في المميز</li>
-            <li>لوحة ردود للعروسين</li>
-            <li>تعديلات لحد ما تعجبك</li>
-            <li>تسليم في ٢٤ ساعة</li>
-          </ul>
-          <a class="btn btn--ghost btn--wide" href="https://wa.me/201102906890?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener">اسأل عن السعر</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="order">
-    <div class="wrap">
-      <p class="sec__kicker">اطلب</p>
-      <h2 class="sec__title">اعمل دعوتك و شوفها قبل ما تدفع</h2>
-      <p class="sec__sub">املا البيانات، و الدعوة بتتحدّث قدامك. في الآخر بتاخد لينك دعوتك.</p>
-
-      <div class="order">
-        <form class="order__form" id="order-form" novalidate>
-          <fieldset class="fset">
-            <legend class="fset__legend"><span class="fset__n">١</span> التصميم</legend>
-            <div class="pick" id="design-pick"></div>
-          </fieldset>
-
-          <fieldset class="fset">
-            <legend class="fset__legend"><span class="fset__n">٢</span> بيانات الدعوة</legend>
-            <div class="grid2">
-              <label class="fld"><span>اسم العريس</span><input type="text" name="g" value="عمر" autocomplete="off" required></label>
-              <label class="fld"><span>اسم العروسة</span><input type="text" name="b" value="ليلى" autocomplete="off" required></label>
-            </div>
-            <label class="fld"><span>تاريخ و وقت الفرح</span><input type="datetime-local" name="t" value="2027-03-12T19:00" required></label>
-            <div class="grid2">
-              <label class="fld"><span>اسم المكان</span><input type="text" name="vn" value="قصر الماريوت" required></label>
-              <label class="fld"><span>رقم الواتساب</span><input type="tel" name="ph" value="+201102906890" inputmode="tel" required></label>
-            </div>
-            <label class="fld"><span>العنوان (اللي هيظهر في الدعوة)</span><input type="text" name="va" value="شارع سرايا الجزيرة، الزمالك، القاهرة"></label>
-            <label class="fld"><span>المكان على الخريطة (اسم المكان في جوجل)</span><input type="text" name="mq" value="Cairo Marriott Hotel, Zamalek, Cairo"></label>
-            <label class="fld"><span>كلمة للضيوف</span><textarea name="msg" rows="2">وجودكم هو أجمل هدية. مستنيينكم تشاركونا الليلة.</textarea></label>
-            <label class="fld"><span>آخر ميعاد للتأكيد</span><input type="date" name="rb" value="2027-02-25"></label>
-            <label class="fld"><span>برنامج الليلة (كل سطر: الوقت | العنوان | سطر شرح)</span><textarea name="ag" rows="4">٦:٣٠ م | استقبال الضيوف | قهوة و حلويات في حدائق القصر.
-٧:٣٠ م | زفة العروسين | دخول العروسين على المزيكا الحية.
-٨:٣٠ م | العشاء | بوفيه مفتوح في القاعة الكبرى.
-٩:٣٠ م | تورتة و أول رقصة | و بعدها الرقص يبدأ.</textarea></label>
-          </fieldset>
-
-          <fieldset class="fset">
-            <legend class="fset__legend"><span class="fset__n">٣</span> الصور و الموسيقى</legend>
-            <p class="hint">اختار من صورنا التجريبية دلوقتي، أو حط لينك صورك (Drive / أي لينك مباشر) و هنركبها في النسخة النهائية.</p>
-            <div class="chk" id="photo-chk"></div>
-            <label class="fld"><span>لينك صورة ١ (اختياري)</span><input type="url" name="p1" placeholder="https://..." inputmode="url"></label>
-            <label class="fld"><span>لينك صورة ٢ (اختياري)</span><input type="url" name="p2" placeholder="https://..." inputmode="url"></label>
-            <label class="switch"><input type="checkbox" name="mus" checked><span>موسيقى في الدعوة</span></label>
-          </fieldset>
-
-          <div class="order__send">
-            <button class="btn btn--wide" type="submit">اعمل دعوتي</button>
-            <p class="order__status" id="order-status" role="status"></p>
-          </div>
-        </form>
-
-        <aside class="order__side">
-          <div class="phone phone--side">
-            <div class="phone__screen"><iframe id="preview-frame" title="معاينة الدعوة" data-src="invite.html?t=eyJkIjoicWFzciJ9&p=1"></iframe></div>
-          </div>
-          <div class="linkbox" id="linkbox" hidden>
-            <p class="linkbox__lbl">لينك دعوتك</p>
-            <div class="linkbox__row"><input type="text" id="link-out" readonly><button class="btn btn--sm" type="button" id="copy-btn">انسخ</button></div>
-            <div class="linkbox__extra">
-              <a class="btn btn--ghost btn--sm" id="studio-link" href="#" target="_blank" rel="noopener">الصور و الفيديو</a>
-              <a class="btn btn--ghost btn--sm" id="dash-link" href="#" target="_blank" rel="noopener">لوحة الردود</a>
-              <a class="btn btn--sm" id="wa-order" href="#" target="_blank" rel="noopener">كمّل الطلب على واتساب</a>
-            </div>
-            <div class="qr"><img id="qr-img" alt="QR كود للدعوة" width="160" height="160" loading="lazy"><p>الضيوف يفتحوا الدعوة بالكاميرا</p></div>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="sec" id="studio">
-    <div class="wrap">
-      <p class="sec__kicker">استوديو</p>
-      <h2 class="sec__title">صور و فيديو من نفس التصميم</h2>
-      <p class="sec__sub">من نفس بيانات الدعوة، بيتولد ٤ صور جاهزة للستوري و الواتساب، فيديو ١١ ثانية، و أغنية رومانسية بتتألف مخصوص للتصميم — كله من المتصفح، من غير أي برنامج تصميم و من غير غنا بصوت بشري.</p>
-      <div class="cards" style="grid-template-columns:1fr;max-width:640px;margin:22px auto 0">
-        <article class="card" style="padding:16px">
-          <div class="card__row"><h3 class="card__name">إيه اللي بيتولد؟</h3></div>
-          <ul class="plan" style="border:0;padding:0;background:transparent;gap:8px">
-            <li>ستوري ١٠٨٠×١٩٢٠ — نفس ألوان و زخرفة التصميم</li>
-            <li>صورة مربعة ١٠٨٠×١٠٨٠ لواتساب و انستجرام</li>
-            <li>صورة عداد «باقي كام يوم»</li>
-            <li>بانر ١٢٠٠×٦٣٠ للروابط</li>
-            <li>فيديو ٩:١٦ بيتسجل من المتصفح (ويب إم أو إم بي ٤)</li>
-            <li>أغنية مولّدة: مقام و سرعة لكل تصميم + ملف WAV للتحميل</li>
-          </ul>
-          <div class="card__acts" style="grid-template-columns:1fr">
-            <a class="btn btn--sm" href="studio.html?t=eyJkIjoicWFzciJ9" target="_blank" rel="noopener">جرّب الاستوديو</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec--alt" id="faq">
-    <div class="wrap">
-      <p class="sec__kicker">أسئلة</p>
-      <h2 class="sec__title">اللي الناس بتسأل عليه</h2>
-      <div class="faq">
-        <details><summary>الضيوف محتاجين ينزّلوا تطبيق؟</summary><p>لأ. بيفتحوا اللينك من أي موبايل و يشوفوا الدعوة على طول.</p></details>
-        <details><summary>ينفع أعدّل بعد ما الدعوة تطلع؟</summary><p>أيوه، تعديل الأسماء أو التاريخ أو المكان بياخد دقايق، و اللينك بيفضل زي ما هو.</p></details>
-        <details><summary>تأكيد الحضور بيوصلني إزاي؟</summary><p>الضيف بيكتب اسمه و عدد الأفراد، و الرد بيوصلك على واتساب على طول. و لو عندك لوحة الردود بتشوف الأرقام مجمّعة.</p></details>
-        <details><summary>الصور بترفع إزاي؟</summary><p>تبعتلنا الصور على واتساب و إحنا نركبها، أو تحط لينك ألبوم و إحنا نجهزها.</p></details>
-        <details><summary>بتفتح على نت ضعيف؟</summary><p>أيوه. الصفحة خفيفة، الصور بتتحمل بالتدريج، و مفيش أي تطبيق أو تسجيل دخول.</p></details>
-      </div>
-    </div>
+  <section class="sh-sec sh-policy">
+    <h2>سياسة بسيطة</h2>
+    <ul id="policy-list"></ul>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <div>
-      <p class="foot__mark">دعوة</p>
-      <p class="foot__tag">دعوات فرح رقمية بتصميم محترم.</p>
-    </div>
-    <div class="foot__links">
-      <a href="https://wa.me/201102906890" target="_blank" rel="noopener">واتساب: ٠١١٠٢٩٠٦٨٩٠</a>
+<footer class="sh-foot">
+  <div class="sh-foot__in">
+    <div><b>دعوة</b> — دعوات فرح رقمية على لينك واحد.</div>
+    <div class="sh-foot__links">
+      <a data-wa href="#" target="_blank" rel="noopener">واتساب</a>
       <a href="#designs">التصميمات</a>
-      <a href="#order">اعمل دعوتك</a>
+      <a href="#plans">الباقات</a>
+      <a href="orders.html">طلباتي</a>
     </div>
+    <div class="sh-foot__c">© <span id="year">٢٠٢٦</span> دعوة</div>
   </div>
 </footer>
 
-<script src="core.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="core.js?v=2"></script>
+<script src="config.js?v=2"></script>
+<script src="store.js?v=2"></script>
 </body>
 </html>
