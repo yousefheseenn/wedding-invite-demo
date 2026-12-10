@@ -195,8 +195,8 @@ window.CUTE = (function () {
 
   var SR = 44100;
   var LOOP = 32;          // طول الموسيقى للخلفية
-  var VOFF = 3.4;         // من فين يبدأ الفيديو (بعد المقدمة)
-  var VIDEO_LEN = 16;     // بند render كام ثانية للفيديو (أسرع من الـ ٣٢)
+  var VOFF = 0;         // من فين يبدأ الفيديو (بعد المقدمة)
+  var VIDEO_LEN = 11.25;     // بند render كام ثانية للفيديو (أسرع من الـ ٣٢)
 
   // مقامات (نص درجة بالسيميتون، الربع تون = 0.5)
   var MAQAM = {
@@ -257,10 +257,10 @@ window.CUTE = (function () {
     var buf = ctx.createBuffer(2, len, ctx.sampleRate);
     for (var c = 0; c < 2; c++) {
       var d = buf.getChannelData(c);
-      var r = rng('ir' + c)();
+      var r = rng('ir' + c);
       for (var i = 0; i < len; i++) {
         var t = i / len;
-        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, decay) * (1 - t * 0.2);
+        d[i] = (r() * 2 - 1) * Math.pow(1 - t, decay) * (1 - t * 0.2);
       }
     }
     return buf;
@@ -446,6 +446,45 @@ window.CUTE = (function () {
     }
   }
 
+  function composeZaffa(ctx,bus,id,seconds) {
+    var design=global.DA3WA.design(id), bright=design.family==='block';
+    var beat=60/(bright?126:116), sub=beat/4, root=bright?62:60;
+    var degrees=bright?[0,1,4,5,7,8,10]:[0,2,3,5,7,8,10];
+    var rand=rng('zaffa-'+design.id), ns=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.32),ctx.sampleRate), nd=ns.getChannelData(0);
+    for(var n=0;n<nd.length;n++)nd[n]=rand()*2-1;
+    var re=new Float32Array([0,1,.37,.48,.16,.19,.08,.085,.045]), im=new Float32Array(re.length);
+    var reedWave=ctx.createPeriodicWave(re,im);
+    function send(node,level){node.connect(bus.dry);var g=ctx.createGain();g.gain.value=level;node.connect(g);g.connect(bus.send);}
+    function skin(t,kind,amp){
+      var low=kind==='D', tak=kind==='T', drum=ctx.createOscillator(), s=ctx.createBufferSource();s.buffer=ns;
+      var dur=low?.25:tak?.093:.059, start=low?190:tak?665:920, end=low?77:tak?248:350;
+      drum.frequency.setValueAtTime(start,t);drum.frequency.exponentialRampToValueAtTime(end,t+dur*.76);
+      var g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp*(low?.65:.16),t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      drum.connect(g);send(g,.12);drum.start(t);drum.stop(t+dur+.005);
+      var bp=ctx.createBiquadFilter(), ng=ctx.createGain();bp.type='bandpass';bp.frequency.value=low?680:tak?3050:5200;bp.Q.value=low?1.1:.85;
+      ng.gain.setValueAtTime(amp*(low?.29:tak?.77:.43),t);ng.gain.exponentialRampToValueAtTime(.0001,t+dur*(low?.44:1));s.connect(bp);bp.connect(ng);send(ng,.1);s.start(t,rand()*.026,dur);
+    }
+    function clap(t,amp){
+      [0,.013,.028].forEach(function(dt,i){var s=ctx.createBufferSource();s.buffer=ns;var bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.frequency.value=1600+i*440;bp.Q.value=1;g.gain.setValueAtTime(amp/[1,1.6,2.3][i],t+dt);g.gain.exponentialRampToValueAtTime(.0001,t+dt+.066);s.connect(bp);bp.connect(g);send(g,.28);s.start(t+dt,.03*i,.07);});
+    }
+    function horn(t,step,dur,level,echo){
+      var f=midiToFreq(root+deg(degrees,step)+12), osc=ctx.createOscillator(), v=ctx.createOscillator(), vg=ctx.createGain(), g=ctx.createGain(), lp=ctx.createBiquadFilter();
+      osc.setPeriodicWave(reedWave);osc.frequency.setValueAtTime(f*.976,t);osc.frequency.exponentialRampToValueAtTime(f,t+.03);
+      v.frequency.value=6.6;vg.gain.value=f*.008;v.connect(vg);vg.connect(osc.frequency);lp.type='lowpass';lp.frequency.value=echo?1650:2600;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+.018);g.gain.exponentialRampToValueAtTime(level*.75,t+dur*.65);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.055);
+      osc.connect(lp);lp.connect(g);send(g,echo?.36:.25);osc.start(t);v.start(t);osc.stop(t+dur+.06);v.stop(t+dur+.06);
+    }
+    var melody=[[[0,4,2],[2,5,2],[4,7,2],[7,6,1],[8,5,2],[11,4,1],[12,2,2],[14,4,2]],[[0,4,2],[3,2,1],[4,0,3],[8,2,2],[10,1,2],[12,0,4]],[[0,4,2],[2,5,2],[4,7,2],[6,9,2],[8,8,2],[10,7,2],[12,5,2],[14,4,2]],[[0,2,3],[4,4,2],[6,2,2],[8,1,2],[10,2,2],[12,0,4]]];
+    for(var bar=0;bar*16*sub<seconds;bar++){
+      var down=bar*16*sub, ending=down+16*sub>=seconds-.4;
+      var pat=bar%4===3?[[0,'D',.87],[2,'T',.64],[4,'T',.61],[6,'k',.49],[8,'D',.79],[10,'T',.65],[12,'D',.58],[13,'k',.55],[14,'T',.66],[15,'k',.6]]:[[0,'D',.87],[2,'T',.63],[3,'k',.34],[4,'T',.6],[6,'k',.41],[8,'D',.81],[10,'D',.57],[11,'k',.4],[12,'T',.64],[14,'T',.55],[15,'k',.35]];
+      pat.forEach(function(a){var t=down+a[0]*sub+(a[0]%2?.008:0);if(t<seconds-.15)skin(t,a[1],a[2]*(.92+rand()*.15));});
+      [4,12].forEach(function(j){var t=down+j*sub+.009;if(t<seconds-.18)clap(t,bright?.18:.14);});
+      melody[bar%4].forEach(function(a,i){var t=down+a[0]*sub;if(t<seconds-.18){horn(t,a[1],Math.min(a[2]*sub*.89,seconds-t-.065),bright?.30:.27,false);if(i%3===0&&t+.105<seconds-.2)horn(t+.105,a[1]-7,Math.min(.21,seconds-t-.175),.055,true);}});
+      [0,6,8,14].forEach(function(j,i){var t=down+j*sub+.014;if(t<seconds-.24)pluck(ctx,bus,t,midiToFreq(root-12+(i===1?7:0)),.14,.16,'triangle',1230);});
+    }
+  }
+
   function renderBuffer(designId, seconds) {
     var C = Ctor();
     if (!C) return Promise.reject(new Error('المتصفح ده مش بيدعم توليد الموسيقى.'));
@@ -458,11 +497,13 @@ window.CUTE = (function () {
     master.connect(comp); comp.connect(ctx.destination);
     var dry = ctx.createGain(); dry.connect(master);
     var send = ctx.createGain(); send.gain.value = 0.9;
-    var conv = ctx.createConvolver(); conv.buffer = impulse(ctx, 1.9, 2.6);
-    var wet = ctx.createGain(); wet.gain.value = 0.42;
+    var conv = ctx.createConvolver(); conv.buffer = impulse(ctx, 0.48, 3.7);
+    var wet = ctx.createGain(); wet.gain.value = 0.18;
     send.connect(conv); conv.connect(wet); wet.connect(master);
     var bus = { dry: dry, send: send };
-    composeInto(ctx, bus, spec(designId), designId, seconds);
+    composeZaffa(ctx,bus,designId,seconds);
+    master.gain.setValueAtTime(.85, Math.max(0,seconds-.28));
+    master.gain.linearRampToValueAtTime(.0001, seconds);
     return ctx.startRendering().then(function (buf) { return normalize(buf, 0.89); });
   }
 
@@ -556,7 +597,7 @@ window.CUTE = (function () {
     return get(designId, VIDEO_LEN).then(function (r) {
       var ctx = new AC();
       var src = ctx.createBufferSource(); src.buffer = r.buffer; src.loop = true;
-      var g = ctx.createGain(); g.gain.value = 0.85;
+      var g = ctx.createGain(); g.gain.value = 0.96;
       var dest = ctx.createMediaStreamDestination();
       src.connect(g); g.connect(dest);
       src.start(0, Math.min(VOFF, Math.max(0, r.buffer.duration - 1)));
