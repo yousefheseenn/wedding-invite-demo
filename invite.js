@@ -9,7 +9,7 @@
   var token = params.get('t') || (hash.indexOf('t=') === 0 ? hash.slice(2) : '');
   var data = D.normalize(D.decode(token));
   var d = data;
-  var THEME = { qasr: '#14100D', baysa: '#FFFFFF', zafla: '#FFF7E8', hikaya: '#F6F1E7', noor: '#0B0F1A', botania: '#FBF8F1' };
+  var THEME = { qasr: '#14100D', baysa: '#FFFFFF', zafla: '#FFF7E8', hikaya: '#F6F1E7', noor: '#0B0F1A', botania: '#FBF8F1', maraya: '#0A0A0B', bahr: '#F3F8FA', teen: '#F6E9DE', sharbat: '#FFF3F6', halawa: '#FFF9E6', fanous: '#1B1224', arousa: '#FDF6FF', naanaa: '#EFFBF4', baladi: '#FFF1E6' };
 
   document.body.dataset.design = d.d;
   document.title = 'دعوة ' + d.g + ' و ' + d.b + ' — ' + D.fmtDate(d.t);
@@ -299,7 +299,110 @@
       '<footer class="e-foot">' + esc(d.g) + ' و ' + esc(d.b) + ' — ' + D.fmtDate(d.t) + '</footer>';
   }
 
-  var TPL = { qasr: qasr, baysa: baysa, zafla: zafla, hikaya: hikaya, noor: noor, botania: botania };
+/* ---------- 7. maraya ---------- */
+
+  function maraya() {
+    var p = photos();
+    return '<header class="m-hero">' +
+      '<div class="m-arcs" aria-hidden="true"><span></span><span></span><span></span></div>' +
+      '<p class="m-kicker">دعوة زفاف</p>' +
+      '<div class="m-mono"><div class="m-diamond"><span>' + esc(d.g) + '</span><i>و</i><span>' + esc(d.b) + '</span></div></div>' +
+      '<p class="m-date">' + D.fmtDate(d.t) + '</p>' +
+      '<p class="m-time">' + D.fmtTime(d.t) + ' — ' + esc(d.vn) + '</p>' +
+      '<div class="m-cd">' + cdCells('m-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div>' +
+      '</header>' +
+      '<main>' +
+      '<section class="m-sec"><div class="m-wrap"><h2 class="m-title">التفاصيل</h2>' +
+      '<div class="m-rows">' +
+      '<div class="m-row"><span>التاريخ</span><i></i><b>' + D.fmtDate(d.t) + '</b></div>' +
+      '<div class="m-row"><span>الوقت</span><i></i><b>' + D.fmtTime(d.t) + '</b></div>' +
+      '<div class="m-row"><span>المكان</span><i></i><b>' + esc(d.vn) + '</b></div>' +
+      '<div class="m-row"><span>العنوان</span><i></i><b>' + esc(d.va) + '</b></div>' +
+      '</div>' +
+      '<div class="m-acts"><a class="btn" href="' + D.mapsLink(d.mq) + '" target="_blank" rel="noopener">الاتجاهات</a>' + calBtn() + '</div>' +
+      '</div></section>' +
+      '<section class="m-sec m-sec--alt"><div class="m-wrap m-split">' +
+      '<figure class="m-photo"><img src="' + p[1].src + '" alt="' + esc(p[1].alt) + '" loading="lazy" data-lb="1"></figure>' +
+      '<div><h2 class="m-title m-title--start">كلمة</h2><p class="m-msg">' + esc(d.msg || '') + '</p></div>' +
+      '</div></section>' +
+      (d.ag && d.ag.length ? '<section class="m-sec"><div class="m-wrap"><h2 class="m-title">برنامج الليلة</h2><ol class="m-agenda">' +
+        d.ag.map(function (r) { return '<li><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span><em>' + esc(r[2] || '') + '</em></li>'; }).join('') +
+        '</ol></div></section>' : '') +
+      '<section class="m-sec m-sec--alt"><div class="m-wrap"><h2 class="m-title">المكان</h2>' + mapHTML() + '</div></section>' +
+      '<section class="m-sec"><div class="m-wrap"><h2 class="m-title">تأكيد الحضور</h2>' +
+      '<p class="m-sub">' + (rsvpByLine() || '') + '</p>' + rsvpHTML() + '</div></section>' +
+      '</main>' +
+      '<footer class="m-foot"><span>' + esc(d.g) + ' و ' + esc(d.b) + '</span><small>' + D.fmtDate(d.t) + '</small></footer>';
+  }
+
+  /* ---------- 8. bahr ---------- */
+
+  function bahr() {
+    var p = photos();
+    return '<header class="w-hero">' +
+      '<div class="w-sky" aria-hidden="true"><span class="w-sun"></span></div>' +
+      '<p class="w-kicker">دعوة زفاف</p>' +
+      '<h1 class="w-names">' + esc(d.g) + ' <span>و</span> ' + esc(d.b) + '</h1>' +
+      '<p class="w-date">' + D.fmtDate(d.t) + ' · ' + D.fmtTime(d.t) + '</p>' +
+      '<div class="w-cd">' + cdCells('w-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div>' +
+      '<div class="w-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60c180-50 360 50 540 20s360-80 540-40 300 60 360 50v90H0z"/></svg></div>' +
+      '</header>' +
+      '<main>' +
+      '<section class="w-sec"><figure class="w-arch"><img src="' + p[0].src + '" alt="' + esc(p[0].alt) + '" fetchpriority="high" data-lb="0"></figure>' +
+      '<p class="w-msg">' + esc(d.msg || '') + '</p></section>' +
+      '<section class="w-sec w-sec--tint"><div class="w-cards">' +
+      '<article><h3>التاريخ</h3><p>' + D.fmtDate(d.t) + '</p><small>' + D.fmtDateShort(d.t) + '</small></article>' +
+      '<article><h3>الوقت</h3><p>' + D.fmtTime(d.t) + '</p><small>استقبال قبل الموعد بنص ساعة</small></article>' +
+      '<article><h3>المكان</h3><p>' + esc(d.vn) + '</p><small>' + esc(d.va) + '</small></article>' +
+      '</div><div class="w-acts"><a class="btn" href="' + D.mapsLink(d.mq) + '" target="_blank" rel="noopener">الاتجاهات</a>' + calBtn() + '</div></section>' +
+      (d.ag && d.ag.length ? '<section class="w-sec"><h2>برنامج الليلة</h2><div class="w-chips">' +
+        d.ag.map(function (r) { return '<span><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</span>'; }).join('') + '</div></section>' : '') +
+      '<section class="w-sec w-sec--tint"><h2>المكان</h2>' + mapHTML() + '</section>' +
+      '<section class="w-sec"><h2>تأكيد الحضور</h2><p class="w-sub">' + (rsvpByLine() || '') + '</p>' + rsvpHTML() + '</section>' +
+      '<section class="w-sec"><div class="w-gal">' + gridHTML(p.slice(1, 5), 'w-grid') + '</div></section>' +
+      '</main>' +
+      '<footer class="w-foot">' + esc(d.g) + ' و ' + esc(d.b) + ' — ' + D.fmtDate(d.t) + '</footer>';
+  }
+
+  /* ---------- 9. teen ---------- */
+
+  function teen() {
+    var p = photos();
+    return '<header class="t-hero">' +
+      '<span class="t-badge">' + D.fmtDateShort(d.t) + '</span>' +
+      '<h1 class="t-names">' + esc(d.g) + '<br><span>و</span> ' + esc(d.b) + '</h1>' +
+      '<p class="t-tag">' + esc(d.vn) + ' · ' + D.fmtTime(d.t) + '</p>' +
+      '<div class="t-collage">' + p.slice(1, 4).map(function (x, i) {
+        return '<figure class="t-ph t-ph--' + (i + 1) + '"><img src="' + x.src + '" alt="' + esc(x.alt) + '" loading="lazy" data-lb="' + (i + 1) + '"></figure>';
+      }).join('') + '</div>' +
+      '<div class="t-cd">' + cdCells('t-cd', ['يوم', 'ساعة', 'دقيقة', 'ثانية']) + '</div>' +
+      '<p class="t-msg">' + esc(d.msg || '') + '</p>' +
+      '</header>' +
+      '<main>' +
+      '<section class="t-sec"><p class="t-num">٠١</p><h2>الموعد</h2>' +
+      '<div class="t-facts"><div><span>التاريخ</span><b>' + D.fmtDate(d.t) + '</b></div>' +
+      '<div><span>الوقت</span><b>' + D.fmtTime(d.t) + '</b></div></div>' +
+      '<div class="t-acts">' + calBtn() + '</div></section>' +
+      '<section class="t-sec"><p class="t-num">٠٢</p><h2>المكان</h2>' +
+      '<div class="t-facts"><div><span>القاعة</span><b>' + esc(d.vn) + '</b></div>' +
+      '<div><span>العنوان</span><b>' + esc(d.va) + '</b></div></div>' +
+      '<div class="t-map">' + mapHTML() + '</div></section>' +
+      (d.ag && d.ag.length ? '<section class="t-sec"><p class="t-num">٠٣</p><h2>الليلة</h2><ol class="t-agenda">' +
+        d.ag.map(function (r) { return '<li><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></li>'; }).join('') + '</ol></section>' : '') +
+      '<section class="t-sec"><p class="t-num">٠٤</p><h2>صور</h2>' + gridHTML(p.slice(0, 4), 't-grid') + '</section>' +
+      '<section class="t-sec"><p class="t-num">٠٥</p><h2>تأكيد الحضور</h2>' +
+      '<p class="t-sub">' + (rsvpByLine() || '') + '</p>' + rsvpHTML() + '</section>' +
+      '</main>' +
+      '<footer class="t-foot">' + esc(d.g) + ' و ' + esc(d.b) + '</footer>';
+  }
+
+  var TPL = { qasr: qasr, baysa: baysa, zafla: zafla, hikaya: hikaya, noor: noor, botania: botania, maraya: maraya, bahr: bahr, teen: teen };
+  if (window.CUTE) {
+    var H = { photos: photos, cdCells: cdCells, galHTML: galHTML, gridHTML: gridHTML, mapHTML: mapHTML, rsvpHTML: rsvpHTML, esc: esc, D: D };
+    Object.keys(window.CUTE).forEach(function (k) {
+      TPL[k] = function () { return window.CUTE[k](d, H); };
+    });
+  }
 
   document.getElementById('inv').innerHTML = (TPL[d.d] || qasr)();
 
@@ -350,22 +453,18 @@
   var inviteUrl = location.href;
 
   dock.hidden = false;
-  if (!d.mus) {
-    musicBtn.hidden = true;
-    musicBtn.style.display = 'none';
-  } else {
-    audio.src = d.mus;
-    musicBtn.addEventListener('click', function () {
-      if (audio.paused) {
-        var pr = audio.play();
-        if (pr && pr.catch) pr.catch(function () {});
-      } else {
-        audio.pause();
-      }
-    });
-    audio.addEventListener('play', function () { musicBtn.setAttribute('aria-pressed', 'true'); });
-    audio.addEventListener('pause', function () { musicBtn.setAttribute('aria-pressed', 'false'); });
-  }
+  musicBtn.addEventListener('click', function () {
+    if (!window.MUSIC) return;
+    if (window.MUSIC.isPlaying()) {
+      window.MUSIC.stop();
+      musicBtn.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    musicBtn.setAttribute('aria-pressed', 'true');
+    window.MUSIC.play(d.d).catch(function () { musicBtn.setAttribute('aria-pressed', 'false'); });
+  });
+  var studioBtn = document.getElementById('studio-btn');
+  if (studioBtn) studioBtn.href = 'studio.html?t=' + encodeURIComponent(token || '') + '&p=1';
 
   shareBtn.addEventListener('click', function (e) {
     e.preventDefault();
