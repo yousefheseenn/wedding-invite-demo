@@ -3,168 +3,222 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>عمر و ليلى — الجمعة ١٢ مارس ٢٠٢٧</title>
-<meta name="description" content="دعوة حضور حفل زفاف عمر و ليلى — الجمعة ١٢ مارس ٢٠٢٧، قصر الماريوت، الزمالك، القاهرة.">
+<title>دعوة — دعوات فرح رقمية على لينك واحد</title>
+<meta name="description" content="دعوة فرح رقمية بتصميمات جاهزة: عداد، خريطة، صور، موسيقى و تأكيد حضور. تختار التصميم و تبعت اللينك للضيوف.">
 <meta name="theme-color" content="#14100D">
 <meta property="og:type" content="website">
-<meta property="og:title" content="عمر و ليلى — دعوة زفاف">
-<meta property="og:description" content="الجمعة ١٢ مارس ٢٠٢٧ — قصر الماريوت، الزمالك، القاهرة">
-<meta property="og:image" content="https://yousefheseenn.github.io/wedding-invite-demo/og.jpg">
-<meta property="og:url" content="https://yousefheseenn.github.io/wedding-invite-demo/">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="دعوة — دعوات فرح رقمية">
+<meta property="og:description" content="٦ تصميمات، لينك خاص لكل عميل، و تأكيد حضور على واتساب.">
+<meta property="og:image" content="og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
 </head>
 <body>
 
-<header class="hero">
-  <img class="hero__bg" src="cover.jpg" alt="" width="1086" height="1448" fetchpriority="high" decoding="async">
-  <div class="hero__veil"></div>
-  <div class="hero__frame" aria-hidden="true"></div>
-
-  <div class="hero__inner">
-    <p class="hero__verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
-
-    <h1 class="hero__names" aria-label="عمر و ليلى">
-      <span class="hero__name">عمر</span>
-      <span class="hero__waw" aria-hidden="true">و</span>
-      <span class="hero__name">ليلى</span>
-    </h1>
-
-    <p class="hero__invite">يتشرفان بدعوتكم لحضور حفل زفافهما</p>
-
-    <p class="hero__date">الجمعة ١٢ مارس ٢٠٢٧</p>
-
-    <div class="countdown" id="countdown" aria-label="الوقت المتبقي على الفرح">
-      <div class="cd__cell"><span class="cd__num" data-cd="days">—</span><span class="cd__lbl">يوم</span></div>
-      <div class="cd__cell"><span class="cd__num" data-cd="hours">—</span><span class="cd__lbl">ساعة</span></div>
-      <div class="cd__cell"><span class="cd__num" data-cd="minutes">—</span><span class="cd__lbl">دقيقة</span></div>
-      <div class="cd__cell"><span class="cd__num" data-cd="seconds">—</span><span class="cd__lbl">ثانية</span></div>
-    </div>
-
-    <a class="hero__cue" href="#details" aria-label="انزل للتفاصيل">
-      <span class="hero__cue-line" aria-hidden="true"></span>
-    </a>
-  </div>
+<header class="hdr" id="hdr">
+  <a class="hdr__logo" href="#top">
+    <span class="hdr__mark" aria-hidden="true">د</span>
+    <span class="hdr__word">دعوة</span>
+  </a>
+  <nav class="hdr__nav" aria-label="أقسام الموقع">
+    <a href="#designs">التصميمات</a>
+    <a href="#how">إزاي بيشتغل</a>
+    <a href="#plans">الباقات</a>
+  </nav>
+  <a class="btn btn--sm" id="hdr-cta" href="#order">اعمل دعوتك</a>
 </header>
 
-<main>
+<main id="top">
 
-  <section class="section" id="details">
-    <p class="eyebrow">الموعد و المكان</p>
-    <h2 class="section__title">حيث نلتقي</h2>
-    <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <p class="hero__kicker">دعوات فرح رقمية</p>
+      <h1 class="hero__title">دعوة فرح على <em>لينك واحد</em></h1>
+      <p class="hero__sub">تختار التصميم، تكتب بيانات العروسين، و تبعت اللينك للضيوف. الدعوة فيها العداد، المكان على الخريطة، الصور، الموسيقى، و تأكيد الحضور.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#order">اعمل دعوتك</a>
+        <a class="btn btn--ghost" href="#designs">شوف التصميمات</a>
+      </div>
+      <p class="hero__note">بتفتح في ثانية على نت ضعيف · من غير تطبيق · الضيوف مش بيعملوا حساب</p>
 
-    <div class="cards">
-      <article class="card">
-        <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        <h3>التاريخ</h3>
-        <p>الجمعة ١٢ مارس ٢٠٢٧</p>
-        <small>١٢ / ٣ / ٢٠٢٧</small>
-      </article>
-
-      <article class="card">
-        <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-        <h3>الوقت</h3>
-        <p>٧:٠٠ مساءً</p>
-        <small>الاستقبال من ٦:٣٠</small>
-      </article>
-
-      <article class="card">
-        <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        <h3>المكان</h3>
-        <p>قصر الماريوت</p>
-        <small>شارع سرايا الجزيرة، الزمالك، القاهرة</small>
-      </article>
-    </div>
-
-    <div class="actions">
-      <a class="btn btn--solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cairo%20Marriott%20Hotel%2C%20Zamalek%2C%20Cairo%2C%20Egypt" target="_blank" rel="noopener">
-        الاتجاهات على الخريطة
-      </a>
-      <a class="btn btn--ghost" id="cal-link" href="#" target="_blank" rel="noopener">أضف الموعد للتقويم</a>
+      <div class="phone" aria-hidden="true">
+        <div class="phone__screen"><iframe data-src="invite.html?t=eyJkIjoicWFzciJ9&p=1" title="معاينة دعوة" tabindex="-1"></iframe></div>
+      </div>
     </div>
   </section>
 
-  <section class="section section--alt" id="agenda">
-    <p class="eyebrow">برنامج اليوم</p>
-    <h2 class="section__title">الليلة خطوة بخطوة</h2>
-    <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
-
-    <ol class="timeline">
-      <li class="timeline__item">
-        <span class="timeline__time">٦:٣٠ م</span>
-        <div class="timeline__body"><h3>استقبال الضيوف</h3><p>قهوة و حلويات في حدائق القصر قبل الدخول.</p></div>
-      </li>
-      <li class="timeline__item">
-        <span class="timeline__time">٧:٣٠ م</span>
-        <div class="timeline__body"><h3>زفة العروسين</h3><p>دخول عمر و ليلى على المزيكا الحية.</p></div>
-      </li>
-      <li class="timeline__item">
-        <span class="timeline__time">٨:٣٠ م</span>
-        <div class="timeline__body"><h3>العشاء</h3><p>بوفيه مفتوح في القاعة الكبرى.</p></div>
-      </li>
-      <li class="timeline__item">
-        <span class="timeline__time">٩:٣٠ م</span>
-        <div class="timeline__body"><h3>تقطيع التورتة</h3><p>و بعدها أول رقصة للعروسين.</p></div>
-      </li>
-      <li class="timeline__item">
-        <span class="timeline__time">١٠:٠٠ م</span>
-        <div class="timeline__body"><h3>الرقص و السمر</h3><p>القعدة تكمل لحد ما القمر يغيب.</p></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="section" id="gallery">
-    <p class="eyebrow">من التحضيرات</p>
-    <h2 class="section__title">لمحات من الليلة</h2>
-    <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
-
-    <div class="gallery" id="gallery-track" tabindex="0" aria-label="صور من التحضيرات، اسحب لليسار">
-      <figure class="gallery__item"><img src="gallery-1.jpg" alt="بوكيه ورد كريمي بالياسمين مربوط بشريطة حرير ذهبية" loading="lazy" width="900" height="900" decoding="async"></figure>
-      <figure class="gallery__item"><img src="gallery-2.jpg" alt="ترابيزة عشاء بشموع و فوانيس نحاسية و ورد أبيض" loading="lazy" width="880" height="1100" decoding="async"></figure>
-      <figure class="gallery__item"><img src="gallery-3.jpg" alt="تفاصيل الحنة على إيد العروسة مع أسورة ذهب" loading="lazy" width="900" height="900" decoding="async"></figure>
-      <figure class="gallery__item"><img src="gallery-4.jpg" alt="حوش القصر بالليل مليان فوانيس و نور دافي" loading="lazy" width="1000" height="667" decoding="async"></figure>
-    </div>
-    <p class="gallery__hint">اسحب لليسار تشوف الباقي</p>
-  </section>
-
-  <section class="section section--alt" id="rsvp">
-    <p class="eyebrow">تأكيد الحضور</p>
-    <h2 class="section__title">تشرفنا بوجودك</h2>
-    <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
-    <p class="lede">أكد حضورك قبل ٢٥ فبراير ٢٠٢٧ عشان نحجز مكانك على الترابيزة.</p>
-
-    <div class="rsvp-card">
-      <p class="rsvp-card__note">اكتب اسمك و اختار هتحضر ولا لأ، و اضغط إرسال. الرد بيوصلنا على طول.</p>
-      <iframe class="rsvp-card__frame" src="https://docs.google.com/forms/d/e/1FAIpQLSezqv_i_E4N4VK-zCZyM9m8pjCivYzdnTW8iJGUwdnKicY_XQ/viewform?embedded=true" title="تأكيد الحضور" loading="lazy">جارٍ تحميل النموذج…</iframe>
+  <section class="sec" id="designs">
+    <div class="wrap">
+      <p class="sec__kicker">التصميمات</p>
+      <h2 class="sec__title">٦ تصميمات، كل واحد عالم لوحده</h2>
+      <p class="sec__sub">مش لون مختلف بس. كل تصميم له شكل صفحة و ترتيب و خطوط و حركة مختلفة.</p>
+      <div class="cards" id="design-cards"></div>
     </div>
   </section>
 
+  <section class="sec sec--alt" id="features">
+    <div class="wrap">
+      <p class="sec__kicker">جوه الدعوة</p>
+      <h2 class="sec__title">كل اللي الدعوة محتاجاه</h2>
+      <div class="feat" id="features-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <p class="sec__kicker">إزاي بيشتغل</p>
+      <h2 class="sec__title">٣ خطوات و الدعوة جاهزة</h2>
+      <ol class="steps">
+        <li class="step"><span class="step__n">١</span><h3>اختار التصميم</h3><p>٦ تصميمات جاهزة، و بتشوف دعوتك بتتغير قبل ما تدفع.</p></li>
+        <li class="step"><span class="step__n">٢</span><h3>اكتب بياناتك</h3><p>الأسماء، التاريخ، المكان، الصور، و كلمة للضيوف. كله من الموبايل.</p></li>
+        <li class="step"><span class="step__n">٣</span><h3>ابعت اللينك</h3><p>لينك خاص بدعوتك على واتساب. الضيوف يفتحوه و يأكدوا حضورهم.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--alt" id="plans">
+    <div class="wrap">
+      <p class="sec__kicker">الباقات</p>
+      <h2 class="sec__title">اختار على قد اللي محتاجه</h2>
+      <p class="sec__sub">الأسعار بتتحدد على واتساب حسب التصميم و عدد التعديلات.</p>
+      <div class="plans">
+        <article class="plan">
+          <h3>أساسي</h3>
+          <ul>
+            <li>تصميم واحد من الستة</li>
+            <li>أسماء و تاريخ و عداد</li>
+            <li>مكان على الخريطة و اتجاهات</li>
+            <li>زر واتساب للعروسين</li>
+          </ul>
+          <a class="btn btn--ghost btn--wide" href="https://wa.me/201102906890?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener">اسأل عن السعر</a>
+        </article>
+        <article class="plan plan--hot">
+          <span class="plan__badge">الأكثر طلباً</span>
+          <h3>مميز</h3>
+          <ul>
+            <li>أي تصميم من الستة</li>
+            <li>صور و موسيقى</li>
+            <li>تأكيد حضور (RSVP)</li>
+            <li>لينك خاص بدعوتك</li>
+            <li>ضيف الموعد للتقويم</li>
+          </ul>
+          <a class="btn btn--wide" href="https://wa.me/201102906890?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D9%85%D9%8A%D8%B2%D8%A9" target="_blank" rel="noopener">اسأل عن السعر</a>
+        </article>
+        <article class="plan">
+          <h3>كامل</h3>
+          <ul>
+            <li>كل اللي في المميز</li>
+            <li>لوحة ردود للعروسين</li>
+            <li>تعديلات لحد ما تعجبك</li>
+            <li>تسليم في ٢٤ ساعة</li>
+          </ul>
+          <a class="btn btn--ghost btn--wide" href="https://wa.me/201102906890?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener">اسأل عن السعر</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="order">
+    <div class="wrap">
+      <p class="sec__kicker">اطلب</p>
+      <h2 class="sec__title">اعمل دعوتك و شوفها قبل ما تدفع</h2>
+      <p class="sec__sub">املا البيانات، و الدعوة بتتحدّث قدامك. في الآخر بتاخد لينك دعوتك.</p>
+
+      <div class="order">
+        <form class="order__form" id="order-form" novalidate>
+          <fieldset class="fset">
+            <legend class="fset__legend"><span class="fset__n">١</span> التصميم</legend>
+            <div class="pick" id="design-pick"></div>
+          </fieldset>
+
+          <fieldset class="fset">
+            <legend class="fset__legend"><span class="fset__n">٢</span> بيانات الدعوة</legend>
+            <div class="grid2">
+              <label class="fld"><span>اسم العريس</span><input type="text" name="g" value="عمر" autocomplete="off" required></label>
+              <label class="fld"><span>اسم العروسة</span><input type="text" name="b" value="ليلى" autocomplete="off" required></label>
+            </div>
+            <label class="fld"><span>تاريخ و وقت الفرح</span><input type="datetime-local" name="t" value="2027-03-12T19:00" required></label>
+            <div class="grid2">
+              <label class="fld"><span>اسم المكان</span><input type="text" name="vn" value="قصر الماريوت" required></label>
+              <label class="fld"><span>رقم الواتساب</span><input type="tel" name="ph" value="+201102906890" inputmode="tel" required></label>
+            </div>
+            <label class="fld"><span>العنوان (اللي هيظهر في الدعوة)</span><input type="text" name="va" value="شارع سرايا الجزيرة، الزمالك، القاهرة"></label>
+            <label class="fld"><span>المكان على الخريطة (اسم المكان في جوجل)</span><input type="text" name="mq" value="Cairo Marriott Hotel, Zamalek, Cairo"></label>
+            <label class="fld"><span>كلمة للضيوف</span><textarea name="msg" rows="2">وجودكم هو أجمل هدية. مستنيينكم تشاركونا الليلة.</textarea></label>
+            <label class="fld"><span>آخر ميعاد للتأكيد</span><input type="date" name="rb" value="2027-02-25"></label>
+            <label class="fld"><span>برنامج الليلة (كل سطر: الوقت | العنوان | سطر شرح)</span><textarea name="ag" rows="4">٦:٣٠ م | استقبال الضيوف | قهوة و حلويات في حدائق القصر.
+٧:٣٠ م | زفة العروسين | دخول العروسين على المزيكا الحية.
+٨:٣٠ م | العشاء | بوفيه مفتوح في القاعة الكبرى.
+٩:٣٠ م | تورتة و أول رقصة | و بعدها الرقص يبدأ.</textarea></label>
+          </fieldset>
+
+          <fieldset class="fset">
+            <legend class="fset__legend"><span class="fset__n">٣</span> الصور و الموسيقى</legend>
+            <p class="hint">اختار من صورنا التجريبية دلوقتي، أو حط لينك صورك (Drive / أي لينك مباشر) و هنركبها في النسخة النهائية.</p>
+            <div class="chk" id="photo-chk"></div>
+            <label class="fld"><span>لينك صورة ١ (اختياري)</span><input type="url" name="p1" placeholder="https://..." inputmode="url"></label>
+            <label class="fld"><span>لينك صورة ٢ (اختياري)</span><input type="url" name="p2" placeholder="https://..." inputmode="url"></label>
+            <label class="switch"><input type="checkbox" name="mus" checked><span>موسيقى في الدعوة</span></label>
+          </fieldset>
+
+          <div class="order__send">
+            <button class="btn btn--wide" type="submit">اعمل دعوتي</button>
+            <p class="order__status" id="order-status" role="status"></p>
+          </div>
+        </form>
+
+        <aside class="order__side">
+          <div class="phone phone--side">
+            <div class="phone__screen"><iframe id="preview-frame" title="معاينة الدعوة" data-src="invite.html?t=eyJkIjoicWFzciJ9&p=1"></iframe></div>
+          </div>
+          <div class="linkbox" id="linkbox" hidden>
+            <p class="linkbox__lbl">لينك دعوتك</p>
+            <div class="linkbox__row"><input type="text" id="link-out" readonly><button class="btn btn--sm" type="button" id="copy-btn">انسخ</button></div>
+            <div class="linkbox__extra">
+              <a class="btn btn--ghost btn--sm" id="dash-link" href="#" target="_blank" rel="noopener">لوحة الردود</a>
+              <a class="btn btn--sm" id="wa-order" href="#" target="_blank" rel="noopener">كمّل الطلب على واتساب</a>
+            </div>
+            <div class="qr"><img id="qr-img" alt="QR كود للدعوة" width="160" height="160" loading="lazy"><p>الضيوف يفتحوا الدعوة بالكاميرا</p></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt" id="faq">
+    <div class="wrap">
+      <p class="sec__kicker">أسئلة</p>
+      <h2 class="sec__title">اللي الناس بتسأل عليه</h2>
+      <div class="faq">
+        <details><summary>الضيوف محتاجين ينزّلوا تطبيق؟</summary><p>لأ. بيفتحوا اللينك من أي موبايل و يشوفوا الدعوة على طول.</p></details>
+        <details><summary>ينفع أعدّل بعد ما الدعوة تطلع؟</summary><p>أيوه، تعديل الأسماء أو التاريخ أو المكان بياخد دقايق، و اللينك بيفضل زي ما هو.</p></details>
+        <details><summary>تأكيد الحضور بيوصلني إزاي؟</summary><p>الضيف بيكتب اسمه و عدد الأفراد، و الرد بيوصلك على واتساب على طول. و لو عندك لوحة الردود بتشوف الأرقام مجمّعة.</p></details>
+        <details><summary>الصور بترفع إزاي؟</summary><p>تبعتلنا الصور على واتساب و إحنا نركبها، أو تحط لينك ألبوم و إحنا نجهزها.</p></details>
+        <details><summary>بتفتح على نت ضعيف؟</summary><p>أيوه. الصفحة خفيفة، الصور بتتحمل بالتدريج، و مفيش أي تطبيق أو تسجيل دخول.</p></details>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <p class="footer__mark" aria-hidden="true">ع &nbsp; و &nbsp; ل</p>
-  <p class="footer__names">عمر و ليلى</p>
-  <p class="footer__date">١٢ مارس ٢٠٢٧ — القاهرة</p>
-  <button class="btn btn--ghost btn--small" type="button" id="share-btn">شارك الدعوة</button>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <p class="foot__mark">دعوة</p>
+      <p class="foot__tag">دعوات فرح رقمية بتصميم محترم.</p>
+    </div>
+    <div class="foot__links">
+      <a href="https://wa.me/201102906890" target="_blank" rel="noopener">واتساب: ٠١١٠٢٩٠٦٨٩٠</a>
+      <a href="#designs">التصميمات</a>
+      <a href="#order">اعمل دعوتك</a>
+    </div>
+  </div>
 </footer>
 
-<div class="dock">
-  <button class="dock__btn" type="button" id="music-btn" aria-pressed="false" aria-label="تشغيل الموسيقى">
-    <svg class="dock__icon dock__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-    <svg class="dock__icon dock__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
-  </button>
-  <button class="dock__btn" type="button" id="share-btn-2" aria-label="مشاركة الدعوة على واتساب">
-    <svg class="dock__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M12 3 7.5 7.5M12 3l4.5 4.5"/></svg>
-  </button>
-</div>
-
-<audio id="bgm" src="music.mp3" loop preload="none"></audio>
-
-<script src="app.js?v=3"></script>
+<script src="core.js?v=1"></script>
+<script src="app.js?v=1"></script>
 </body>
 </html>
