@@ -41,7 +41,7 @@
         '<p class="sh-card__desc">' + esc(t.desc) + '</p>' +
         '<div class="sh-card__acts">' +
           '<a class="btn btn--ghost btn--sm" href="invite.html?t=' + token + '&p=1" target="_blank" rel="noopener">معاينة</a>' +
-          '<a class="btn btn--sm" href="design.html?d=' + t.id + '">اختار التصميم</a>' +
+          '<a class="btn btn--sm" href="design.html?d=' + t.id + '">اختار</a>' +
         '</div>' +
       '</div></article>';
   }
@@ -242,7 +242,7 @@
     var box = document.getElementById('plans-list');
     if (!box) return;
     box.innerHTML = S.plans.map(function (p) {
-      return '<article class="sh-plan' + (p.badge ? ' sh-plan--hot' : '') + '">' +
+      return '<article class="sh-plan' + (p.badge ? ' sh-plan--hot sh-plan--mid' : '') + '">' +
         (p.badge ? '<span class="sh-plan__badge">' + esc(p.badge) + '</span>' : '') +
         '<h3>' + esc(p.name) + '</h3>' +
         '<p class="sh-plan__price">' + money(p.price) + '</p>' +
@@ -257,9 +257,32 @@
     if (ul) ul.innerHTML = S.policy.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
   }
 
+  /* ---------- خامات و حركة ---------- */
+  function premium() {
+    var hdr = document.querySelector('.sh-hdr');
+    function onScroll() { if (hdr) hdr.classList.toggle('is-stuck', window.scrollY > 6); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    var els = [].slice.call(document.querySelectorAll('.sh-hero > *, .sh-sec__top, .sh-card, .sh-plan, .sh-steps li'));
+    els.forEach(function (el, i) {
+      el.setAttribute('data-rv', '');
+      el.style.transitionDelay = (Math.min(i, 8) % 6) * 55 + 'ms';
+    });
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
   /* ---------- تشغيل ---------- */
   document.addEventListener('DOMContentLoaded', function () {
-    renderShop(); renderPlans(); renderPolicy(); renderDesign(); renderOrder(); renderOrders();
+    renderShop(); renderPlans(); renderPolicy(); renderDesign(); renderOrder(); renderOrders(); premium();
     var wa = document.querySelectorAll('[data-wa]');
     [].forEach.call(wa, function (a) { a.href = 'https://wa.me/' + S.whatsapp; });
     var y = document.getElementById('year'); if (y) y.textContent = ar(new Date().getFullYear());
