@@ -223,8 +223,8 @@ window.CUTE = (function () {
   var DEFAULT_SPEC = { maqam: 'nahawand', root: 57, bpm: 70, prog: [0, 5, 3, 4], lead: 'piano', pad: 'strings', perc: 0.2, arp: 'piano' };
 
   function spec(id) {
-    var s = SPECS[id] || (window.V2 && window.V2.musicOf && window.V2.musicOf(id)) || DEFAULT_SPEC;
-    return { maqam: s.maqam, root: s.root, bpm: s.bpm, prog: s.prog, lead: s.lead, pad: s.pad, perc: s.perc, arp: s.arp };
+    var t=global.DA3WA.design(id), bold=t.family==='block';
+    return { maqam:bold?'hijaz':'nahawand', root:bold?62:60, bpm:bold?126:116, prog:[0],lead:'mizmar',pad:'',perc:1,arp:'oud' }; 
   }
 
   // عشوائية ثابتة لكل تصميم، عشان نفس العميل يسمع نفس اللحن كل مرة
@@ -448,7 +448,7 @@ window.CUTE = (function () {
 
   function composeZaffa(ctx,bus,id,seconds) {
     var design=global.DA3WA.design(id), bright=design.family==='block';
-    var beat=60/(bright?126:116), sub=beat/4, root=bright?62:60;
+    var sp=spec(id), beat=60/sp.bpm, sub=beat/4, root=sp.root;
     var degrees=bright?[0,1,4,5,7,8,10]:[0,2,3,5,7,8,10];
     var rand=rng('zaffa-'+design.id), ns=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.32),ctx.sampleRate), nd=ns.getChannelData(0);
     for(var n=0;n<nd.length;n++)nd[n]=rand()*2-1;
@@ -476,7 +476,7 @@ window.CUTE = (function () {
     }
     var melody=[[[0,4,2],[2,5,2],[4,7,2],[7,6,1],[8,5,2],[11,4,1],[12,2,2],[14,4,2]],[[0,4,2],[3,2,1],[4,0,3],[8,2,2],[10,1,2],[12,0,4]],[[0,4,2],[2,5,2],[4,7,2],[6,9,2],[8,8,2],[10,7,2],[12,5,2],[14,4,2]],[[0,2,3],[4,4,2],[6,2,2],[8,1,2],[10,2,2],[12,0,4]]];
     for(var bar=0;bar*16*sub<seconds;bar++){
-      var down=bar*16*sub, ending=down+16*sub>=seconds-.4;
+      var down=bar*16*sub;
       var pat=bar%4===3?[[0,'D',.87],[2,'T',.64],[4,'T',.61],[6,'k',.49],[8,'D',.79],[10,'T',.65],[12,'D',.58],[13,'k',.55],[14,'T',.66],[15,'k',.6]]:[[0,'D',.87],[2,'T',.63],[3,'k',.34],[4,'T',.6],[6,'k',.41],[8,'D',.81],[10,'D',.57],[11,'k',.4],[12,'T',.64],[14,'T',.55],[15,'k',.35]];
       pat.forEach(function(a){var t=down+a[0]*sub+(a[0]%2?.008:0);if(t<seconds-.15)skin(t,a[1],a[2]*(.92+rand()*.15));});
       [4,12].forEach(function(j){var t=down+j*sub+.009;if(t<seconds-.18)clap(t,bright?.18:.14);});
