@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الردود</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+<style>
+  .dash { padding: 26px 0 60px; }
+  .dash__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .dash__title { font-family: var(--display); font-size: clamp(24px, 7vw, 34px); }
+  .dash__meta { color: var(--muted); font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 10px; text-align: center; }
+  .stat b { display: block; font-size: 26px; line-height: 1.2; }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .tbl { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 12px; text-align: start; border-bottom: 1px solid var(--line); }
+  .tbl th { background: #FBF3E2; font-size: 13px; color: #6B5B45; font-weight: 700; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl .yes { color: #2E7D5B; font-weight: 700; }
+  .tbl .no { color: #B23B2E; font-weight: 700; }
+  .empty { background: #fff; border: 1px dashed var(--line); border-radius: 14px; padding: 26px 18px; text-align: center; color: var(--muted); font-size: 14px; }
+  .note { background: #FBF3E2; border: 1px solid rgba(200,162,74,.4); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #6B5B45; margin-top: 16px; }
+  .acts { display: grid; gap: 8px; margin-top: 16px; }
+  @media (min-width: 560px) { .acts { grid-template-columns: 1fr 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="hdr__logo" href="index.html"><span class="hdr__mark" aria-hidden="true">د</span><span class="hdr__word">دعوة</span></a>
+  <nav class="hdr__nav"><a href="index.html#designs">التصميمات</a><a href="index.html#order">اعمل دعوتك</a></nav>
+</header>
+
+<main class="wrap dash">
+  <div class="dash__head">
+    <div>
+      <h1 class="dash__title" id="dash-title">لوحة الردود</h1>
+      <p class="dash__meta" id="dash-meta">—</p>
+    </div>
+    <a class="btn btn--ghost btn--sm" id="open-invite" href="#" target="_blank" rel="noopener">افتح الدعوة</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="s-total">٠</b><span>رد</span></div>
+    <div class="stat"><b id="s-yes">٠</b><span>فرد جاي</span></div>
+    <div class="stat"><b id="s-no">٠</b><span>مش جاي</span></div>
+  </div>
+
+  <div id="dash-body"></div>
+
+  <div class="note" id="dash-note">
+    الردود الحقيقية بتوصلك على واتساب على طول. الجدول ده بيجمع الردود اللي اتسجلت من الجهاز ده، عشان تشوف الأرقام مجمّعة.
+  </div>
+
+  <div class="acts">
+    <button class="btn btn--ghost btn--sm" type="button" id="copy-report">انسخ التقرير</button>
+    <a class="btn btn--ghost btn--sm" id="wa-report" href="#" target="_blank" rel="noopener">ابعته على واتساب</a>
+    <button class="btn btn--ghost btn--sm" type="button" id="clear-rsvp">امسح الردود من الجهاز</button>
+  </div>
+</main>
+
+<script src="core.js?v=1"></script>
+<script>
+(function () {
+  var D = window.DA3WA;
+  var token = new URLSearchParams(location.search).get('t') || '';
+  var data = D.normalize(D.decode(token));
+  var list = D.readRsvps(token || 'demo');
+
+  document.title = 'ردود دعوة ' + data.g + ' و ' + data.b;
+  document.getElementById('dash-title').textContent = 'ردود ' + data.g + ' و ' + data.b;
+  document.getElementById('dash-meta').textContent = D.fmtDate(data.t) + ' — ' + data.vn;
+  document.getElementById('open-invite').href = 'invite.html?t=' + encodeURIComponent(token) + '&p=1';
+
+  var yes = list.filter(function (r) { return r.a === 'yes'; });
+  var no = list.filter(function (r) { return r.a !== 'yes'; });
+  var guests = yes.reduce(function (sum, r) { return sum + (Number(r.g) || 1); }, 0);
+
+  document.getElementById('s-total').textContent = D.ar(list.length);
+  document.getElementById('s-yes').textContent = D.ar(guests);
+  document.getElementById('s-no').textContent = D.ar(no.length);
+
+  var body = document.getElementById('dash-body');
+  if (!list.length) {
+    body.innerHTML = '<div class="empty">لسه مفيش ردود متسجلة على الجهاز ده.<br>لما ضيف يبعت تأكيد الحضور، الرد بيوصلك على واتساب، و لو حب يظهر هنا كمان هيتسجل تلقائي.</div>';
+  } else {
+    body.innerHTML = '<table class="tbl"><thead><tr><th>الاسم</th><th>الحضور</th><th>العدد</th><th>ملاحظة</th></tr></thead><tbody>' +
+      list.slice().reverse().map(function (r) {
+        return '<tr><td>' + D.esc(r.n) + '</td><td class="' + (r.a === 'yes' ? 'yes' : 'no') + '">' + (r.a === 'yes' ? 'هيحضر' : 'مش جاي') + '</td>' +
+          '<td>' + D.ar(r.a === 'yes' ? (r.g || 1) : 0) + '</td><td>' + D.esc(r.note || '—') + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  function report() {
+    var lines = ['ردود فرح ' + data.g + ' و ' + data.b + ' — ' + D.fmtDate(data.t),
+      'عدد الردود: ' + list.length + ' · أفراد جايين: ' + guests + ' · مش جايين: ' + no.length, ''];
+    list.forEach(function (r) {
+      lines.push('• ' + r.n + ' — ' + (r.a === 'yes' ? 'هيحضر (' + (r.g || 1) + ')' : 'مش جاي') + (r.note ? ' — ' + r.note : ''));
+    });
+    return lines.join('\n');
+  }
+
+  document.getElementById('copy-report').addEventListener('click', function () {
+    var btn = this;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(report()).then(function () {
+        btn.textContent = 'اتنسخ ✓';
+        setTimeout(function () { btn.textContent = 'انسخ التقرير'; }, 1600);
+      });
+    }
+  });
+  document.getElementById('wa-report').href = D.waLink(data.ph, report());
+  document.getElementById('clear-rsvp').addEventListener('click', function () {
+    try { localStorage.removeItem('da3wa.rsvp.' + (token || 'demo')); } catch (e) {}
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>
