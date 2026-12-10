@@ -176,6 +176,8 @@
     linkOut.value = url;
     qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=' + encodeURIComponent(url);
     dashLink.href = 'dashboard.html?t=' + token;
+    var studioLink = document.getElementById('studio-link');
+    if (studioLink) studioLink.href = 'studio.html?t=' + token;
     var design = D.design(data.d);
     var text = 'عايز دعوة فرح على تصميم «' + design.name + '»\n' +
       'العروسين: ' + data.g + ' و ' + data.b + '\n' +
