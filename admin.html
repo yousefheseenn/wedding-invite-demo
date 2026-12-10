@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة — دعوة</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14100D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&family=Reem+Kufi:wght@400;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#F4ECDD;--bg:#0F0C0A;--card:#1A1511;--line:#3A2F22;--gold:#D4AF5F;--gold2:#F1D58E;--muted:#A99C86}
+body{margin:0;background:radial-gradient(900px 500px at 50% -120px,#2A1F12,transparent 70%),var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"Aref Ruqaa",serif;margin:0;font-weight:700}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(15,12,10,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top b{font-family:"Aref Ruqaa",serif;font-size:22px;background:linear-gradient(100deg,#B8923F,#F1D58E,#B8923F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top small{color:var(--muted)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;border:0;font:inherit;font-weight:800;cursor:pointer;color:#1A130A;background:linear-gradient(#E3C06C,#B98F3A);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:disabled{opacity:.5}
+a.btn{text-decoration:none}
+.btn--g{background:transparent;color:var(--gold2);border:1px solid #6B552A;box-shadow:none}
+.btn--sm{min-height:38px;padding:6px 14px;font-size:14px}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate form{width:100%;max-width:340px;display:grid;gap:12px;text-align:center}
+.gate h1{font-size:34px}
+input,select{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#120E0B;color:var(--ink);font:inherit}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hint{color:var(--muted);font-size:13px}
+.err{color:#F08A7A;font-size:14px;min-height:1.2em}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(6,1fr)}}
+.t{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0;cursor:pointer;color:var(--ink);font:inherit;text-align:center;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.t:active{transform:scale(.97)}
+.t.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,175,95,.35),0 14px 30px -18px #000}
+.t__p{height:84px;display:grid;place-items:center;font-family:"Aref Ruqaa",serif;font-size:19px;padding:6px}
+.t__n{padding:7px 6px 9px;font-size:13px;border-top:1px solid var(--line)}
+.t__n small{display:block;color:var(--muted);font-size:11px}
+.panel{margin-top:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#1C1712,#15110D);padding:16px}
+.row{display:grid;gap:10px}
+@media(min-width:700px){.row{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;align-items:start}
+@media(min-width:700px){.shots{grid-template-columns:repeat(4,1fr)}}
+.shots figure{margin:0;display:grid;gap:6px}
+.shots img{width:100%;max-height:300px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#000}
+.bar{height:8px;border-radius:99px;background:#2A2117;overflow:hidden;margin:12px 0 6px}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#B98F3A,#F1D58E)}
+video{width:100%;max-width:320px;border-radius:14px;border:1px solid var(--line);background:#000}
+.out{display:grid;gap:10px;justify-items:center;margin-top:10px}
+.lnk{word-break:break-all;direction:ltr;text-align:left;font-size:12px;color:var(--gold2)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<section class="gate" id="gate">
+  <form id="gate-f" autocomplete="off">
+    <h1>لوحة الإدارة</h1>
+    <p class="hint" id="gate-h"></p>
+    <input type="password" id="gate-p" placeholder="كلمة السر" autocomplete="new-password" required>
+    <input type="password" id="gate-p2" placeholder="كرر كلمة السر" autocomplete="new-password" hidden>
+    <p class="err" id="gate-e"></p>
+    <button class="btn" type="submit" id="gate-b">دخول</button>
+    <p class="hint">الحماية دي على الجهاز ده بس. مش بديل عن أمان سيرفر حقيقي.</p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><b>دعوة · الإدارة</b><span><small id="count"></small> <button class="btn btn--g btn--sm" id="logout" type="button">خروج</button></span></header>
+  <main class="wrap">
+    <h2>اختار تصميم</h2>
+    <div class="grid" id="grid"></div>
+
+    <section class="panel" id="panel">
+      <h2 id="p-title">—</h2>
+      <p class="hint">اكتب بيانات العميل، و ولّد الدعوة و الصور و الفيديو من نفس التصميم.</p>
+      <div class="row" style="margin-top:10px">
+        <label>العريس<input id="f-g" value="عمر"></label>
+        <label>العروسة<input id="f-b" value="ليلى"></label>
+        <label>التاريخ<input id="f-t" type="date" value="2027-03-12"></label>
+        <label>الساعة<input id="f-h" type="time" value="19:00"></label>
+        <label>اسم المكان<input id="f-vn" value="قصر الماريوت"></label>
+        <label>رقم واتساب<input id="f-ph" value="+201102906890" dir="ltr"></label>
+      </div>
+      <div class="acts">
+        <button class="btn" type="button" id="a-invite">اعمل لينك الدعوة</button>
+        <button class="btn btn--g" type="button" id="a-img">ولّد الصور (٤)</button>
+        <button class="btn btn--g" type="button" id="a-vid">ولّد الفيديو (١٢ث)</button>
+      </div>
+      <div class="out" id="o-link" hidden>
+        <a class="btn btn--sm" id="o-open" target="_blank" rel="noopener">افتح الدعوة</a>
+        <p class="lnk" id="o-url"></p>
+        <button class="btn btn--g btn--sm" type="button" id="o-copy">انسخ اللينك</button>
+      </div>
+      <div class="shots" id="o-shots"></div>
+      <div class="bar" id="o-bar" hidden><span id="o-barf"></span></div>
+      <p class="hint" id="o-st"></p>
+      <div class="out" id="o-vid"></div>
+    </section>
+  </main>
+</div>
+
+<script src="core.js?v=1"></script>
+<script src="extra.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
