@@ -1089,3 +1089,16 @@ body[data-design="sama"]{background:#EFF6FD}
 .h-cd__c{display:grid;gap:3px;background:#FFFDF7;border:1px solid #E4D8C0;border-radius:12px;padding:10px 4px}
 .h-cd__n{font-size:21px;font-weight:700;color:#3B3227;font-variant-numeric:tabular-nums}
 .h-cd__l{font-size:10.5px;color:#8A7A5E}
+
+
+/* فاصل المعين بين الاسمين */
+.sep-dia { display: inline-block !important; width: .26em; height: .26em; min-width: 7px; min-height: 7px; background: currentColor;
+  transform: rotate(45deg); margin: 0 .42em; vertical-align: middle; font-size: inherit; border-radius: 1px; font-style: normal; }
+.m-diamond .sep-dia { display: block !important; margin: .35em auto; }
+/* الدوك: ميغطيش المحتوى */
+body { padding-bottom: 84px; }
+.dock { transition: transform .28s ease, opacity .28s ease; }
+.dock.is-away { transform: translateX(50%) translateY(90px); opacity: 0; pointer-events: none; }
+#studio-btn .i, #share-btn .i { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#studio-btn .i circle { fill: currentColor; stroke: none; }
+.dock { opacity: .94; }
