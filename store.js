@@ -30,7 +30,10 @@
     return '<article class="sh-card" data-group="' + esc(t.group || t.tag) + '" data-name="' + esc(t.name + ' ' + t.tag + ' ' + t.desc) + '">' +
       '<a class="sh-card__prev" href="design.html?d=' + t.id + '" style="background:' + c1 + ';color:' + c2 + '">' +
         '<span class="sh-card__orn" style="background:' + c3 + '"></span>' +
-        '<b class="sh-card__nm" style="font-family:' + (t.id ? "var(--display)" : 'inherit') + '">' + esc(t.name) + '</b>' +
+        '<span class="sh-card__k" style="color:' + c3 + '">دعوة زفاف</span>' +
+        '<b class="sh-card__nm" style="font-family:var(--display)">' + esc(t.name) + '</b>' +
+        '<span class="sh-card__names" style="font-family:var(--display)">عمر <i style="color:' + c3 + '">و</i> ليلى</span>' +
+        '<span class="sh-card__dt" style="color:' + c3 + '">١٢ مارس ٢٠٢٧</span>' +
         '<span class="sh-card__tag" style="color:' + c3 + '">' + esc(t.tag) + '</span>' +
       '</a>' +
       '<div class="sh-card__body">' +
