@@ -9,7 +9,7 @@
   var token = params.get('t') || (hash.indexOf('t=') === 0 ? hash.slice(2) : '');
   var data = D.normalize(D.decode(token));
   var d = data;
-  var THEME = { qasr: '#14100D', baysa: '#FFFFFF', zafla: '#FFF7E8', hikaya: '#F6F1E7', noor: '#0B0F1A', botania: '#FBF8F1', maraya: '#0A0A0B', bahr: '#F3F8FA', teen: '#F6E9DE', sharbat: '#FFF3F6', halawa: '#FFF9E6', fanous: '#1B1224', arousa: '#FDF6FF', naanaa: '#EFFBF4', baladi: '#FFF1E6' };
+  var THEME = { qasr: '#14100D', baysa: '#FFFFFF', zafla: '#FFF7E8', hikaya: '#F6F1E7', noor: '#0B0F1A', botania: '#FBF8F1', maraya: '#0A0A0B', bahr: '#F3F8FA', teen: '#F6E9DE', sharbat: '#FFF3F6', halawa: '#FFF9E6', fanous: '#1B1224', arousa: '#FDF6FF', naanaa: '#EFFBF4', baladi: '#FFF1E6', layl: '#0B1020', qamar: '#141033', ward: '#FFF1F3', yasmin: '#F7FAF3', najma: '#FFF8E7', basma: '#F4F1FF', sada: '#FFFFFF', khayt: '#F5F1E8', waraq: '#FBF6EC', risala: '#FDFAF3', turath: '#0F2A24', mashrabiya: '#0B2B33', nahas: '#1A1210', khut: '#111111', malak: '#0A0A0C', jawhara: '#07110F', hob: '#FFF3F0', sama: '#EFF6FD' };
 
   document.body.dataset.design = d.d;
   document.title = 'دعوة ' + d.g + ' و ' + d.b + ' — ' + D.fmtDate(d.t);
@@ -397,10 +397,15 @@
   }
 
   var TPL = { qasr: qasr, baysa: baysa, zafla: zafla, hikaya: hikaya, noor: noor, botania: botania, maraya: maraya, bahr: bahr, teen: teen };
+  var H = { photos: photos, cdCells: cdCells, galHTML: galHTML, gridHTML: gridHTML, mapHTML: mapHTML, rsvpHTML: rsvpHTML, esc: esc, D: D };
   if (window.CUTE) {
-    var H = { photos: photos, cdCells: cdCells, galHTML: galHTML, gridHTML: gridHTML, mapHTML: mapHTML, rsvpHTML: rsvpHTML, esc: esc, D: D };
     Object.keys(window.CUTE).forEach(function (k) {
       TPL[k] = function () { return window.CUTE[k](d, H); };
+    });
+  }
+  if (window.V2) {
+    Object.keys(window.V2.DESIGNS).forEach(function (k) {
+      TPL[k] = function () { return window.V2.build(d, H); };
     });
   }
 
