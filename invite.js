@@ -412,6 +412,14 @@
   }
 
   document.getElementById('inv').innerHTML = (TPL[d.d] || qasr)();
+  /* فاصل بين الاسمين: معين صغير بدل حرف "و" (كان بيتقري ٩) */
+  [].forEach.call(document.querySelectorAll('#inv h1 span, #inv h1 em, #inv h1 b, #inv h1 i, #inv .m-diamond i, #inv .v2-and'), function (el) {
+    if (el.children.length === 0 && el.textContent.replace(/\s+/g, '') === '\u0648') {
+      el.textContent = '';
+      el.classList.add('sep-dia');
+      el.setAttribute('aria-label', '\u0648');
+    }
+  });
 
   /* ---------- wiring ---------- */
 
@@ -460,6 +468,16 @@
   var inviteUrl = location.href;
 
   dock.hidden = false;
+  (function () {
+    var last = window.scrollY, t;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (Math.abs(y - last) > 6) dock.classList.add('is-away');
+      last = y;
+      clearTimeout(t);
+      t = setTimeout(function () { dock.classList.remove('is-away'); }, 900);
+    }, { passive: true });
+  })();
   musicBtn.addEventListener('click', function () {
     if (!window.MUSIC) return;
     if (window.MUSIC.isPlaying()) {
