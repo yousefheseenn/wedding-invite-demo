@@ -21,10 +21,15 @@
   .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (min-width: 720px) { .grid4 { grid-template-columns: repeat(4, 1fr); } }
   .shot { display: grid; gap: 6px; }
-  .shot img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #FAF7F1; aspect-ratio: 9 / 16; object-fit: cover; }
-  .shot--sq img { aspect-ratio: 1 / 1; }
-  .shot--bn img { aspect-ratio: 1200 / 630; }
+  .shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #FAF7F1; display: block; }
+  .shot--sq img { aspect-ratio: 1 / 1; object-fit: cover; }
+  .shot--bn img { aspect-ratio: 1200 / 630; object-fit: cover; }
   .shot a { font-size: 13px; text-align: center; }
+  .grid4 { align-items: start; }
+  .shot img { max-height: 300px; object-fit: contain; background: #0B0908; }
+  .shot a.btn { width: 100%; min-height: 0; padding: 9px 8px; font-size: 12.5px; line-height: 1.2;
+    border-radius: 10px; background: linear-gradient(#fff,#FFFBF3); color: #8A6A1E; box-shadow: none; }
+  .shot a.btn::after { display: none; }
   .st__row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .bar { height: 8px; border-radius: 99px; background: #EFE7D9; overflow: hidden; margin: 12px 0 6px; }
   .bar span { display: block; height: 100%; width: 0%; background: var(--gold); transition: width .2s linear; }
